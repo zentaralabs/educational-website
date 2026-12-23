@@ -36,12 +36,12 @@ export function Fact({
 }) {
   if (value === null || value === undefined || value === "") return null;
   return (
-    <div className="flex flex-col gap-1 fact-tile rounded-xl border border-line bg-paper p-4 shadow-card">
+    <div className="flex min-w-0 flex-col gap-1 border-b border-line py-3">
       <dt className="font-body text-[0.75rem] font-semibold tracking-wider text-slate uppercase">
         {label}
       </dt>
       <dd
-        className={`font-utility text-xl font-semibold leading-snug ${accent ? "text-status-open" : "text-ink"}`}
+        className={`font-utility text-xl font-semibold leading-snug [overflow-wrap:anywhere] ${accent ? "text-status-open" : "text-ink"}`}
       >
         {value}
       </dd>
@@ -49,11 +49,11 @@ export function Fact({
   );
 }
 
-/** Wraps a group of <Fact>s in the tinted "data box" treatment shared by
+/** Wraps a group of <Fact>s in a ruled reference grid shared by
  * the Admissions/Cost & Aid/Academics sections. */
 export function FactBox({ children }: { children: React.ReactNode }) {
   return (
-    <dl className="grid grid-cols-1 gap-3 rounded-2xl border border-line bg-mist p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-3">
+    <dl className="grid grid-cols-1 gap-x-6 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
       {children}
     </dl>
   );

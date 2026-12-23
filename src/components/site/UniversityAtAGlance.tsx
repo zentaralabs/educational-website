@@ -106,8 +106,8 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
       {(goodFor.length > 0 || weakerFor.length > 0) && (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {goodFor.length > 0 && (
-            <div className="rounded-2xl border border-teal/30 bg-teal/[0.08] p-5">
-              <p className="font-body text-sm font-semibold tracking-wider text-teal uppercase">
+            <div className="border-t-2 border-status-open pt-3">
+              <p className="font-body text-sm font-semibold tracking-wider text-status-open uppercase">
                 Good for
               </p>
               <ul className="mt-3 flex flex-col gap-2.5">
@@ -116,7 +116,7 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
                     key={g}
                     className="flex gap-2.5 font-body text-base leading-snug text-ink"
                   >
-                    <span aria-hidden className="font-semibold text-teal">✓</span>
+                    <span aria-hidden className="font-semibold text-status-open">✓</span>
                     {g}
                   </li>
                 ))}
@@ -124,8 +124,8 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
             </div>
           )}
           {weakerFor.length > 0 && (
-            <div className="rounded-2xl border border-coral/30 bg-coral/[0.07] p-5">
-              <p className="font-body text-sm font-semibold tracking-wider text-coral uppercase">
+            <div className="border-t-2 border-status-closed pt-3">
+              <p className="font-body text-sm font-semibold tracking-wider text-status-closed uppercase">
                 Weaker fit for
               </p>
               <ul className="mt-3 flex flex-col gap-2.5">
@@ -134,7 +134,7 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
                     key={w}
                     className="flex gap-2.5 font-body text-base leading-snug text-ink"
                   >
-                    <span aria-hidden className="font-semibold text-coral">✕</span>
+                    <span aria-hidden className="font-semibold text-status-closed">✕</span>
                     {w}
                   </li>
                 ))}

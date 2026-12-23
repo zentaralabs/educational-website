@@ -28,7 +28,7 @@ const POINTS = [
 export function WhyTrust({ className = "" }: { className?: string }) {
   return (
     <section
-      className={`rounded-2xl border border-line bg-mist p-5 sm:p-6 ${className}`}
+      className={`border-y border-line py-5 sm:py-6 ${className}`}
     >
       <h2 className="flex items-center gap-2 font-display text-base font-semibold text-ink">
         <CheckBadgeIcon className="h-4 w-4 flex-shrink-0 text-status-open" />

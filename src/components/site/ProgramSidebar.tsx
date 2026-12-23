@@ -15,9 +15,9 @@ function Widget({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-w-0 rounded-xl border border-line bg-mist p-4">
+    <div className="min-w-0 border-t-2 border-ink pt-3 pb-2">
       <div className="mb-2 flex items-center gap-2">
-        <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 text-status-open">
+        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center text-status-open">
           {icon}
         </span>
         <p className="font-body text-xs font-semibold uppercase tracking-wide text-slate">{title}</p>
@@ -105,7 +105,7 @@ export function ProgramSidebar({
     : null;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-6 sm:grid-cols-2">
       <div className="flex flex-col gap-2">
         <Widget title="Fees & duration" icon={<CoinIcon className="h-3.5 w-3.5" />}>
           <Row label="Duration" value={durationYears ? `${durationYears} yr` : null} />

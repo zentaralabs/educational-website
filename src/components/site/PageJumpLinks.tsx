@@ -7,12 +7,12 @@ export function PageJumpLinks({ items }: { items: (Jump | false | null | undefin
   if (links.length < 2) return null;
 
   return (
-    <nav aria-label="On this page" className="mt-4 rounded-xl border border-line bg-paper px-4 py-3">
+    <nav aria-label="On this page" className="mt-4 border-b border-line pb-2">
       <p className="mb-1 font-body text-xs font-semibold tracking-wide text-slate uppercase">On this page</p>
-      <ul className="flex flex-wrap gap-x-2 gap-y-1">
+      <ul className="flex flex-wrap gap-x-5 gap-y-0">
         {links.map(({ id, label }) => (
           <li key={id}>
-            <a href={`#${id}`} className="inline-flex min-h-10 items-center rounded-lg bg-mist px-3 py-1.5 font-body text-sm font-medium text-ink hover:underline underline-offset-4">
+            <a href={`#${id}`} className="inline-flex min-h-10 items-center py-1.5 font-body text-sm font-medium text-brand underline underline-offset-4 hover:text-ink">
               {label}
             </a>
           </li>

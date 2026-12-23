@@ -25,11 +25,11 @@ export function FaqSection({
     <section id={id} className="mt-10 scroll-mt-6">
       <SectionHeading>{heading}</SectionHeading>
       {grid ? (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-x-8 border-t border-line sm:grid-cols-2">
           {items.map((f) => (
             <div
               key={f.q}
-              className="rounded-xl border border-line bg-paper p-4 shadow-card sm:p-5"
+              className="border-b border-line py-4"
             >
               <h3 className="font-body text-base font-semibold text-ink">
                 {f.q}
@@ -41,9 +41,9 @@ export function FaqSection({
           ))}
         </div>
       ) : (
-        <div className="flex flex-col divide-y divide-line rounded-xl border border-line">
+        <div className="flex flex-col divide-y divide-line border-y border-line">
           {items.map((f) => (
-            <div key={f.q} className="p-4 sm:p-5">
+            <div key={f.q} className="py-4">
               <h3 className="font-body text-base font-semibold text-ink">
                 {f.q}
               </h3>
