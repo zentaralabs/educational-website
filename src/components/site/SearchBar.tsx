@@ -9,6 +9,7 @@ export function SearchBar({
   className = "mt-6",
   autoFocus = false,
   variant = "outline",
+  placeholder,
 }: {
   defaultValue?: string;
   className?: string;
@@ -18,6 +19,8 @@ export function SearchBar({
    * softer, fully-rounded box with a leading search icon, for the /search
    * page's help-center-style hero. */
   variant?: "outline" | "pill";
+  /** A fixed prompt for layouts that prioritize immediate clarity. */
+  placeholder?: string;
 }) {
   const router = useRouter();
   const [value, setValue] = useState(defaultValue);
@@ -51,9 +54,9 @@ export function SearchBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`mx-auto flex w-full items-center gap-3 text-left text-slate transition-colors duration-200 ${
+      className={`mx-auto flex w-full min-w-0 items-center gap-2 sm:gap-3 text-left text-slate transition-colors duration-200 ${
         variant === "pill"
-          ? "rounded-full border border-line bg-paper px-5 py-4 focus-within:border-status-open"
+          ? "rounded-full border border-line bg-paper px-3 py-3 sm:px-4 focus-within:border-status-open"
           : "rounded-lg border-[1.5px] border-ink px-5 py-4 focus-within:border-status-open"
       } ${className}`}
     >
@@ -73,9 +76,9 @@ export function SearchBar({
           />
         </svg>
       )}
-      <div className="relative flex flex-1 items-center">
-        {!value && !focused && (
-          <div className="pointer-events-none absolute inset-0 flex items-center">
+      <div className="relative flex min-w-0 flex-1 items-center">
+        {!placeholder && !value && !focused && (
+          <div className="pointer-events-none absolute inset-0 flex items-center overflow-hidden">
             <AnimatedPlaceholder />
           </div>
         )}
@@ -83,20 +86,21 @@ export function SearchBar({
           ref={inputRef}
           type="text"
           value={value}
+          placeholder={placeholder}
           onChange={(e) => setValue(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           aria-label="Search universities, courses, visas, scholarships and guides"
-          className="flex-1 bg-transparent font-body text-lg text-ink outline-hidden!"
+          className="w-full min-w-0 flex-1 bg-transparent font-body text-base text-ink placeholder:text-slate outline-hidden!"
         />
       </div>
       <button
         type="submit"
         disabled={!value.trim()}
         aria-label="Search"
-        className="hidden shrink-0 rounded border border-status-open bg-status-open px-2.5 py-1 font-utility text-sm font-medium text-white transition-colors duration-150 hover:bg-status-open/90 disabled:cursor-not-allowed disabled:border-slate/40 disabled:bg-transparent disabled:font-normal disabled:text-slate/60 disabled:hover:bg-transparent sm:inline-block"
+        className="shrink-0 rounded-md border border-status-open bg-status-open px-2.5 py-1.5 font-body text-sm font-semibold text-white transition-colors duration-150 hover:bg-status-open/90 disabled:cursor-not-allowed disabled:border-slate/40 disabled:bg-transparent disabled:font-normal disabled:text-slate/75 disabled:hover:bg-transparent"
       >
-        Enter
+        Search
       </button>
     </form>
   );

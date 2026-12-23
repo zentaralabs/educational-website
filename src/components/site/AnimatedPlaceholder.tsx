@@ -64,7 +64,7 @@ export function AnimatedPlaceholder() {
 
   return (
     <span
-      className={`inline-flex items-center whitespace-nowrap font-body text-lg text-slate transition-all ease-out duration-150 ${
+      className={`inline-flex items-center whitespace-nowrap font-body text-base text-slate transition-all ease-out duration-150 ${
         vanishing
           ? "-translate-y-2 opacity-0 blur-sm [transition-duration:450ms]"
           : "translate-y-0 opacity-100 blur-none"
