@@ -133,7 +133,7 @@ const LEAD: Record<string, string> = {
   "cheapest-universities-in-melbourne-for-international-students":
     "Melbourne runs a close second to Sydney on cost, with the same pattern: rent is the swing factor and tuition varies widely by university. The city has more universities within commuting distance than anywhere else in the country, which widens the cheaper end of this list. Like Sydney, metropolitan Melbourne is not a regional area for skilled migration.",
   "cheapest-universities-in-perth-for-international-students":
-    "Perth is one of the more affordable capital cities for students, and unusually it counts as a regional area for skilled migration, so studying here earns the regional study points on the skilled visa points test and opens the 491 and 190 nomination pathways. The trade-off is distance from the eastern states. Curtin and UWA anchor the list.",
+    "If you are comparing Perth universities for 2027, the cheapest advertised tuition is not necessarily the fee for your degree. Start with the same subject at each university, then compare scholarships, accommodation and the full cost of completing your course. Perth also has designated regional status for migration, but that does not guarantee a visa or permanent residence.",
   "cheapest-universities-in-brisbane-for-international-students":
     "Brisbane costs noticeably less than Sydney or Melbourne, mostly on rent, while everyday expenses are similar. Brisbane itself is not classified as regional for migration, though several other Queensland cities are. The list leans toward the technology-focused universities, with UQ at the higher-fee end.",
   "cheapest-universities-in-adelaide-for-international-students":
@@ -1019,44 +1019,42 @@ const CITY_EXTRA: Record<
     ],
   },
   "cheapest-universities-in-perth-for-international-students": {
-    sectionsBeforeList: [
-      {
-        heading: "A resources-driven economy, not a services one",
-        body: [
-          "Western Australia's economy runs on mining and energy in a way no eastern-state economy does, which shapes the part-time and graduate job market international students actually encounter: strong demand in engineering, geology, and trades-adjacent support roles, but a smaller finance, media, and corporate-services sector than Sydney or Melbourne offers. If your field is engineering, mining, or earth sciences, that's a genuine advantage; if you're aiming at a career in banking, consulting, or media, the graduate job market is thinner than on the east coast, migration points aside.",
-          "Weigh that against the regional-migration points below rather than assuming they cancel out: a strong PR pathway on paper is worth less if the actual graduate job market in your field is thin where you studied.",
-        ],
-      },
-    ],
     sectionsAfterList: [
       {
-        heading: "The regional-migration angle is the real draw here",
+        heading: "How to make your Perth budget realistic",
         body: [
-          "The whole of Western Australia, including metropolitan Perth, is classified as a regional area under the Department of Home Affairs' regional migration boundaries, which is a genuine structural advantage over Sydney and Melbourne: it adds points on the skilled visa points test, opens the 491 and 190 regional-nomination pathways, and can extend post-study work rights under the 485 visa for graduates of a regional campus. Confirm the current postcode list and points value on the Department of Home Affairs site before relying on it, since regional classifications are reviewed periodically.",
-          "Balanced against that, Perth's distance from the eastern states means fewer direct flights and a higher cost to travel home or to conferences/interviews on the east coast, worth weighing against the migration points if your degree or career plans pull you toward Sydney or Melbourne after graduation.",
+          "Compare the campus as well as the university. A cheap room far from lectures can add transport costs and hours of commuting. Start with accommodation quotations for your actual campus and ask whether utilities and furniture are included.",
+          "If you are applying from Nepal or elsewhere overseas, request a written offer showing first-semester payment, tuition for the whole degree, scholarship conditions, and what happens to your deposit if your student visa is refused. Allow for OSHC, visa charges, flights, a rental bond and emergencies. Do not build your budget around finding a part-time job.",
+        ],
+      },
+      {
+        heading: "Perth's regional status: what it does and does not mean",
+        body: [
+          "Home Affairs classifies Perth as a Category 2 regional centre. You may qualify for five regional study points if you meet the Australian study requirement and lived and studied in an eligible regional area. A regional graduate may also qualify for a second Temporary Graduate visa if the separate visa and residence requirements are met.",
+          "Western Australia nominates eligible applicants for subclasses 190 and 491 under separate state criteria. Neither admission to a Perth university nor regional study alone guarantees nomination, a graduate visa or permanent residence. Choose a course that suits your career even if migration rules change.",
         ],
       },
     ],
     faq: [
       {
-        q: "Does studying in Perth actually help with permanent residence?",
-        a: "It can, through the extra points and nomination pathways that come with Western Australia's whole-of-state regional classification, but the strength of that pathway depends on your occupation being on the relevant state or federal skilled occupation list. Check your specific occupation against WA's current nomination criteria rather than assuming the regional classification alone is enough.",
+        q: "Which Perth university has the lowest international tuition?",
+        a: "There is no single lowest-priced university for every course. For 2027, Murdoch publishes an indicative A$37,800 first-year Bachelor of Business fee, Curtin A$41,146 for its Bachelor of Commerce, and UWA A$53,000 for its Bachelor of Commerce. Notre Dame publishes a lower management and commerce discipline rate of A$33,200, but the exact degree fee depends on the subjects chosen. Confirm your course's written quote before comparing.",
       },
       {
-        q: "Is Perth a cheaper place to live than Sydney or Melbourne?",
-        a: "Generally yes, on rent in particular, and that gap is part of why it shows up ahead of Sydney and Melbourne on the budget figures above. It's also more isolated, with a higher cost and longer travel time to reach the eastern states, which is worth weighing if you'll want to travel for internships, interviews, or visits home on that side of the country.",
+        q: "Can I use the lowest tuition figure as my budget?",
+        a: "No. A university's lowest recorded tuition may be for a different course or year. Compare actual first-year fees for your course, living expenses, visa charges, health cover, travel and establishment costs.",
       },
       {
-        q: "What jobs are actually easy to find for students in Perth?",
-        a: "Hospitality, retail, and warehousing roles are as available in Perth as in any Australian city; what's genuinely different is the depth of demand in engineering, geology, and technical support roles feeding the resources sector, which is a real advantage if your degree is in one of those fields and less relevant if it isn't.",
+        q: "Is South Metropolitan TAFE a university?",
+        a: "No. It is a vocational education and training provider. It can be a useful separate option for practical training or a pathway, but a TAFE course is not directly comparable with a university bachelor degree. Check the qualification and any credit-transfer agreement before choosing it.",
       },
       {
-        q: "How far is Perth from Sydney and Melbourne, and does that matter for studying there?",
-        a: "It's roughly a four-hour flight, noticeably further than the one-to-two-hour hops between the eastern-state capitals. It mostly matters for the cost and hassle of attending east-coast interviews, conferences, or family visits, rather than for the day-to-day experience of studying in Perth itself.",
+        q: "Can scholarships make a more expensive Perth university cheaper?",
+        a: "Yes. Compare confirmed scholarship amounts and renewal conditions in your offers. A percentage scholarship reduces tuition, not usually rent or other living costs. Do not assume an advertised award is guaranteed or available for your course and nationality.",
       },
       {
-        q: "Do I need to be studying a mining or engineering degree to benefit from Perth's regional status?",
-        a: "No, the regional-migration points and nomination pathways apply regardless of your field of study; only the graduate job-market advantage is field-specific. A business or arts graduate in Perth gets the same regional points as an engineering graduate, just without the same local industry demand once they're job hunting.",
+        q: "Does studying in Perth guarantee permanent residence?",
+        a: "No. Eligible regional study can count towards points, but visas and state nomination have separate requirements, occupation criteria and invitation processes. Check Home Affairs and WA Migration Services for the current rules.",
       },
     ],
   },
@@ -1196,25 +1194,35 @@ function cityCollection(opts: {
 }): Collection {
   const { city, match, slug } = opts;
   const extra = CITY_EXTRA[slug];
+  const isPerth = slug === "cheapest-universities-in-perth-for-international-students";
   return {
     slug,
     title: `The cheapest universities in ${city} for international students`,
     metaTitle: `Cheapest Universities in ${city}`,
     shortTitle: `Cheapest in ${city}`,
     category: "city",
-    metaDescription: `Universities in ${city} ranked by estimated first-year budget for international students: tuition plus ${city} living costs. Not ranked by prestige.`,
+    metaDescription: isPerth
+      ? "Compare published 2027 Perth university tuition, scholarships and first-year costs for international students. See real business degree examples and separate TAFE pathways."
+      : `Universities in ${city} ranked by estimated first-year budget for international students: tuition plus ${city} living costs. Not ranked by prestige.`,
     intro: [
       ...(LEAD[slug] ? [LEAD[slug]] : []),
-      `${city} has universities across the full price range, and where you study inside the city matters less for cost than which institution and course you pick. This list ranks the ${city} universities by estimated first-year budget, cheapest first.`,
-      `The budget figure is the cheapest international tuition on record for each university plus our ${city} living-cost estimate plus a rough setup allowance. Tuition varies a lot by course, so treat the order as a guide and check your specific program.`,
+      ...(isPerth
+        ? ["Below, we separate published 2027 business and commerce fee examples from the broader university-wide shortlist. The latter uses the lowest tuition in our dataset and is a starting point, not a current course quote."]
+        : [
+            `${city} has universities across the full price range, and where you study inside the city matters less for cost than which institution and course you pick. This list ranks the ${city} universities by estimated first-year budget, cheapest first.`,
+            `The budget figure is the cheapest international tuition on record for each university plus our ${city} living-cost estimate plus a rough setup allowance. Tuition varies a lot by course, so treat the order as a guide and check your specific program.`,
+          ]),
     ],
     sectionsBeforeList: extra?.sectionsBeforeList,
     sectionsAfterList: extra?.sectionsAfterList,
     faq: extra?.faq,
-    methodology: `We took every published university with a campus in ${city}, used its lowest international tuition (university-wide or its cheapest program), added the ${city} living-cost estimate and about AUD 4,000 in setup costs, and sorted low to high.`,
+    methodology: isPerth
+      ? "The 2027 examples use official international fee schedules for business or commerce. The broader shortlist includes the five represented Perth universities, ordered by the lowest recorded university or program tuition plus our living-cost estimate and roughly A$4,000 for setup. Those older dataset figures are indicative and may refer to different courses or years; they are not a visa financial-capacity calculation. TAFE is discussed separately."
+      : `We took every published university with a campus in ${city}, used its lowest international tuition (university-wide or its cheapest program), added the ${city} living-cost estimate and about AUD 4,000 in setup costs, and sorted low to high.`,
     build: (unis) =>
       unis
-        .filter((u) => u.city != null && match.test(u.city) && u.firstYearBudget != null)
+        .filter((u) => u.city != null && match.test(u.city) && u.firstYearBudget != null &&
+          (!isPerth || ["edith-cowan-university", "murdoch-university", "university-of-notre-dame-australia", "curtin-university", "university-of-western-australia"].includes(u.slug)))
         .sort((a, b) => (a.firstYearBudget ?? 0) - (b.firstYearBudget ?? 0))
         .map((u) => ({
           slug: u.slug,
