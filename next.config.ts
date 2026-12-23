@@ -107,16 +107,29 @@ const nextConfig: NextConfig = {
    * /api/hit so event beacons route through here too.
    */
   async rewrites() {
-    return [
-      {
-        source: "/js/site.js",
-        destination: "https://www.googletagmanager.com/gtag/js",
-      },
-      {
-        source: "/api/hit/:path*",
-        destination: "https://www.google-analytics.com/:path*",
-      },
-    ];
+    return {
+      // Preserve the public, indexed ?page=N URLs but route valid page 2+
+      // requests onto a path-param ISR page. Limit variants to prevent
+      // creating a cache entry for every arbitrary query-string integer.
+      beforeFiles: [
+        {
+          source: "/occupations/:slug",
+          has: [{ type: "query", key: "page", value: "(?<page>[2-9]|[1-9][0-9])" }],
+          destination: "/occupations/:slug/page/:page",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/js/site.js",
+          destination: "https://www.googletagmanager.com/gtag/js",
+        },
+        {
+          source: "/api/hit/:path*",
+          destination: "https://www.google-analytics.com/:path*",
+        },
+      ],
+      fallback: [],
+    };
   },
 };
 
