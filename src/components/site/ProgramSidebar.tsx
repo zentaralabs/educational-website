@@ -15,7 +15,7 @@ function Widget({
   children: React.ReactNode;
 }) {
   return (
-    <div className="group rounded-xl border border-line bg-mist p-4 transition-all duration-150 hover:border-status-open/30 hover:shadow-[0_14px_36px_-18px_rgba(22,35,63,0.28)]">
+    <div className="min-w-0 rounded-xl border border-line bg-mist p-4">
       <div className="mb-2 flex items-center gap-2">
         <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 text-status-open">
           {icon}
@@ -30,9 +30,9 @@ function Widget({
 function Row({ label, value }: { label: string; value: string | null }) {
   if (!value) return null;
   return (
-    <div className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0">
+    <div className="flex flex-wrap items-center justify-between gap-2 py-2 first:pt-0 last:pb-0">
       <span className="font-body text-xs text-slate">{label}</span>
-      <span className="font-utility text-sm font-semibold text-ink">{value}</span>
+      <span className="min-w-0 font-utility text-sm font-semibold text-ink [overflow-wrap:anywhere]">{value}</span>
     </div>
   );
 }
@@ -47,6 +47,10 @@ export function ProgramSidebar({
   durationYears,
   tuitionDomestic,
   tuitionDomesticIsCsp,
+  tuitionDomesticFromUniversity = false,
+  tuitionInternationalFromUniversity = false,
+  ieltsFromUniversity = false,
+  pteFromUniversity = false,
   tuitionInternational,
   applicationFee,
   currency,
@@ -64,6 +68,10 @@ export function ProgramSidebar({
   durationYears: number | null;
   tuitionDomestic: number | null;
   tuitionDomesticIsCsp: boolean | null;
+  tuitionDomesticFromUniversity?: boolean;
+  tuitionInternationalFromUniversity?: boolean;
+  ieltsFromUniversity?: boolean;
+  pteFromUniversity?: boolean;
   tuitionInternational: number | null;
   applicationFee: number | null;
   currency: string;
@@ -85,7 +93,8 @@ export function ProgramSidebar({
   const fallback = resolved === "domestic" ? tuitionInternational : tuitionDomestic;
   const tuitionAmount = primary ?? fallback;
   const usedFallback = primary === null && fallback !== null;
-  const showingDomestic = resolved === "domestic" && !usedFallback;
+  const showingDomestic = tuitionAmount != null && (resolved === "domestic" ? !usedFallback : usedFallback);
+  const tuitionFromUniversity = (showingDomestic ? tuitionDomesticFromUniversity : tuitionInternationalFromUniversity);
   const tuitionLabel = `Tuition (${usedFallback ? (resolved === "domestic" ? "international" : "domestic") : resolved})`;
 
   const ieltsSummary = showEnglish
@@ -102,7 +111,15 @@ export function ProgramSidebar({
           <Row label="Duration" value={durationYears ? `${durationYears} yr` : null} />
           <Row label={tuitionLabel} value={formatCurrency(tuitionAmount, currency)} />
           <Row label="Application fee" value={formatCurrency(applicationFee, currency)} />
+          {durationYears == null && tuitionAmount == null && applicationFee == null && (
+            <p className="font-body text-sm text-slate">Fee and duration are not listed here. Check the provider directly.</p>
+          )}
         </Widget>
+        {tuitionAmount != null && tuitionFromUniversity && (
+          <p className="px-1 font-body text-xs text-slate">
+            University-level tuition guide, not a confirmed fee for this course. Check the provider.
+          </p>
+        )}
         {showingDomestic && tuitionDomesticIsCsp && (
           <p className="px-1 font-body text-xs text-slate">
             Commonwealth Supported Place rate: limited, not guaranteed. Full domestic fee otherwise.
@@ -111,8 +128,11 @@ export function ProgramSidebar({
       </div>
       {(ieltsSummary || pteSummary) && (
         <Widget title="English test scores" icon={<GlobeIcon className="h-3.5 w-3.5" />}>
-          <Row label="IELTS" value={ieltsSummary} />
-          <Row label="PTE" value={pteSummary} />
+          <Row label={ieltsFromUniversity ? "IELTS (university guide)" : "IELTS"} value={ieltsSummary} />
+          <Row label={pteFromUniversity ? "PTE (university guide)" : "PTE"} value={pteSummary} />
+          {((ieltsSummary && ieltsFromUniversity) || (pteSummary && pteFromUniversity)) && (
+            <p className="pt-2 font-body text-xs text-slate">Individual course requirements may differ.</p>
+          )}
         </Widget>
       )}
     </div>

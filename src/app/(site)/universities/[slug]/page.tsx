@@ -4,6 +4,7 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { AdmissionsRequirementFacts } from "@/components/site/AdmissionsRequirementFacts";
 import { UniversityAtAGlance } from "@/components/site/UniversityAtAGlance";
 import { GO8_SLUGS, isRegionalCity } from "@/lib/australia";
+import { PageJumpLinks } from "@/components/site/PageJumpLinks";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { DeadlineTable } from "@/components/site/DeadlineTable";
 import { GuideContent } from "@/components/site/GuideContent";
@@ -340,6 +341,17 @@ export default async function UniversityProfilePage({
         </div>
       </div>
 
+      <PageJumpLinks items={[
+        { id: "at-a-glance", label: "Key facts" },
+        hasAdmissionsData && { id: "admissions", label: "Entry requirements" },
+        hasCostData && { id: "tuition", label: "Fees & budget" },
+        programs.length > 0 && { id: "programs", label: "Courses" },
+        scholarships.length > 0 && { id: "scholarships", label: "Scholarships" },
+        deadlines.length > 0 && { id: "deadlines", label: "Deadlines" },
+        { id: "how-to-apply", label: "How to apply" },
+        { id: "sources", label: "Sources" },
+      ]} />
+
       {/* Answer-first fact, per GEO strategy Section 5 — lead with the direct
           fact so it's citable without context. */}
       {nextDeadline && (
@@ -387,6 +399,7 @@ export default async function UniversityProfilePage({
         </p>
       )}
 
+      <div id="at-a-glance" className="scroll-mt-6">
       <UniversityAtAGlance
         tuition={anchorTuition}
         tuitionIsFrom={tuitionIsFrom}
@@ -403,6 +416,8 @@ export default async function UniversityProfilePage({
         isRegional={isRegional}
         isMetro={isMetro}
       />
+      <VerifiedInline date={university.last_verified_at} source={primarySource} label="University data last checked" />
+      </div>
 
       {university.distinctive_summary && (
         <ProfileSection title="Overview">
@@ -421,7 +436,7 @@ export default async function UniversityProfilePage({
       )}
 
       {hasAdmissionsData && (
-        <ProfileSection title="Admissions">
+        <ProfileSection id="admissions" title="Admissions">
           <FactBox>
             <Fact label="Selectivity" value={selectivityLabel(university.selectivity_band)} />
             <Fact label="Test score range" value={university.test_score_range} />
@@ -468,7 +483,7 @@ export default async function UniversityProfilePage({
       )}
 
       {hasCostData && (
-        <ProfileSection title="Tuition & first-year budget">
+        <ProfileSection id="tuition" title="Tuition & first-year budget">
           <FactBox>
             <Fact
               label={
@@ -541,7 +556,7 @@ export default async function UniversityProfilePage({
       )}
 
       {scholarships.length > 0 && (
-        <ProfileSection title="Financial aid & scholarships">
+        <ProfileSection id="scholarships" title="Financial aid & scholarships">
           <ul className="flex flex-col gap-2">
             {scholarships.map((s) => {
               const inner = (
@@ -626,7 +641,7 @@ export default async function UniversityProfilePage({
         </ProfileSection>
       )}
 
-      <ProfileSection title="How to apply">
+      <ProfileSection id="how-to-apply" title="How to apply">
         <HowToApply
           markdown={university.how_to_apply}
           applyUrl={university.apply_url}
@@ -635,7 +650,7 @@ export default async function UniversityProfilePage({
       </ProfileSection>
 
       {deadlines.length > 0 && (
-        <ProfileSection title="Application deadlines">
+        <ProfileSection id="deadlines" title="Application deadlines">
           {university.slug === MELBOURNE_DEADLINE_SLUG ? (
             <p className="mb-4 font-body text-base leading-relaxed text-slate">
               These are the published dates for direct international undergraduate
@@ -781,7 +796,7 @@ export default async function UniversityProfilePage({
 
       <WhyTrust className="mt-8" />
 
-      <ProfileSection title="Sources & verification">
+      <ProfileSection id="sources" title="Sources & verification">
         <div className="flex items-start gap-2 rounded-xl bg-status-open/5 px-4 py-3">
           <CheckBadgeIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-status-open" />
           <div>

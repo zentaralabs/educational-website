@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cache } from "react";
 import { notFound } from "next/navigation";
+import { PageJumpLinks } from "@/components/site/PageJumpLinks";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { LastVerified } from "@/components/site/LastVerified";
 import { RelatedLinks } from "@/components/site/RelatedLinks";
@@ -175,21 +176,33 @@ export async function renderOccupationDetail(slug: string, pageNum = 1) {
         )}
       </div>
 
+      <PageJumpLinks items={[
+        { id: "occupation-facts", label: "Key facts" },
+        Boolean(occupation.visa_pathway_note) && { id: "visa-pathway", label: "Visa pathways" },
+        universities.length > 0 && { id: "degree-pathways", label: "Explore degrees" },
+        Boolean(occupation.last_verified_at || occupation.source_url) && { id: "sources", label: "Sources" },
+      ]} />
+      <section id="occupation-facts" className="mt-6 scroll-mt-6" aria-labelledby="occupation-facts-title">
+        <h2 id="occupation-facts-title" className="font-display text-2xl font-semibold text-ink">At a glance</h2>
       <FactGrid>
         <Fact
           label="Points-tested lists"
-          value={pointsTested ? "Yes, supports 189/190/491" : "No"}
+          value={pointsTested ? "Listed; check 189/190/491 criteria" : "Not listed here"}
         />
         <Fact
           label="Employer-sponsored (CSOL)"
-          value={occupation.csol ? "Yes, supports 482/186" : "No"}
+          value={occupation.csol ? "Listed; check 482/186 criteria" : "Not listed here"}
         />
         <Fact label="Assessing authority" value={occupation.assessing_authority} />
         <Fact label="Skill level" value={occupation.skill_level != null ? String(occupation.skill_level) : null} />
       </FactGrid>
+      <p className="mt-3 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-slate">
+        An occupation listing is not a visa invitation, job offer or skills assessment. Check your own eligibility and current official rules.
+      </p>
+      </section>
 
       {occupation.visa_pathway_note && (
-        <section className="mt-10 max-w-2xl">
+        <section id="visa-pathway" className="mt-8 max-w-2xl scroll-mt-6">
           <SectionHeading>Visa pathway</SectionHeading>
           <p className="font-body text-base leading-relaxed text-ink">
             {occupation.visa_pathway_note}
@@ -210,16 +223,16 @@ export async function renderOccupationDetail(slug: string, pageNum = 1) {
       )}
 
       {universities.length > 0 && (
-        <section className="mt-10 border-t border-ink/10 pt-8">
+        <section id="degree-pathways" className="mt-10 scroll-mt-6 border-t border-ink/10 pt-8">
           <SectionHeading>
             {programs.length} degree{programs.length === 1 ? "" : "s"} at {allUniversities.length} universit
-            {allUniversities.length === 1 ? "y" : "ies"} that lead here
+            {allUniversities.length === 1 ? "y" : "ies"} to explore
           </SectionHeading>
           <p className="mb-4 flex items-center gap-2 font-body text-sm text-slate">
             <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 text-status-open">
               <PassportIcon className="h-3.5 w-3.5" />
             </span>
-            Real published degree programs whose graduates typically pursue {occupation.name}
+            Published programs associated with this occupation in our database. Check the actual curriculum and assessing authority; inclusion does not establish a qualifying degree.
             {totalPages > 1 && ` — page ${pageNum} of ${totalPages}, alphabetically`}
           </p>
           <div className="flex flex-col gap-3">
@@ -313,7 +326,7 @@ export async function renderOccupationDetail(slug: string, pageNum = 1) {
         ]}
       />
 
-      <div className="mt-8">
+      <div id="sources" className="mt-8 scroll-mt-6">
         <LastVerified date={occupation.last_verified_at} sources={occupation.source_url ? [occupation.source_url] : null} />
       </div>
 

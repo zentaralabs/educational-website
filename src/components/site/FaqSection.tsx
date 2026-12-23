@@ -11,16 +11,18 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 export function FaqSection({
   heading,
   items,
+  id,
   grid = true,
 }: {
   heading: string;
   items: FaqItem[];
+  id?: string;
   grid?: boolean;
 }) {
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-10">
+    <section id={id} className="mt-10 scroll-mt-6">
       <SectionHeading>{heading}</SectionHeading>
       {grid ? (
         <div className="grid gap-3 sm:grid-cols-2">

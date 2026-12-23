@@ -71,9 +71,10 @@ function ToolCard({
       <p className="rail-detail mt-1.5 font-body text-[0.8rem] leading-snug text-slate">{body}</p>
       <Link
         href={href}
+        prefetch={false}
         onClick={() => trackEvent("house_ad_click", { slot })}
         className="rail-cta mt-3 inline-block rounded-full font-body font-semibold text-white"
-        style={{ background: color }}
+        style={{ background: "var(--color-ink)" }}
       >
         {cta} &rarr;
       </Link>
@@ -82,91 +83,76 @@ function ToolCard({
 }
 
 /**
- * Sticky house-ad columns in the empty margins either side of the page, on
- * laptops and up (1280px+): compact cards at 1280-1399, full cards from
- * 1400. Anchored beside the widest article column (64rem). They promote the site's own tools; the same slots can later
- * hold affiliate or AdSense units.
+ * One relevant resource rail, shown only when there is genuinely enough
+ * desktop space. No ad code or blank ad boxes until monetization is enabled.
+ * Future ad placement is separate from these interactive tools; see ADSENSE_LAYOUT.md.
  */
 export function HouseAdRails() {
   const pathname = usePathname();
   if (!showRails(pathname)) return null;
 
+  const visaOrWork = pathname.startsWith("/visas/") || pathname.startsWith("/occupations/") || pathname === "/updates";
 
   return (
-    <>
-      <aside
-        aria-label="Free tools"
-        className="house-rail house-rail-left"
-      >
-        <div className="pointer-events-auto sticky top-24 flex flex-col gap-4 pt-8">
-          <ToolCard
-            slot="left-quiz"
-            href="/quiz"
-            color="var(--color-brand)"
-            label="Free tool"
-            title="Not sure where to apply?"
-            short="Where to apply?"
-            body="Answer a few questions and get a shortlist matched to your budget and English score."
-            cta="Quiz"
-          />
-          <ToolCard
-            slot="left-wam"
-            href="/wam-calculator"
-            color="var(--color-teal)"
-            label="Free tool"
-            title="What is your WAM?"
-            short="Your WAM?"
-            body="Convert your marks to Australia's grade average."
-            cta="Calculate"
-          />
-          <ToolCard
-            slot="left-points"
-            href="/visas/points-calculator"
-            color="var(--color-violet)"
-            label="Free tool"
-            title="How many PR points do you have?"
-            short="Your PR points?"
-            body="Check your points for the 189, 190 and 491 skilled visas."
-            cta="Points"
-          />
-        </div>
-      </aside>
-
-      <aside
-        aria-label="Free tools"
-        className="house-rail house-rail-right"
-      >
-        <div className="pointer-events-auto sticky top-24 flex flex-col gap-4 pt-8">
-          <div
-            className="rail-card rounded-2xl border border-line bg-paper shadow-card"
-            style={{ borderTop: "4px solid var(--color-coral)" }}
-          >
-            <p className="rail-detail font-utility text-[0.7rem] font-semibold tracking-wider text-coral uppercase">
-              Stay ahead
-            </p>
-            <p className="rail-title mt-1.5 font-display leading-snug font-semibold text-ink">
-              <span className="rail-full">Never miss a deadline</span>
-              <span className="rail-short">Deadline alerts</span>
-            </p>
-            <p className="rail-detail mt-1.5 mb-3 font-body text-[0.8rem] leading-snug text-slate">
-              One email when a deadline or visa rule changes. No spam.
-            </p>
-            <div className="rail-signup">
-              <EmailSignupForm source="side-rail" />
-            </div>
+    <aside aria-label="Useful tools and alerts" className="house-rail house-rail-right">
+      <div className="pointer-events-auto flex flex-col gap-4 pt-8">
+        {visaOrWork ? (
+          <>
+            <ToolCard
+              slot="left-points"
+              href="/visas/points-calculator"
+              color="var(--color-violet)"
+              label="Free tool"
+              title="Estimate skilled visa points"
+              short="Skilled visa points"
+              body="Check your indicative points for the 189, 190 and 491 visas."
+              cta="Calculate"
+            />
+            <ToolCard
+              slot="right-updates"
+              href="/updates"
+              color="var(--color-brand)"
+              label="Visa information"
+              title="Policy updates"
+              short="Policy updates"
+              body="Read changes to visa rules and their effective dates."
+              cta="Read updates"
+            />
+          </>
+        ) : (
+          <>
+            <ToolCard
+              slot="right-cost"
+              href="/cost-calculator"
+              color="var(--color-brand)"
+              label="Free tool"
+              title="Estimate your study costs"
+              short="Study costs"
+              body="Include tuition, rent, health cover and flights in your budget."
+              cta="Calculate"
+            />
+            <ToolCard
+              slot="left-quiz"
+              href="/quiz"
+              color="var(--color-violet)"
+              label="Free tool"
+              title="Find matching courses"
+              short="Course match"
+              body="Explore options based on your budget and preferences."
+              cta="Find a course"
+            />
+          </>
+        )}
+        <div className="rail-card rounded-2xl border border-line bg-paper p-4">
+          <p className="font-body text-sm font-semibold text-ink">Get updates by email</p>
+          <p className="mt-2 mb-3 font-body text-xs leading-relaxed text-slate">
+            Deadline and visa changes. Unsubscribe anytime.
+          </p>
+          <div className="rail-signup">
+            <EmailSignupForm source="side-rail" />
           </div>
-          <ToolCard
-            slot="right-cost"
-            href="/cost-calculator"
-            color="var(--color-sun)"
-            label="Free tool"
-            title="What will it cost?"
-            short="Total cost?"
-            body="Tuition, rent, health cover and flights in one total."
-            cta="Cost"
-          />
         </div>
-      </aside>
-    </>
+      </div>
+    </aside>
   );
 }

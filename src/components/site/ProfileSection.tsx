@@ -3,17 +3,19 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 export function ProfileSection({
   title,
   children,
+  id,
   /** Constrain the body to a comfortable reading measure. Use for
    * prose-heavy sections on wide (max-w-4xl) pages; leave off for
    * sections whose content is a full-width table or fact grid. */
   narrow = false,
 }: {
   title: string;
+  id?: string;
   children: React.ReactNode;
   narrow?: boolean;
 }) {
   return (
-    <section className="scroll-reveal mt-14 border-t border-line pt-10 first:mt-0 first:border-t-0 first:pt-0">
+    <section id={id} className="scroll-mt-6 mt-10 border-t border-line pt-7 first:mt-0 first:border-t-0 first:pt-0 sm:mt-12 sm:pt-8">
       <SectionHeading>{title}</SectionHeading>
       {narrow ? <div className="max-w-2xl">{children}</div> : children}
     </section>
