@@ -9,6 +9,7 @@ export function SearchBar({
   className = "mt-6",
   autoFocus = false,
   variant = "outline",
+  placeholder,
 }: {
   defaultValue?: string;
   className?: string;
@@ -18,6 +19,8 @@ export function SearchBar({
    * softer, fully-rounded box with a leading search icon, for the /search
    * page's help-center-style hero. */
   variant?: "outline" | "pill";
+  /** A fixed prompt for layouts that prioritize immediate clarity. */
+  placeholder?: string;
 }) {
   const router = useRouter();
   const [value, setValue] = useState(defaultValue);
@@ -74,7 +77,7 @@ export function SearchBar({
         </svg>
       )}
       <div className="relative flex min-w-0 flex-1 items-center">
-        {!value && !focused && (
+        {!placeholder && !value && !focused && (
           <div className="pointer-events-none absolute inset-0 flex items-center overflow-hidden">
             <AnimatedPlaceholder />
           </div>
@@ -83,11 +86,12 @@ export function SearchBar({
           ref={inputRef}
           type="text"
           value={value}
+          placeholder={placeholder}
           onChange={(e) => setValue(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           aria-label="Search universities, courses, visas, scholarships and guides"
-          className="w-full min-w-0 flex-1 bg-transparent font-body text-base text-ink outline-hidden!"
+          className="w-full min-w-0 flex-1 bg-transparent font-body text-base text-ink placeholder:text-slate outline-hidden!"
         />
       </div>
       <button

@@ -187,49 +187,51 @@ export default async function Home() {
     <main className="w-full">
       <JsonLd data={websiteJsonLd} />
 
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
 
           {/* Australia-first positioning and a clear next step for each visitor. */}
-          <section aria-labelledby="home-title" className="relative overflow-hidden rounded-[1.5rem] border border-line bg-gradient-to-br from-mist via-paper to-teal/10 px-5 py-7 sm:px-9 sm:py-10 lg:px-10 lg:py-11">
-            <div className="relative grid items-center gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+          <section aria-labelledby="home-title" className="relative overflow-hidden rounded-[1.5rem] border border-line bg-gradient-to-br from-mist via-paper to-teal/10 px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+            <div className="relative grid items-center gap-4 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
               <div className="min-w-0">
                 <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-paper px-3 py-1 font-utility text-xs font-semibold tracking-wide text-brand uppercase">
                   <GlobeIcon className="h-4 w-4" /> Australia
                   <span className="font-body font-medium normal-case tracking-normal text-slate">· Independent guide</span>
                 </p>
-                <h1 id="home-title" className="mt-4 max-w-xl font-display text-[2.35rem] leading-[1.08] font-semibold tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.35rem]">
-                  Your next chapter in <span className="text-brand">Australia.</span>
+                <h1 id="home-title" className="mt-3 max-w-xl font-display text-[2rem] leading-[1.08] font-semibold tracking-tight text-ink text-balance sm:text-4xl lg:text-[2.8rem]">
+                  Study, work &amp; visas in <span className="text-brand">Australia.</span>
                 </h1>
-                <p className="mt-4 max-w-lg font-body text-base leading-relaxed text-slate sm:text-lg">
-                  Study, work or explore visa pathways. Compare courses, fees, scholarships and requirements using information you can check at the source.
+                <p className="mt-3 max-w-lg font-body text-base leading-relaxed text-slate">
+                  Compare universities and costs, explore skilled careers, and understand visa requirements with information you can check at the source.
                 </p>
-                <p className="mt-4 flex items-center gap-2 font-body text-sm font-medium text-ink">
+                <p className="mt-3 flex items-center gap-2 font-body text-sm font-medium text-ink">
                   <CheckBadgeIcon className="h-5 w-5 text-status-open" />
                   Independent information. No paid rankings.
                 </p>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-line bg-paper p-4 shadow-card sm:p-6">
-                <p className="font-display text-xl font-semibold text-ink">What are you looking for?</p>
-                <p className="mt-1 font-body text-sm text-slate">Search Australian universities, courses, visas or scholarships.</p>
-                <SearchBar className="mt-4" variant="pill" />
-                <div className="mt-4 border-t border-line pt-4">
-                  <p className="mb-2 font-body text-xs font-medium text-slate">If you’re studying, show me information for:</p>
-                  <StudentTypeToggle />
-                  <Link
-                    href="/quiz"
-                    prefetch={false}
-                    className="mt-3 inline-flex items-center gap-1 font-body text-sm font-semibold text-brand underline underline-offset-4"
-                  >
-                    Find matching courses in 2 minutes →
+              <nav aria-label="Quick pathways" className="grid grid-cols-3 gap-2 lg:hidden">
+                {[
+                  { label: "Study", href: "/universities" },
+                  { label: "Work", href: "/occupations" },
+                  { label: "Visas", href: "/visas" },
+                ].map((path) => (
+                  <Link key={path.href} href={path.href} prefetch={false} className="flex min-h-11 items-center justify-center rounded-lg border border-line bg-paper font-body text-sm font-semibold text-brand hover:underline">
+                    {path.label} →
                   </Link>
-                </div>
+                ))}
+              </nav>
+
+              <div className="min-w-0 rounded-xl border border-line bg-paper p-4 shadow-card sm:p-5">
+                <p className="font-display text-xl font-semibold text-ink">What are you looking for?</p>
+                <p className="mt-1 font-body text-sm text-slate">Search Australian universities, courses, visas and scholarships.</p>
+                <SearchBar className="mt-3" variant="pill" placeholder="Search courses, visas and more" />
+                <p className="mt-3 font-body text-xs text-slate">Not sure where to start? Choose your pathway below.</p>
               </div>
             </div>
           </section>
 
           {/* The first three paths are links, not new routes or client requests. */}
-          <section aria-labelledby="journeys-title" className="mt-7 sm:mt-8">
+          <section aria-labelledby="journeys-title" className="mt-5 sm:mt-6">
             <h2 id="journeys-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">Choose your pathway</h2>
             <ul className="mt-3 grid gap-3 md:grid-cols-3">
               {JOURNEYS.map(({ title, description, href, action, links, Icon, accent, iconStyle }) => (
@@ -241,7 +243,7 @@ export default async function Home() {
                     <h3 className="font-display text-lg leading-snug font-semibold text-ink">{title}</h3>
                   </div>
                   <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-slate">{description}</p>
-                  <Link href={href} prefetch={false} className="mt-3 inline-flex min-h-10 items-center font-body text-sm font-semibold text-brand hover:underline underline-offset-4">
+                  <Link href={href} prefetch={false} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg bg-ink px-3 py-2 text-center font-body text-sm font-semibold text-paper hover:bg-brand transition-colors">
                     {action} →
                   </Link>
                   <div className="mt-1 flex flex-wrap gap-x-4 border-t border-line pt-2">
@@ -254,6 +256,16 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-mist px-4 py-3">
+              <div className="min-w-0">
+                <p className="font-body text-sm font-semibold text-ink">Planning to study?</p>
+                <p className="font-body text-xs text-slate">Personalize fees and entry information.</p>
+              </div>
+              <StudentTypeToggle />
+              <Link href="/quiz" prefetch={false} className="inline-flex min-h-10 items-center font-body text-sm font-semibold text-brand underline underline-offset-4">
+                Find matching courses →
+              </Link>
+            </div>
           </section>
 
           {heroUpdate && (
