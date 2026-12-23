@@ -11,12 +11,12 @@ export const metadata = pageMetadata({
 
 export default function EditorialPolicyPage() {
   return (
-    <LegalPage title="Editorial Policy" updated="August 28, 2026">
+    <LegalPage title="Editorial Policy" updated="December 23, 2026">
       <p>
         This page sets out how the content on Where To Apply is produced and
-        maintained. The short version: every fact is tied to an official source
-        and a date, narrative writing is edited by a person before it is
-        published, and advertising has no say in what appears.
+        maintained. We aim to link important facts to official sources and
+        verification dates. We use AI-assisted editorial tools, and advertising
+        has no say in what appears.
       </p>
 
       <h2>What counts as a fact here</h2>
@@ -44,11 +44,13 @@ export default function EditorialPolicyPage() {
 
       <h2>Guides and write-ups</h2>
       <p>
-        The how-to guides, university profiles, and subject pages are drafted
-        with AI assistance and then rewritten and fact-checked by a human editor
-        before publishing. That means checking claims against primary sources,
-        removing anything that cannot be supported, and rewriting for accuracy
-        and plain language, not a light proofread. Analysis posts in the
+        We use AI assistance to research, draft, and edit guides, university
+        profiles and subject pages. Our editorial process prioritises checking
+        claims against primary sources, identifying uncertainty, and adding
+        practical comparisons that help students make decisions. AI-assisted
+        work is not presented as personal experience or professional advice.
+        Firsthand accounts are attributed only to actual contributors. We do
+        not publish large batches of generic content to manipulate search rankings. Analysis posts in the
         &ldquo;What we&rsquo;re watching&rdquo; category are labelled as
         estimates and state how confident we are.
       </p>

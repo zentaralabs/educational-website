@@ -6,10 +6,99 @@ import { UniversityScholarships } from "@/components/site/UniversityScholarships
 import { listPublishedScholarships } from "@/lib/queries/public-scholarships";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { SITE_YEAR } from "@/lib/site-config";
+import { formatCurrency } from "@/lib/format";
 import { COLLECTIONS, getCollection } from "@/lib/collections";
 import { listCollectionUniversities } from "@/lib/queries/public-collections";
 import { JsonLd } from "@/lib/json-ld";
 import { composeTitle, pageMetadata } from "@/lib/page-metadata";
+
+// Checked against the universities' published 2027 international fee schedules
+// on 23 December 2026. Notre Dame is a discipline rate, not a fixed course fee.
+const PERTH_BUSINESS_FEES = [
+  {
+    name: "University of Notre Dame Australia",
+    course: "Management and commerce discipline (Fremantle)",
+    amount: 33200,
+    basis: "Discipline rate",
+    source: "https://www.notredame.edu.au/__data/assets/pdf_file/0029/460595/2027-Indicative-Annual-International-Fees.pdf",
+  },
+  {
+    name: "Murdoch University",
+    course: "Bachelor of Business (B1367)",
+    amount: 37800,
+    basis: "First-year indicative course fee",
+    source: "https://www.murdoch.edu.au/study/fees/course-fees/2027-fees",
+  },
+  {
+    name: "Curtin University",
+    course: "Bachelor of Commerce",
+    amount: 41146,
+    basis: "First-year indicative course fee",
+    source: "https://www.curtin.edu.au/study/offering/course-ug-bachelor-of-commerce--b-comrce/?region=int",
+  },
+  {
+    name: "University of Western Australia",
+    course: "Bachelor of Commerce (BP002)",
+    amount: 53000,
+    basis: "Annual international course fee",
+    source: "https://www.fees.uwa.edu.au/Browse/BrowseCourses?feeType=INTUG&feeYear=2027",
+  },
+] as const;
+
+function PerthFeeComparison() {
+  const money = (value: number) => formatCurrency(value, "AUD");
+  const livingBenchmark = 29710;
+  return (
+    <section className="mt-8 space-y-4" aria-labelledby="perth-2027-costs">
+      <div>
+        <p className="font-utility text-xs font-semibold uppercase tracking-wide text-status-open">Checked 23 December 2026</p>
+        <h2 id="perth-2027-costs" className="mt-2 font-display text-2xl font-semibold text-ink">
+          2027 international tuition: compare the same subject
+        </h2>
+        <p className="mt-2 font-body text-sm leading-relaxed text-slate">
+          Business and commerce offer a useful starting point for comparing universities. These published fees are before scholarships and based on full-time study; other courses and subject choices can cost more or less.
+        </p>
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full border-collapse text-left font-body text-sm">
+          <caption className="sr-only">2027 Perth business and commerce fees in Australian dollars</caption>
+          <thead>
+            <tr className="bg-mist">
+              <th scope="col" className="px-4 py-3 font-semibold text-ink">University and fee basis</th>
+              <th scope="col" className="whitespace-nowrap px-4 py-3 font-semibold text-ink">Annual tuition</th>
+              <th scope="col" className="px-4 py-3 font-semibold text-ink">Tuition + living benchmark</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PERTH_BUSINESS_FEES.map((row) => (
+              <tr key={row.name} className="border-t border-line align-top">
+                <th scope="row" className="min-w-44 px-4 py-3 font-normal">
+                  <a href={row.source} className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">{row.name}</a>
+                  <span className="mt-1 block text-xs text-slate">{row.course}</span>
+                  <span className="mt-1 block text-xs text-slate">{row.basis}</span>
+                </th>
+                <td className="whitespace-nowrap px-4 py-3 font-semibold text-ink">{money(row.amount)}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-ink">{money(row.amount + livingBenchmark)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="font-body text-sm leading-relaxed text-slate">
+        The last column adds the {money(livingBenchmark)} single-student annual living-cost benchmark in <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" className="underline underline-offset-4">Home Affairs guidance</a> to tuition. It is an illustration, not your total budget or proof of funds. Add travel, OSHC, visa and other fees; actual living costs and visa rules can change.
+      </p>
+      <div className="rounded-xl border border-line bg-mist p-4 font-body text-sm leading-relaxed text-ink">
+        <p><strong>Edith Cowan University:</strong> its <a href="https://www.ecu.edu.au/degrees/courses/bachelor-of-commerce" className="underline underline-offset-4">Bachelor of Commerce course page</a> currently shows A$42,400 estimated first-year international tuition, but does not label the fee year. Confirm the 2027 amount before using it in a comparison.</p>
+        <p className="mt-3"><strong>Notre Dame:</strong> the A$33,200 figure is the published management and commerce discipline rate, not a guaranteed Bachelor of Commerce fee. Course mix can change the amount.</p>
+        <p className="mt-3"><strong>Scholarship example:</strong> a confirmed 20% tuition award on Curtin&rsquo;s A$41,146 indicative fee would reduce that year&rsquo;s tuition to about A$32,917. Check your written offer and renewal conditions; do not assume you will get the award.</p>
+      </div>
+      <div className="rounded-xl border border-line p-4 font-body text-sm leading-relaxed text-ink">
+        <h3 className="font-display text-lg font-semibold">A separate lower-cost pathway: TAFE</h3>
+        <p className="mt-2"><Link href="/universities/south-metropolitan-tafe" className="underline underline-offset-4">South Metropolitan TAFE</Link> delivers vocational training, not university degrees. Compare its <a href="https://www.tafeinternational.wa.edu.au/sites/default/files/documents/tafe-wa-course-guide-international-students.pdf" className="underline underline-offset-4">international course guide</a> if a vocational qualification or pathway is your goal, including any confirmed university credit and the cost of the next course.</p>
+      </div>
+    </section>
+  );
+}
 
 export const revalidate = 3600;
 
@@ -134,6 +223,18 @@ export default async function CollectionPage({
         </div>
       )}
 
+      {showScholarships && (
+        <>
+          <PerthFeeComparison />
+          <section className="mt-10">
+            <h2 className="font-display text-xl font-semibold text-ink">Broader Perth university shortlist</h2>
+            <p className="mt-2 font-body text-sm leading-relaxed text-slate">
+              These separate estimates use the lowest tuition on record plus a living-cost estimate and setup allowance. They are not 2027 course-specific quotes; compare your actual offer instead.
+            </p>
+          </section>
+        </>
+      )}
+
       {entries.length === 0 ? (
         <p className="mt-8 font-body text-base text-slate">
           Nothing in the dataset currently matches these criteria.
@@ -168,7 +269,7 @@ export default async function CollectionPage({
       {showScholarships && (
         <UniversityScholarships
           heading="Scholarships that lower the Perth figures above"
-          intro="The tuition figures above are before any scholarship. These are the published scholarships on record for the universities in this list, each checked against the university's own page. Amounts, eligible courses and countries change by intake and are often tied to your academic results, so confirm on the linked page before you budget around one."
+          intro="The tuition figures above are before scholarships. These are scholarships recorded in our directory, not guaranteed awards. Eligibility and amounts change by intake, course and country, so verify current terms on the linked university website and in your offer before including an award in your budget."
           universities={entries.map((e) => ({ slug: e.slug, name: e.name }))}
           scholarships={scholarships}
         />
@@ -186,6 +287,12 @@ export default async function CollectionPage({
           </div>
         </section>
       ))}
+
+      {showScholarships && (
+        <p className="mt-5 font-body text-sm leading-relaxed text-slate">
+          Verify migration rules with <a className="underline underline-offset-4" href="https://immi.homeaffairs.gov.au/visas/working-in-australia/regional-migration/eligible-regional-areas">Home Affairs</a>, the <a className="underline underline-offset-4" href="https://immi.homeaffairs.gov.au/supporting/Pages/Work/189-points-table.aspx">regional-study points criteria</a> and <a className="underline underline-offset-4" href="https://www.wa.gov.au/service/immigration/migrant-services/wa-migration-services">WA Migration Services</a> before relying on them.
+        </p>
+      )}
 
       <div className="mt-10 rounded-2xl border border-line bg-mist p-5">
         <h2 className="font-body text-[0.8rem] font-semibold tracking-wide text-slate uppercase">
