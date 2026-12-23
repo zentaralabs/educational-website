@@ -3,20 +3,20 @@ import { CheckBadgeIcon } from "@/components/site/icons";
 
 const POINTS = [
   {
-    h: "Official sources only",
-    d: "Every deadline, fee, and requirement traces to a university, government, or admissions-body page.",
+    h: "Official source links",
+    d: "We prioritize university and government sources, and identify estimates and guidance separately.",
   },
   {
     h: "Dated and re-checked",
-    d: "Each fact carries the date it was last verified, on a quarterly re-verification cadence.",
+    d: "Check the last verified date and original source for details that can change.",
   },
   {
     h: "Independent",
     d: "No university pays for inclusion, a better write-up, or a higher rank. We are not an education agent.",
   },
   {
-    h: "Named editor, public method",
-    d: "Written and maintained by a named operator against a published methodology.",
+    h: "Public editorial process",
+    d: "Our research, AI-assisted editing and verification process are described in our editorial policy.",
   },
 ];
 

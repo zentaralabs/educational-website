@@ -10,13 +10,14 @@ import { HeaderNav } from "@/components/site/HeaderNav";
 export function SiteHeader() {
   return (
     <header className="border-b border-ink/10 bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-4 sm:flex-nowrap">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-0 px-4 py-3 sm:px-6 lg:flex-nowrap">
         <Link
           href="/"
-          className="flex items-center gap-2 whitespace-nowrap font-display text-lg font-semibold tracking-tight text-ink"
+          className="flex min-h-11 items-center gap-2 whitespace-nowrap font-display text-lg font-semibold tracking-tight text-ink"
         >
           <span aria-hidden className="logo-mark" />
-          Where To Apply
+          <span>Where To Apply</span>
+          <span className="ml-1 border-l border-line pl-3 font-utility text-xs font-medium tracking-wide text-slate uppercase">Australia</span>
         </Link>
 
         <HeaderNav />

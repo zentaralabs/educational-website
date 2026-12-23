@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { EmailSignupForm } from "@/components/site/EmailSignupForm";
 import { PostCard } from "@/components/site/PostCard";
-import { ScrollCue } from "@/components/site/ScrollCue";
 import { SearchBar } from "@/components/site/SearchBar";
 import { StudentTypeToggle } from "@/components/site/StudentTypeToggle";
 import { WhyTrust } from "@/components/site/WhyTrust";
@@ -11,6 +10,7 @@ import {
   BuildingIcon,
   CalculatorIcon,
   CalendarIcon,
+  CheckBadgeIcon,
   CoinIcon,
   GlobeIcon,
   PassportIcon,
@@ -27,7 +27,7 @@ import {
 } from "@/lib/queries/public-policy-updates";
 import { getHomepageStats } from "@/lib/queries/public-stats";
 import { listFeaturedUniversities } from "@/lib/queries/public-universities";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_YEAR } from "@/lib/site-config";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site-config";
 import { JsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -56,7 +56,7 @@ const websiteJsonLd = {
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: `Study in Australia ${SITE_YEAR}: Deadlines, Costs & Universities`,
+  title: "Study in Australia: Universities, Costs & Visas",
   description: SITE_DESCRIPTION,
   path: "/",
   type: "website",
@@ -71,6 +71,49 @@ const PRIMARY_TASKS = [
   { label: "Find scholarships", href: "/scholarships", desc: "Funding you can actually apply for.", Icon: CoinIcon },
   { label: "Visa pathways", href: "/visas", desc: "Student, graduate and skilled subclasses.", Icon: PassportIcon },
   { label: "Cost calculator", href: "/cost-calculator", desc: "Tuition, rent, visa and flights for your degree.", Icon: CalculatorIcon },
+];
+
+// Each entry is a distinct visitor goal, not a promise of visa eligibility or jobs.
+const JOURNEYS = [
+  {
+    title: "Study in Australia",
+    description: "Find a course, compare universities and plan your application.",
+    href: "/universities",
+    action: "Explore universities",
+    links: [
+      { label: "Scholarships", href: "/scholarships" },
+      { label: "Intake deadlines", href: "/deadlines" },
+    ],
+    Icon: BookIcon,
+    accent: "border-t-brand",
+    iconStyle: "bg-brand/10 text-brand",
+  },
+  {
+    title: "Work & career pathways",
+    description: "Explore skilled occupations, qualifications and assessment pathways.",
+    href: "/occupations",
+    action: "Explore occupations",
+    links: [
+      { label: "Skilled visa points", href: "/visas/points-calculator" },
+      { label: "Invitation rounds", href: "/visas/invitation-rounds" },
+    ],
+    Icon: BarsIcon,
+    accent: "border-t-teal",
+    iconStyle: "bg-teal/15 text-ink",
+  },
+  {
+    title: "Australian visas",
+    description: "Understand student, graduate, skilled and other visa options.",
+    href: "/visas",
+    action: "Browse visa types",
+    links: [
+      { label: "Policy updates", href: "/updates" },
+      { label: "Step-by-step guides", href: "/guides" },
+    ],
+    Icon: PassportIcon,
+    accent: "border-t-sun",
+    iconStyle: "bg-sun/20 text-ink",
+  },
 ];
 
 const SECONDARY_TASKS = [
@@ -144,84 +187,98 @@ export default async function Home() {
     <main className="w-full">
       <JsonLd data={websiteJsonLd} />
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
 
-          {/* HERO */}
-          <section className="flex min-h-[40vh] flex-col justify-center sm:min-h-[48vh]">
-            <div className="mx-auto w-full min-w-0 max-w-3xl text-center">
-              <h1
-                className="animate-fade-up font-display text-[2rem] leading-[1.1] font-semibold text-ink text-balance sm:text-4xl lg:text-[2.7rem]"
-                style={{ animationDelay: "0ms" }}
-              >
-                Study in Australia,{" "}
-                <span className="text-gradient">sorted</span>
-              </h1>
-
-              <p
-                className="animate-fade-up mx-auto mt-4 max-w-xl font-body text-base text-ink/80 sm:text-lg"
-                style={{ animationDelay: "80ms" }}
-              >
-                Search Australian universities, programs, visas,
-                scholarships, and guides.
-              </p>
-
-              <div
-                className="animate-fade-up"
-                style={{ animationDelay: "120ms" }}
-              >
-                <SearchBar className="mx-auto mt-6 max-w-2xl" variant="pill" />
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-                  <StudentTypeToggle />
-                  <span className="font-body text-sm text-slate">
-                    or{" "}
-                    <Link
-                      href="/quiz"
-                      className="font-medium text-ink underline decoration-status-pending/40 decoration-2 underline-offset-4 transition-colors hover:decoration-status-pending"
-                    >
-                      take the 2-minute course match
-                    </Link>
-                    . Not a lead-gen form, and free.
-                  </span>
-                </div>
+          {/* Australia-first positioning and a clear next step for each visitor. */}
+          <section aria-labelledby="home-title" className="relative overflow-hidden rounded-[1.5rem] border border-line bg-gradient-to-br from-mist via-paper to-teal/10 px-5 py-7 sm:px-9 sm:py-10 lg:px-10 lg:py-11">
+            <div className="relative grid items-center gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+              <div className="min-w-0">
+                <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-paper px-3 py-1 font-utility text-xs font-semibold tracking-wide text-brand uppercase">
+                  <GlobeIcon className="h-4 w-4" /> Australia
+                  <span className="font-body font-medium normal-case tracking-normal text-slate">· Independent guide</span>
+                </p>
+                <h1 id="home-title" className="mt-4 max-w-xl font-display text-[2.35rem] leading-[1.08] font-semibold tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.35rem]">
+                  Your next chapter in <span className="text-brand">Australia.</span>
+                </h1>
+                <p className="mt-4 max-w-lg font-body text-base leading-relaxed text-slate sm:text-lg">
+                  Study, work or explore visa pathways. Compare courses, fees, scholarships and requirements using information you can check at the source.
+                </p>
+                <p className="mt-4 flex items-center gap-2 font-body text-sm font-medium text-ink">
+                  <CheckBadgeIcon className="h-5 w-5 text-status-open" />
+                  Independent information. No paid rankings.
+                </p>
               </div>
 
-              {heroUpdate && (
-                <Link
-                  href="/updates"
-                  className="animate-fade-up mx-auto mt-5 flex max-w-xl items-center gap-2.5 rounded-full border border-line bg-mist px-4 py-2 text-left transition-colors duration-150 hover:border-status-pending/40"
-                  style={{ animationDelay: "160ms" }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-status-pending"
-                  />
-                  <span className="min-w-0 flex-1 truncate font-body text-sm text-ink">
-                    <span className="font-utility text-xs tracking-wide text-slate uppercase">
-                      Latest update{" "}
-                    </span>
-                    {heroUpdate.title}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="flex-shrink-0 font-utility text-xs text-slate"
+              <div className="min-w-0 rounded-2xl border border-line bg-paper p-4 shadow-card sm:p-6">
+                <p className="font-display text-xl font-semibold text-ink">What are you looking for?</p>
+                <p className="mt-1 font-body text-sm text-slate">Search Australian universities, courses, visas or scholarships.</p>
+                <SearchBar className="mt-4" variant="pill" />
+                <div className="mt-4 border-t border-line pt-4">
+                  <p className="mb-2 font-body text-xs font-medium text-slate">If you’re studying, show me information for:</p>
+                  <StudentTypeToggle />
+                  <Link
+                    href="/quiz"
+                    prefetch={false}
+                    className="mt-3 inline-flex items-center gap-1 font-body text-sm font-semibold text-brand underline underline-offset-4"
                   >
-                    {new Date(heroUpdate.announced_date).toLocaleDateString(
-                      "en-AU",
-                      { day: "numeric", month: "short" },
-                    )}{" "}
-                    &rarr;
-                  </span>
-                </Link>
-              )}
+                    Find matching courses in 2 minutes →
+                  </Link>
+                </div>
+              </div>
             </div>
           </section>
 
+          {/* The first three paths are links, not new routes or client requests. */}
+          <section aria-labelledby="journeys-title" className="mt-7 sm:mt-8">
+            <h2 id="journeys-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">Choose your pathway</h2>
+            <ul className="mt-3 grid gap-3 md:grid-cols-3">
+              {JOURNEYS.map(({ title, description, href, action, links, Icon, accent, iconStyle }) => (
+                <li key={href} className={`flex min-w-0 flex-col rounded-xl border border-line border-t-[3px] ${accent} bg-paper p-4 shadow-card sm:p-5`}>
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${iconStyle}`}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-lg leading-snug font-semibold text-ink">{title}</h3>
+                  </div>
+                  <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-slate">{description}</p>
+                  <Link href={href} prefetch={false} className="mt-3 inline-flex min-h-10 items-center font-body text-sm font-semibold text-brand hover:underline underline-offset-4">
+                    {action} →
+                  </Link>
+                  <div className="mt-1 flex flex-wrap gap-x-4 border-t border-line pt-2">
+                    {links.map((link) => (
+                      <Link key={link.href} href={link.href} prefetch={false} className="inline-flex min-h-9 items-center font-body text-xs font-medium text-slate underline underline-offset-3 hover:text-ink">
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {heroUpdate && (
+            <Link
+              href="/updates"
+              prefetch={false}
+              className="mt-5 flex items-center gap-2.5 rounded-xl border border-line bg-mist px-4 py-3 text-left hover:border-brand/40"
+            >
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-status-pending" />
+              <span className="min-w-0 flex-1 font-body text-sm text-ink">
+                <span className="mr-2 font-utility text-xs font-semibold tracking-wide text-slate uppercase">Policy update</span>
+                {heroUpdate.title}
+              </span>
+              <span aria-hidden="true" className="shrink-0 font-utility text-xs text-slate">
+                {new Date(heroUpdate.announced_date).toLocaleDateString("en-AU", { day: "numeric", month: "short" })} →
+              </span>
+            </Link>
+          )}
+
           {/* POPULAR RIGHT NOW — quick jumps, sits under the search */}
-          <section className="scroll-reveal mt-6">
+          <section className="mt-7 sm:mt-8">
             <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className="font-utility text-[0.8rem] font-semibold tracking-wide text-brand uppercase">
-                  Popular right now
+                  Plan your next step
                 </h2>
                 <Link href="/best" className={moreLinkClass}>
                   Browse all shortlists &rarr;
@@ -330,7 +387,7 @@ export default async function Home() {
           {/* START HERE */}
           <section className="scroll-reveal mt-16">
             <div className="rounded-2xl bg-gradient-to-br from-brand/10 via-teal/10 to-sun/15 p-6 sm:p-8">
-              <h2 className={sectionTitleClass}>Start here</h2>
+              <h2 className={sectionTitleClass}>Useful planning tools</h2>
               <ul className="task-list mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {PRIMARY_TASKS.map(({ label, href, desc, Icon }) => (
                   <li key={href}>
@@ -480,14 +537,13 @@ export default async function Home() {
                 ))}
               </>
             ) : (
-              <>Covering Australia in full; more destinations on the way.</>
+              <>Currently focused on Australia.</>
             )}
           </p>
 
           <WhyTrust className="scroll-reveal mt-8" />
       </div>
 
-      <ScrollCue />
     </main>
   );
 }

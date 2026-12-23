@@ -9,36 +9,48 @@ type NavLink = { label: string; href: string; hint?: string };
 type NavItem = NavLink | { label: string; children: NavLink[] };
 
 const NAV: NavItem[] = [
-  { label: "Universities", href: "/universities" },
-  { label: "Scholarships", href: "/scholarships" },
   {
-    label: "Explore",
+    label: "Study",
     children: [
-      { label: "Deadlines", href: "/deadlines", hint: "Application closing dates by intake" },
+      { label: "Universities", href: "/universities", hint: "Explore Australian universities" },
       { label: "Courses", href: "/study", hint: "Browse programs by subject" },
-      { label: "Best universities", href: "/best", hint: "Ranked shortlists by field" },
-      { label: "Compare", href: "/compare", hint: "Universities side by side" },
-      { label: "Cost of living", href: "/cost-of-living", hint: "Monthly budgets by city" },
-      { label: "Cost calculator", href: "/cost-calculator", hint: "Full cost of your degree" },
-      { label: "WAM calculator", href: "/wam-calculator", hint: "Weighted Average Mark from your subject marks" },
-      { label: "IELTS to PTE converter", href: "/ielts-pte-calculator", hint: "Convert your English test score" },
+      { label: "Scholarships", href: "/scholarships", hint: "Find funding opportunities" },
+      { label: "Intake deadlines", href: "/deadlines", hint: "Application closing dates" },
+      { label: "Compare universities", href: "/compare", hint: "Universities side by side" },
+      { label: "University shortlists", href: "/best", hint: "Explore options by goal" },
       { label: "By country", href: "/international", hint: "Applying from India, Nepal, China and more" },
+    ],
+  },
+  {
+    label: "Work",
+    children: [
+      { label: "Skilled occupations", href: "/occupations", hint: "Career and qualification pathways" },
+      { label: "Skilled migration points", href: "/visas/points-calculator", hint: "Estimate your points" },
+      { label: "Invitation rounds", href: "/visas/invitation-rounds", hint: "Published SkillSelect results" },
     ],
   },
   {
     label: "Visas",
     children: [
       { label: "All visa subclasses", href: "/visas", hint: "Student, graduate, skilled, family, working holiday" },
-      { label: "Occupations", href: "/occupations", hint: "Which degree leads to which skilled occupation" },
-      { label: "Updates", href: "/updates", hint: "Student visa & policy changes, dated and sourced" },
+      { label: "Policy updates", href: "/updates", hint: "Student visa and policy changes" },
       { label: "Points calculator", href: "/visas/points-calculator", hint: "Estimate your skilled migration score" },
-      { label: "Invitation rounds", href: "/visas/invitation-rounds", hint: "SkillSelect cut-offs, round by round" },
+    ],
+  },
+  {
+    label: "Tools",
+    children: [
+      { label: "Cost of living", href: "/cost-of-living", hint: "Monthly budgets by city" },
+      { label: "Cost calculator", href: "/cost-calculator", hint: "Estimate your total cost of study" },
+      { label: "Course match", href: "/quiz", hint: "Find courses based on your preferences" },
+      { label: "WAM calculator", href: "/wam-calculator", hint: "Weighted Average Mark" },
+      { label: "IELTS to PTE converter", href: "/ielts-pte-calculator", hint: "Compare English test scores" },
     ],
   },
   {
     label: "Guides",
     children: [
-      { label: "How-to guides", href: "/guides", hint: "Step-by-step, evergreen" },
+      { label: "How-to guides", href: "/guides", hint: "Step-by-step information" },
       { label: "Blog", href: "/blog", hint: "Analysis and longer reads" },
     ],
   },
@@ -48,7 +60,7 @@ const NAV: NavItem[] = [
 // touch (20px line-height + 24px padding at text-sm, 24px + 24px at
 // sm:text-base) instead of the ~32px it was before.
 const linkClass =
-  "rounded-md px-3 py-3 font-body text-sm font-medium whitespace-nowrap text-ink/75 transition-colors duration-150 hover:text-ink sm:text-base";
+  "rounded-md px-2 py-3 font-body text-sm sm:px-3 font-medium whitespace-nowrap text-ink/75 transition-colors duration-150 hover:text-ink sm:text-base";
 
 function isLink(item: NavItem): item is NavLink {
   return "href" in item;
@@ -107,7 +119,8 @@ export function HeaderNav() {
   return (
     <nav
       ref={navRef}
-      className="flex flex-wrap items-center gap-x-1 gap-y-1.5"
+      aria-label="Main navigation"
+      className="relative flex w-full flex-wrap items-center gap-x-0 gap-y-1 sm:gap-x-1 lg:w-auto"
     >
       {NAV.map((item) => {
         if (isLink(item)) {
@@ -127,7 +140,7 @@ export function HeaderNav() {
         const panelId = `${menuId}-${item.label.replace(/\W+/g, "-")}`;
 
         return (
-          <div key={item.label} className="relative">
+          <div key={item.label} className="lg:relative">
             <button
               type="button"
               aria-haspopup="true"
@@ -162,13 +175,14 @@ export function HeaderNav() {
             <div
               id={panelId}
               hidden={!open}
-              className="absolute right-0 top-full z-20 pt-2"
+              className="absolute inset-x-0 top-full z-30 pt-1 lg:inset-x-auto lg:right-0 lg:pt-2"
             >
-              <div className="w-64 rounded-lg border border-ink/10 bg-paper p-1.5 shadow-lg shadow-ink/5">
+              <div className="max-h-[65vh] w-full overflow-y-auto rounded-lg border border-ink/10 bg-paper p-1.5 shadow-lg shadow-ink/5 lg:w-72">
                 {item.children.map((child) => (
                   <Link
                     key={child.href}
                     href={child.href}
+                    prefetch={false}
                     onClick={close}
                     className="block rounded-md px-3 py-2.5 transition-colors duration-150 hover:bg-ink/5"
                   >
