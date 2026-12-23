@@ -195,21 +195,18 @@ h3.font-display,
   }
 }
 
-/* Card primitive — recessed surface, soft hairline, real (subtle) elevation
-   on hover. Replaces the scattered bg-ink/[0.02] + border-ink/10 pattern. */
+/* Reference card: paper surface, quiet border and subtle hover feedback. */
 .card {
-  background: var(--color-mist);
+  background: var(--color-paper);
   border: 1px solid var(--color-line);
-  border-radius: 0.875rem;
+  border-radius: 0.5rem;
   transition:
-    transform 0.16s cubic-bezier(0.16, 0.84, 0.34, 1),
     box-shadow 0.16s ease,
     border-color 0.16s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: var(--shadow-card);
   border-color: color-mix(in srgb, var(--color-status-open) 35%, var(--color-line));
 }
 
@@ -722,30 +719,28 @@ h3.font-display,
 
 /*
  * Page chrome shared by every top-level page (replaces per-page utility
- * strings): hero card, pill eyebrow, big headline.
+ * strings): editorial masthead, label, big headline.
  */
+/* Editorial masthead: leave the information on paper, not in a gradient card.
+   A single dark rule and muted section label carry the visual identity. */
 .page-hero {
-  border: 1px solid var(--color-line);
-  border-radius: 1.5rem;
-  padding: 1.75rem 1.4rem;
-  background:
-    radial-gradient(60rem 18rem at 100% 0%, color-mix(in srgb, var(--color-status-open) 10%, transparent), transparent 60%),
-    linear-gradient(135deg, var(--color-mist), var(--color-paper));
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
+  padding: 1.25rem 0 1.5rem;
+  background: var(--color-paper);
 }
 @media (min-width: 640px) {
   .page-hero {
-    padding: 2.5rem 2.25rem;
+    padding: 1.65rem 0 1.75rem;
   }
 }
 
 .page-eyebrow {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 0.5rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: 99px;
-  border: 1px solid color-mix(in srgb, var(--color-status-open) 25%, transparent);
-  background: color-mix(in srgb, var(--color-status-open) 10%, transparent);
   font-family: var(--font-utility);
   font-size: 0.75rem;
   font-weight: 600;
@@ -757,8 +752,9 @@ h3.font-display,
 .page-title {
   margin-top: 1rem;
   font-family: var(--font-display);
-  font-size: 2.1rem;
-  line-height: 1.1;
+  font-size: 2rem;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--color-ink);
@@ -766,7 +762,7 @@ h3.font-display,
 }
 @media (min-width: 640px) {
   .page-title {
-    font-size: 3rem;
+    font-size: 2.65rem;
   }
 }
 /* An h1 that is not inside a hero (index pages) needs no eyebrow gap. */
@@ -831,51 +827,22 @@ h3.font-display,
 }
 
 
-/* ---- Colour pass -------------------------------------------------------- */
+/* ---- Editorial accents ------------------------------------------------- */
 
-/* Heroes: a saturated wash instead of grey. */
-.page-hero {
-  border-color: color-mix(in srgb, var(--color-brand) 18%, var(--color-line));
-  background:
-    radial-gradient(34rem 16rem at 100% 0%, color-mix(in srgb, var(--color-sun) 30%, transparent), transparent 70%),
-    radial-gradient(30rem 16rem at 0% 100%, color-mix(in srgb, var(--color-teal) 22%, transparent), transparent 70%),
-    linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 12%, white), white);
-}
-.page-eyebrow {
-  border: 0;
-  background: var(--color-brand);
-  color: white;
-}
-.page-eyebrow > span {
-  background: var(--color-sun) !important;
-}
+/* Keep decorative accents consistent. Status colours still communicate
+   actual states such as open/closed deadlines; they are not a colour cycle. */
 .page-title::after {
-  background: linear-gradient(90deg, var(--color-brand), var(--color-teal)) !important;
+  background: var(--color-status-pending) !important;
+  border-radius: 0 !important;
 }
-
-/* Section headings: the accent bar cycles through the palette. */
 .section-bar {
-  background: var(--color-brand) !important;
+  width: 3px;
+  border-radius: 0;
+  background: var(--color-status-open) !important;
 }
-section:nth-of-type(5n + 2) .section-bar { background: var(--color-teal) !important; }
-section:nth-of-type(5n + 3) .section-bar { background: var(--color-sun) !important; }
-section:nth-of-type(5n + 4) .section-bar { background: var(--color-coral) !important; }
-section:nth-of-type(5n + 5) .section-bar { background: var(--color-violet) !important; }
 
-/* Fact tiles: coloured top edge, rotating. */
-.fact-tile {
-  border-top: 4px solid var(--color-brand);
-}
-.fact-tile:nth-child(5n + 2) { border-top-color: var(--color-teal); }
-.fact-tile:nth-child(5n + 3) { border-top-color: var(--color-sun); }
-.fact-tile:nth-child(5n + 4) { border-top-color: var(--color-coral); }
-.fact-tile:nth-child(5n + 5) { border-top-color: var(--color-violet); }
-
-/* Article accents follow a per-chapter colour. */
-.prose-article h2 { --acc: var(--color-brand); }
-.prose-article h2:nth-of-type(4n + 2) { --acc: var(--color-teal); }
-.prose-article h2:nth-of-type(4n + 3) { --acc: var(--color-coral); }
-.prose-article h2:nth-of-type(4n + 4) { --acc: var(--color-violet); }
+/* One editorial accent across article chapters. */
+.prose-article h2 { --acc: var(--color-status-open); }
 .prose-article h2:not(.is-question)::before { color: var(--acc); }
 .prose-article h2:not(.is-question)::after { background: var(--acc); }
 .prose-article h3::before { background: var(--color-sun); }
@@ -898,10 +865,8 @@ section:nth-of-type(5n + 5) .section-bar { background: var(--color-violet) !impo
 .prose-article p strong,
 .prose-article li strong,
 .flow-copy strong {
-  background: linear-gradient(
-    transparent 58%,
-    color-mix(in srgb, var(--color-sun) 38%, transparent) 58%
-  );
+  background: none;
+  padding: 0;
 }
 .prose-article a { color: var(--color-brand); text-decoration-color: color-mix(in srgb, var(--color-brand) 40%, transparent); }
 .prose-article a:hover { text-decoration-color: var(--color-brand); background: color-mix(in srgb, var(--color-brand) 10%, transparent); }
@@ -911,8 +876,10 @@ section:nth-of-type(5n + 5) .section-bar { background: var(--color-violet) !impo
 }
 
 .lead-card {
-  border-left-color: var(--color-brand);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 8%, white), white);
+  border: 0;
+  border-left: 3px solid var(--color-status-pending);
+  border-radius: 0;
+  background: var(--color-paper);
 }
 
 .reading-progress > span {
@@ -969,61 +936,40 @@ section:nth-of-type(5n + 5) .section-bar { background: var(--color-violet) !impo
   left: 0;
   top: 0.2em;
   bottom: 0.2em;
-  width: 5px;
-  border-radius: 99px;
-  background: linear-gradient(var(--color-brand), var(--color-teal));
+  width: 3px;
+  background: var(--color-status-open);
 }
 .popular-card {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 10%, white), color-mix(in srgb, var(--color-sun) 14%, white));
-  border-color: color-mix(in srgb, var(--color-brand) 20%, var(--color-line));
+  background: var(--color-paper);
+  border-color: var(--color-line);
 }
-.task-card { --c: var(--color-brand); border-top: 4px solid var(--c); }
-.task-list > li:nth-child(6n + 2) .task-card { --c: var(--color-teal); }
-.task-list > li:nth-child(6n + 3) .task-card { --c: var(--color-sun); }
-.task-list > li:nth-child(6n + 4) .task-card { --c: var(--color-coral); }
-.task-list > li:nth-child(6n + 5) .task-card { --c: var(--color-violet); }
-.task-list > li:nth-child(6n + 6) .task-card { --c: var(--color-teal); }
-.task-card:hover { border-color: var(--c); }
+.task-card:hover { border-color: var(--color-status-open); }
 .task-icon {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 0.6rem;
-  background: color-mix(in srgb, var(--c) 16%, white);
-  color: var(--c);
+  color: var(--color-status-open);
 }
-.card-accent { border-left: 4px solid var(--color-brand); }
-li:nth-child(4n + 2) > .card-accent { border-left-color: var(--color-teal); }
-li:nth-child(4n + 3) > .card-accent { border-left-color: var(--color-sun); }
-li:nth-child(4n + 4) > .card-accent { border-left-color: var(--color-coral); }
-.post-card { border-left: 4px solid var(--color-brand); }
+.card-accent,
+.post-card {
+  border-left: 2px solid var(--color-line);
+}
 .site-footer {
-  background: linear-gradient(160deg, #14224a, #1b2f6b 55%, #14405f);
-  border-top: 4px solid transparent;
-  border-image: linear-gradient(90deg, var(--color-brand), var(--color-teal), var(--color-sun), var(--color-coral)) 1;
+  background: var(--color-ink);
+  border-top: 3px solid var(--color-status-pending);
 }
 .site-footer .font-display { color: white; }
 
-/* List cards across the site (scholarships, visas, universities, related
-   links, ...) share a rotating coloured left edge, so index pages read as a
-   colourful set rather than a grey stack. */
+/* Reference lists use a quiet, consistent rule rather than a decorative
+   rainbow. The individual components still own semantic status indicators. */
 main li > a[class*="bg-mist"],
 main li > div[class*="bg-mist"],
 main li > a.card,
 main li > .card {
-  border-left: 4px solid var(--color-brand);
+  border-left: 2px solid var(--color-line);
 }
-main li:nth-child(4n + 2) > a[class*="bg-mist"],
-main li:nth-child(4n + 2) > div[class*="bg-mist"],
-main li:nth-child(4n + 2) > .card { border-left-color: var(--color-teal); }
-main li:nth-child(4n + 3) > a[class*="bg-mist"],
-main li:nth-child(4n + 3) > div[class*="bg-mist"],
-main li:nth-child(4n + 3) > .card { border-left-color: var(--color-sun); }
-main li:nth-child(4n + 4) > a[class*="bg-mist"],
-main li:nth-child(4n + 4) > div[class*="bg-mist"],
-main li:nth-child(4n + 4) > .card { border-left-color: var(--color-coral); }
 
 /* Titles on those cards pick up the brand colour on hover. */
 main a[class*="bg-mist"]:hover { border-color: var(--color-brand); }
@@ -1052,36 +998,24 @@ a[aria-current="page"][class*="rounded-full"] {
   flex: none;
 }
 
-/* ---- House-ad side rails ------------------------------------------------
-   Anchored just outside the widest article column (64rem). 1280-1399px gets
-   compact cards (title + button); 1400px+ gets the full cards. */
+/* ---- Contextual desktop resource rail -----------------------------------
+   Only display when it can sit outside the widest article (64rem) without
+   narrowing the reading column. Future paid units must have separate space. */
 .house-rail {
   display: none;
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 6.5rem;
+  width: 12rem;
   pointer-events: none;
 }
-.house-rail-left { left: max(0.25rem, calc(50% - 32rem - 0.5rem - 6.5rem)); }
-.house-rail-right { right: max(0.25rem, calc(50% - 32rem - 0.5rem - 6.5rem)); }
-@media (min-width: 1280px) {
+.house-rail-right { right: calc(50% - 32rem - 1.25rem - 12rem); }
+@media (min-width: 1536px) {
   .house-rail { display: block; }
 }
-.rail-card { padding: 0.65rem; }
-.rail-title { font-size: 0.9rem; }
-.rail-cta { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
-.rail-detail,
-.rail-full { display: none; }
-.rail-short { display: inline; }
-@media (min-width: 1400px) {
-  .house-rail { width: 9.5rem; }
-  .house-rail-left { left: calc(50% - 32rem - 1rem - 9.5rem); }
-  .house-rail-right { right: calc(50% - 32rem - 1rem - 9.5rem); }
-  .rail-card { padding: 1rem; }
-  .rail-title { font-size: 1rem; }
-  .rail-cta { padding: 0.375rem 0.875rem; font-size: 0.8rem; }
-  .rail-detail { display: block; }
-  .rail-full { display: inline; }
-  .rail-short { display: none; }
-}
+.rail-card { padding: 1rem; }
+.rail-title { font-size: 1rem; }
+.rail-cta { padding: 0.5rem 0.875rem; font-size: 0.8125rem; }
+.rail-detail { display: block; }
+.rail-full { display: inline; }
+.rail-short { display: none; }

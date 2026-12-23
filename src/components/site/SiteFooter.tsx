@@ -19,6 +19,7 @@ const EXPLORE = [
 
 const LEARN = [
   { label: "How-to guides", href: "/guides" },
+  { label: "Skilled occupations", href: "/occupations" },
   { label: "Visa subclasses", href: "/visas" },
   { label: "Student & visa updates", href: "/updates" },
   { label: "Points calculator (189, 190, 491)", href: "/visas/points-calculator" },
@@ -52,8 +53,7 @@ export async function SiteFooter() {
             Where To Apply
           </p>
           <p className="mt-2 max-w-xs font-body text-sm text-white/75">
-            Deadlines, entry requirements, tuition, scholarships, and visa
-            pathways for studying at universities in{" "}
+            Independent information on study, skilled career pathways and visas in{" "}
             {joinWithAnd(countries.map((c) => c.name))}.
           </p>
           <p className="mt-3 font-body text-sm text-white/75">
@@ -83,7 +83,7 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <p className={headingCls}>Guides & visas</p>
+          <p className={headingCls}>Work, visas & guides</p>
           <ul className="mt-3 flex flex-col gap-2">
             {LEARN.map((l) => (
               <li key={l.href}>

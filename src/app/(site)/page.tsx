@@ -85,8 +85,6 @@ const JOURNEYS = [
       { label: "Intake deadlines", href: "/deadlines" },
     ],
     Icon: BookIcon,
-    accent: "border-t-brand",
-    iconStyle: "bg-brand/10 text-brand",
   },
   {
     title: "Work & career pathways",
@@ -98,8 +96,6 @@ const JOURNEYS = [
       { label: "Invitation rounds", href: "/visas/invitation-rounds" },
     ],
     Icon: BarsIcon,
-    accent: "border-t-teal",
-    iconStyle: "bg-teal/15 text-ink",
   },
   {
     title: "Australian visas",
@@ -111,8 +107,6 @@ const JOURNEYS = [
       { label: "Step-by-step guides", href: "/guides" },
     ],
     Icon: PassportIcon,
-    accent: "border-t-sun",
-    iconStyle: "bg-sun/20 text-ink",
   },
 ];
 
@@ -190,15 +184,15 @@ export default async function Home() {
       <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
 
           {/* Australia-first positioning and a clear next step for each visitor. */}
-          <section aria-labelledby="home-title" className="relative overflow-hidden rounded-[1.5rem] border border-line bg-gradient-to-br from-mist via-paper to-teal/10 px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+          <section aria-labelledby="home-title" className="border-t-[3px] border-ink pt-5 pb-6 sm:pt-7 sm:pb-8">
             <div className="relative grid items-center gap-4 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
               <div className="min-w-0">
-                <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-paper px-3 py-1 font-utility text-xs font-semibold tracking-wide text-brand uppercase">
+                <p className="inline-flex flex-wrap items-center gap-2 font-utility text-xs font-semibold tracking-wide text-status-open uppercase">
                   <GlobeIcon className="h-4 w-4" /> Australia
                   <span className="font-body font-medium normal-case tracking-normal text-slate">· Independent guide</span>
                 </p>
                 <h1 id="home-title" className="mt-3 max-w-xl font-display text-[2rem] leading-[1.08] font-semibold tracking-tight text-ink text-balance sm:text-4xl lg:text-[2.8rem]">
-                  Study, work &amp; visas in <span className="text-brand">Australia.</span>
+                  Study, work &amp; visas in <span className="text-ink">Australia.</span>
                 </h1>
                 <p className="mt-3 max-w-lg font-body text-base leading-relaxed text-slate">
                   Compare universities and costs, explore skilled careers, and understand visa requirements with information you can check at the source.
@@ -221,7 +215,7 @@ export default async function Home() {
                 ))}
               </nav>
 
-              <div className="min-w-0 rounded-xl border border-line bg-paper p-4 shadow-card sm:p-5">
+              <div className="min-w-0 border-l-2 border-status-pending bg-mist/45 p-4 sm:p-5">
                 <p className="font-display text-xl font-semibold text-ink">What are you looking for?</p>
                 <p className="mt-1 font-body text-sm text-slate">Search Australian universities, courses, visas and scholarships.</p>
                 <SearchBar className="mt-3" variant="pill" placeholder="Search courses, visas and more" />
@@ -233,20 +227,20 @@ export default async function Home() {
           {/* The first three paths are links, not new routes or client requests. */}
           <section aria-labelledby="journeys-title" className="mt-5 sm:mt-6">
             <h2 id="journeys-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">Choose your pathway</h2>
-            <ul className="mt-3 grid gap-3 md:grid-cols-3">
-              {JOURNEYS.map(({ title, description, href, action, links, Icon, accent, iconStyle }) => (
-                <li key={href} className={`flex min-w-0 flex-col rounded-xl border border-line border-t-[3px] ${accent} bg-paper p-4 shadow-card sm:p-5`}>
+            <ul className="mt-3 grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
+              {JOURNEYS.map(({ title, description, href, action, links, Icon }) => (
+                <li key={href} className="flex min-w-0 flex-col py-4 md:px-5 md:first:pl-0 md:last:pr-0">
                   <div className="flex items-center gap-3">
-                    <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${iconStyle}`}>
+                    <span aria-hidden="true" className="flex shrink-0 items-center text-status-open">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="font-display text-lg leading-snug font-semibold text-ink">{title}</h3>
                   </div>
                   <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-slate">{description}</p>
-                  <Link href={href} prefetch={false} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg bg-ink px-3 py-2 text-center font-body text-sm font-semibold text-paper hover:bg-brand transition-colors">
+                  <Link href={href} prefetch={false} className="mt-2 inline-flex min-h-10 items-center self-start font-body text-sm font-semibold text-brand underline underline-offset-4 hover:text-ink transition-colors">
                     {action} →
                   </Link>
-                  <div className="mt-1 flex flex-wrap gap-x-4 border-t border-line pt-2">
+                  <div className="mt-1 flex flex-wrap gap-x-4">
                     {links.map((link) => (
                       <Link key={link.href} href={link.href} prefetch={false} className="inline-flex min-h-9 items-center font-body text-xs font-medium text-slate underline underline-offset-3 hover:text-ink">
                         {link.label}
@@ -256,7 +250,7 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-mist px-4 py-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-line py-3">
               <div className="min-w-0">
                 <p className="font-body text-sm font-semibold text-ink">Planning to study?</p>
                 <p className="font-body text-xs text-slate">Personalize fees and entry information.</p>
@@ -287,7 +281,7 @@ export default async function Home() {
 
           {/* POPULAR RIGHT NOW — quick jumps, sits under the search */}
           <section className="mt-7 sm:mt-8">
-            <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
+            <div className="border-y border-line py-5 sm:py-6">
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className="font-utility text-[0.8rem] font-semibold tracking-wide text-brand uppercase">
                   Plan your next step
@@ -313,7 +307,7 @@ export default async function Home() {
 
           {/* NEXT DEADLINES — the flagship data, always open */}
           {upcoming.length > 0 && (
-            <section className="scroll-reveal mt-16">
+            <section className="mt-12">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className={sectionTitleClass}>Next application deadlines</h2>
                 <Link href="/deadlines" className={moreLinkClass}>
@@ -397,15 +391,15 @@ export default async function Home() {
           )}
 
           {/* START HERE */}
-          <section className="scroll-reveal mt-16">
-            <div className="rounded-2xl bg-gradient-to-br from-brand/10 via-teal/10 to-sun/15 p-6 sm:p-8">
+          <section className="mt-12">
+            <div className="border-y border-line py-6">
               <h2 className={sectionTitleClass}>Useful planning tools</h2>
-              <ul className="task-list mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="task-list mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
                 {PRIMARY_TASKS.map(({ label, href, desc, Icon }) => (
                   <li key={href}>
                     <Link
                       href={href}
-                      className="task-card group flex h-full flex-col gap-1 rounded-xl border border-line bg-paper p-4 shadow-card transition-all duration-150 hover:-translate-y-0.5"
+                      className="task-card group flex h-full flex-col gap-1 border-b border-line py-4 transition-colors"
                     >
                       <span className="task-icon"><Icon className="h-5 w-5" /></span>
                       <span className="mt-0.5 font-body text-[0.95rem] font-semibold text-ink group-hover:underline">
@@ -435,7 +429,7 @@ export default async function Home() {
 
           {/* EXPLORE UNIVERSITIES */}
           {featured.length > 0 && (
-            <section className="scroll-reveal mt-16">
+            <section className="mt-12">
               <div className="mb-4 flex items-baseline justify-between gap-3">
                 <h2 className={sectionTitleClass}>Explore universities</h2>
                 <Link href="/compare/universities" className={moreLinkClass}>
@@ -447,7 +441,7 @@ export default async function Home() {
                   <li key={u.slug}>
                     <Link
                       href={`/universities/${u.slug}`}
-                      className="card card-hover card-accent group flex h-full flex-col gap-1.5 p-4"
+                      className="group flex h-full flex-col gap-1.5 border-b border-line px-1 py-3 hover:bg-mist/35"
                     >
                       <span className="font-body text-[0.98rem] font-semibold text-ink group-hover:underline">
                         {u.name}
@@ -474,7 +468,7 @@ export default async function Home() {
 
           {/* GUIDES + UPDATES */}
           {(recentGuides.length > 0 || recentPosts.length > 0) && (
-            <section className="scroll-reveal mt-16 grid gap-8 sm:grid-cols-2">
+            <section className="mt-12 grid gap-8 sm:grid-cols-2">
               {recentGuides.length > 0 && (
                 <div className="min-w-0">
                   <div className="mb-4 flex items-baseline justify-between gap-3">

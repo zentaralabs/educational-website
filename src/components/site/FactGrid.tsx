@@ -14,11 +14,11 @@ export function Fact({
 }) {
   if (!value) return null;
   return (
-    <div className="rounded-xl border border-line bg-mist px-4 py-3">
+    <div className={`min-w-0 border-b border-line py-3 ${value.length > 140 ? "sm:col-span-2 lg:col-span-3" : ""}`}>
       <dt className="font-utility text-xs font-semibold tracking-wide text-slate uppercase">
         {label}
       </dt>
-      <dd className="mt-1 font-body text-[0.95rem] font-medium text-ink">
+      <dd className="mt-1 font-body text-[0.95rem] font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">
         {value}
       </dd>
     </div>
@@ -27,6 +27,6 @@ export function Fact({
 
 export function FactGrid({ children }: { children: ReactNode }) {
   return (
-    <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</dl>
+    <dl className="mt-3 grid gap-x-6 border-t border-line sm:grid-cols-2 lg:grid-cols-3">{children}</dl>
   );
 }

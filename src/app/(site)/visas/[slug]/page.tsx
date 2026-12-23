@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageJumpLinks } from "@/components/site/PageJumpLinks";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FieldNotes } from "@/components/site/FieldNotes";
 import { GuideContent } from "@/components/site/GuideContent";
@@ -179,7 +180,20 @@ export default async function VisaPage({
         )}
       </div>
 
+      <PageJumpLinks items={[
+        { id: "jump-visa-facts", label: "Fees & key facts" },
+        Boolean(visa.eligibility || streams?.length) && { id: "jump-eligibility", label: "Eligibility" },
+        Boolean(visa.pr_pathway) && { id: "jump-pr-pathway", label: "PR pathways" },
+        Boolean(visa.content) && { id: "jump-visa-guide", label: "How it works" },
+        Boolean(visa.conditions) && { id: "jump-conditions", label: "Conditions" },
+        faqItems.length > 0 && { id: "jump-common-questions", label: "Common questions" },
+        rounds.length > 0 && { id: "jump-invitation-rounds", label: "Invitation rounds" },
+        Boolean(visa.last_verified_at || visa.source_urls?.length) && { id: "jump-sources", label: "Official sources" },
+      ]} />
+      <section id="jump-visa-facts" className="mt-6 scroll-mt-6" aria-labelledby="visa-facts-title">
+      <h2 id="visa-facts-title" className="font-display text-2xl font-semibold text-ink">At a glance</h2>
       <FactGrid>
+        <Fact label="Base application charge" value={visa.base_application_charge} />
         <Fact label="Stay period" value={visa.stay_period} />
         <Fact
           label="Permanent residence"
@@ -193,12 +207,11 @@ export default async function VisaPage({
           label="Points tested"
           value={
             visa.is_points_tested
-              ? `Yes${visa.min_points != null ? `, ${visa.min_points} points needed to be invited` : ""}`
+              ? `Yes${visa.min_points != null ? `, ${visa.min_points} minimum points; invitations may require more` : ""}`
               : "No"
           }
         />
         <Fact label="Age limit" value={visa.age_limit} />
-        <Fact label="Base application charge" value={visa.base_application_charge} />
         <Fact label="Processing time" value={visa.processing_time} />
         <Fact label="English requirement" value={visa.english_requirement} />
         <Fact
@@ -207,6 +220,10 @@ export default async function VisaPage({
         />
         <Fact label="Skilled occupation list" value={visa.occupation_list} />
       </FactGrid>
+      <p className="mt-3 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-slate">
+        These are general reference facts. <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing" target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline underline-offset-4">Check current Home Affairs requirements ↗</a> before applying.
+      </p>
+      </section>
 
       {/* Eligibility checklist + streams sidebar. A two-column grid only when
           the visa actually has streams to show alongside; otherwise the
@@ -229,13 +246,13 @@ export default async function VisaPage({
 
         if (streams && streams.length > 0) {
           return (
-            <div className="mt-10 grid items-start gap-x-10 gap-y-8 lg:grid-cols-[1.6fr_1fr]">
+            <div id="jump-eligibility" className="mt-8 scroll-mt-6 grid items-start gap-x-10 gap-y-8 lg:grid-cols-[1.6fr_1fr]">
               <div>{eligibilityBlock}</div>
               <VisaStreams streams={streams} />
             </div>
           );
         }
-        return <div className="mt-10 max-w-2xl">{eligibilityBlock}</div>;
+        return eligibilityBlock ? <div id="jump-eligibility" className="mt-8 max-w-2xl scroll-mt-6">{eligibilityBlock}</div> : null;
       })()}
 
       {visa.field_notes && (
@@ -247,7 +264,7 @@ export default async function VisaPage({
       )}
 
       {visa.pr_pathway && (
-        <section className="mt-10 max-w-2xl">
+        <section id="jump-pr-pathway" className="mt-8 max-w-2xl scroll-mt-6">
           <SectionHeading>Pathway to permanent residence</SectionHeading>
           <p className="font-body text-base leading-relaxed text-ink">
             {visa.pr_pathway}
@@ -256,26 +273,27 @@ export default async function VisaPage({
       )}
 
       {visa.content && (
-        <section className="mt-10 max-w-2xl">
+        <section id="jump-visa-guide" className="mt-8 max-w-2xl scroll-mt-6">
           <GuideContent content={visa.content} />
         </section>
       )}
 
       {visa.conditions && (
-        <section className="mt-10 max-w-2xl">
+        <section id="jump-conditions" className="mt-8 max-w-2xl scroll-mt-6">
           <SectionHeading>Visa conditions</SectionHeading>
           <GuideContent content={visa.conditions} />
         </section>
       )}
 
       <FaqSection
+        id="jump-common-questions"
         grid
         heading={`${visa.name} (subclass ${visa.code}): common questions`}
         items={faqItems}
       />
 
       {rounds.length > 0 && (
-        <section className="mt-10 border-t border-ink/10 pt-6">
+        <section id="jump-invitation-rounds" className="mt-10 scroll-mt-6 border-t border-ink/10 pt-6">
           <div className="flex items-baseline justify-between gap-3">
             <SectionHeading className="mb-0">
               Recent invitation rounds
@@ -346,7 +364,7 @@ export default async function VisaPage({
         items={guidesLinkingToVisa(slug)}
       />
 
-      <div className="mt-10 flex items-center gap-2 rounded-xl bg-status-open/5 px-4 py-3">
+      <div id="jump-sources" className="mt-10 scroll-mt-6 flex items-center gap-2 rounded-xl bg-status-open/5 px-4 py-3">
         <CheckBadgeIcon className="h-4 w-4 flex-shrink-0 text-status-open" />
         <LastVerified date={visa.last_verified_at} sources={visa.source_urls} />
       </div>

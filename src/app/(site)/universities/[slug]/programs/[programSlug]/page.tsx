@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { PageJumpLinks } from "@/components/site/PageJumpLinks";
+import { StudentTypeToggle } from "@/components/site/StudentTypeToggle";
 import { ProfileSection } from "@/components/site/ProfileSection";
 import { VerifiedInline } from "@/components/site/VerifiedInline";
 import { WhyTrust } from "@/components/site/WhyTrust";
@@ -171,6 +173,9 @@ export default async function ProgramDetailPage({
       (program.pte_overall ?? university.pte_overall),
   );
 
+  const hasAdmissionDetails = Boolean(
+    program.admission_requirements || (program.english_requirements && !hasStructuredEnglishScore),
+  );
   const intlTuition = program.tuition_international ?? university.tuition_international;
   // `city` is stored as "Locality, REGION" (e.g. "Perth, WA"); split for the
   // PostalAddress. Messy multi-campus values fall through as the locality.
@@ -253,7 +258,7 @@ export default async function ProgramDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="mt-4 page-hero">
+      <div className="page-hero">
         <p className="flex flex-wrap items-center gap-2 font-utility text-xs font-semibold tracking-wide text-status-open uppercase">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-status-open" />
           {program.degree_level?.name && <span>{program.degree_level.name}</span>}
@@ -273,7 +278,9 @@ export default async function ProgramDetailPage({
               {program.name}
             </h1>
             <p className="mt-2 font-body text-base text-slate">
-              {university.name}
+              <Link href={`/universities/${university.slug}`} className="font-medium underline underline-offset-4 hover:text-ink">
+                {university.name}
+              </Link>
               {university.city && `, ${university.city}`}
               {university.country?.name && `, ${university.country.name}`}
             </p>
@@ -291,18 +298,68 @@ export default async function ProgramDetailPage({
               rel="noopener noreferrer"
               className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 font-body text-sm font-medium text-paper shadow-md shadow-brand/25 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/15"
             >
-              Apply
+              Apply on provider site
               <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </OutboundLink>
           )}
         </div>
       </div>
 
-      <div className="mt-8 border-t border-ink/10 pt-8">
+      <PageJumpLinks items={[
+        { id: "course-facts", label: "Fees & entry scores" },
+        { id: "about-program", label: "About this course" },
+        hasAdmissionDetails && { id: "admissions", label: "Admissions" },
+        Boolean(curriculumTerms?.length) && { id: "course-structure", label: "Course structure" },
+        subjectOccupations.length > 0 && { id: "career-pathways", label: "Careers" },
+        Boolean(relatedPrograms.length && program.subject) && { id: "related-programs", label: "Similar courses" },
+      ]} />
+
+      <section id="course-facts" className="mt-6 scroll-mt-6" aria-labelledby="course-facts-title">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="course-facts-title" className="font-display text-2xl font-semibold text-ink">At a glance</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-body text-xs text-slate">Student type:</span>
+            <StudentTypeToggle />
+          </div>
+        </div>
+        <div className="mt-3">
+          <ProgramSidebar
+            durationYears={program.duration_years}
+            tuitionDomestic={program.tuition_domestic ?? university.tuition_domestic}
+            tuitionDomesticFromUniversity={program.tuition_domestic == null && university.tuition_domestic != null}
+            tuitionInternationalFromUniversity={program.tuition_international == null && university.tuition_international != null}
+            ieltsFromUniversity={program.ielts_overall == null && university.ielts_overall != null}
+            pteFromUniversity={program.pte_overall == null && university.pte_overall != null}
+            tuitionDomesticIsCsp={program.tuition_domestic_is_csp ?? university.tuition_domestic_is_csp}
+            tuitionInternational={program.tuition_international ?? university.tuition_international}
+            applicationFee={university.application_fee}
+            currency={program.currency ?? university.currency}
+            ieltsOverall={ielts.ielts_overall}
+            ieltsListening={ielts.ielts_listening}
+            ieltsReading={ielts.ielts_reading}
+            ieltsWriting={ielts.ielts_writing}
+            ieltsSpeaking={ielts.ielts_speaking}
+            pteOverall={pte.pte_overall}
+            pteListening={pte.pte_listening}
+            pteReading={pte.pte_reading}
+            pteWriting={pte.pte_writing}
+            pteSpeaking={pte.pte_speaking}
+          />
+          <VerifiedInline
+            date={program.last_verified_at}
+            source={program.source_url}
+            label="Data last checked"
+          />
+        </div>
+      </section>
+
+      <section id="about-program" className="mt-8 scroll-mt-6 border-t border-line pt-6">
         {!hasDescription && (
+          <>
+          <h2 className="mb-4 font-display text-xl font-semibold text-ink">About this program</h2>
           <div className="mb-6 rounded-2xl border border-line bg-mist p-6 font-body text-sm leading-7 text-slate sm:p-7">
             <p className="text-ink">
-              The facts below come from the Commonwealth Register of Institutions and Courses for
+              This course is listed in the Commonwealth Register of Institutions and Courses for
               Overseas Students (CRICOS
               {program.cricos_code ? ` ${program.cricos_code}` : ""}), the official list of courses
               Australian providers may offer to international students.
@@ -334,6 +391,7 @@ export default async function ProgramDetailPage({
               .
             </p>
           </div>
+          </>
         )}
         {hasDescription && (
           <>
@@ -344,7 +402,7 @@ export default async function ProgramDetailPage({
               />
               About this program
             </h2>
-            <div className="mb-6 flex flex-col gap-5 rounded-2xl border border-line bg-mist p-6 font-body text-lg leading-8 text-ink sm:p-7">
+            <div className="mb-6 flex flex-col gap-5 font-body text-base leading-relaxed text-ink">
               {program.description!.split("\n\n").map((paragraph, i) => (
                 <p key={i} className={i === 0 ? "text-pretty font-medium" : undefined}>
                   {paragraph.split("\n").map((line, j, lines) => (
@@ -359,34 +417,20 @@ export default async function ProgramDetailPage({
           </>
         )}
 
-        <div>
-          <ProgramSidebar
-            durationYears={program.duration_years}
-            tuitionDomestic={program.tuition_domestic ?? university.tuition_domestic}
-            tuitionDomesticIsCsp={program.tuition_domestic_is_csp ?? university.tuition_domestic_is_csp}
-            tuitionInternational={program.tuition_international ?? university.tuition_international}
-            applicationFee={university.application_fee}
-            currency={program.currency ?? university.currency}
-            ieltsOverall={ielts.ielts_overall}
-            ieltsListening={ielts.ielts_listening}
-            ieltsReading={ielts.ielts_reading}
-            ieltsWriting={ielts.ielts_writing}
-            ieltsSpeaking={ielts.ielts_speaking}
-            pteOverall={pte.pte_overall}
-            pteListening={pte.pte_listening}
-            pteReading={pte.pte_reading}
-            pteWriting={pte.pte_writing}
-            pteSpeaking={pte.pte_speaking}
+      </section>
+
+      {hasAdmissionDetails && (
+        <ProfileSection id="admissions" title="Admissions">
+          <ProgramAdmissionsBlock
+            admissionRequirements={program.admission_requirements}
+            englishRequirements={program.english_requirements}
+            hasStructuredEnglishScore={hasStructuredEnglishScore}
           />
-          <VerifiedInline
-            date={program.last_verified_at}
-            source={program.source_url}
-          />
-        </div>
-      </div>
+        </ProfileSection>
+      )}
 
       {curriculumTerms && curriculumTerms.length > 0 && (
-        <ProfileSection title="Course structure">
+        <ProfileSection id="course-structure" title="Course structure">
           {/* A parsed block is not necessarily a term (many programs store the
               whole structure as one block), so only describe a count when
               there are several; never claim "1 term" for a multi-year degree. */}
@@ -459,7 +503,7 @@ export default async function ProgramDetailPage({
       )}
 
       {occupations.length > 0 && (
-        <ProfileSection title="Career & PR pathway">
+        <ProfileSection id="career-pathways" title="Career & skilled migration pathways">
           <p className="mb-4 flex items-center gap-2 font-body text-sm text-slate">
             <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 text-status-open">
               <PassportIcon className="h-3.5 w-3.5" />
@@ -539,7 +583,7 @@ export default async function ProgramDetailPage({
       )}
 
       {occupations.length === 0 && subjectOccupations.length > 0 && (
-        <ProfileSection title="Career & PR pathway">
+        <ProfileSection id="career-pathways" title="Career & skilled migration pathways">
           <p className="font-body text-sm text-slate">
             Which careers {program.subject?.name ? `in ${program.subject.name} ` : ""}lead to
             skilled migration depends on the occupation, not the degree title. See the{" "}
@@ -555,19 +599,8 @@ export default async function ProgramDetailPage({
         </ProfileSection>
       )}
 
-      {(program.admission_requirements ||
-        (program.english_requirements && !hasStructuredEnglishScore)) && (
-        <ProfileSection title="Admissions">
-          <ProgramAdmissionsBlock
-            admissionRequirements={program.admission_requirements}
-            englishRequirements={program.english_requirements}
-            hasStructuredEnglishScore={hasStructuredEnglishScore}
-          />
-        </ProfileSection>
-      )}
-
       {relatedPrograms.length > 0 && program.subject && (
-        <ProfileSection title={`More ${program.subject.name} programs`}>
+        <ProfileSection id="related-programs" title={`More ${program.subject.name} programs`}>
           <div className="flex flex-col gap-2">
             {relatedPrograms.map((rp) => (
               <Link
