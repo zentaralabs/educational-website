@@ -75,7 +75,9 @@ export async function generateMetadata({
     ]);
     return pageMetadata({
       title,
-      description: `${a.name} compared with ${b.name} for international students: tuition, selectivity, entry requirements, and how the two differ.`,
+      description: slug === "monash-university-vs-unsw-sydney"
+        ? "Compare Monash and UNSW for 2027 international study, including Master of IT entry pathways, tuition, credit, and funding for applicants from Nepal."
+        : `${a.name} compared with ${b.name} for international students: tuition, selectivity, entry requirements, and how the two differ.`,
       path: `/compare/${slug}`,
       type: "article",
     });
@@ -191,7 +193,7 @@ function chooseIf(a: Uni, b: Uni): { name: string; reasons: string[] }[] {
   ].filter((c) => c.reasons.length > 0);
 }
 
-function pairFaq(a: Uni, b: Uni): FaqItem[] {
+function pairFaq(a: Uni, b: Uni, isMonashUnsw = false): FaqItem[] {
   const items: FaqItem[] = [];
   const at = a.minTuition;
   const bt = b.minTuition;
@@ -236,9 +238,146 @@ function pairFaq(a: Uni, b: Uni): FaqItem[] {
   });
   items.push({
     q: `Can I apply to both ${a.name} and ${b.name}?`,
-    a: `Yes. Australian universities assess applications independently and many charge international students no application fee, so applying to both and comparing your offers is normal.`,
+    a: isMonashUnsw
+      ? "Yes. For international graduate applications, Monash normally charges A$125 and UNSW A$150. Compare your offers, and confirm any waivers before budgeting for both fees."
+      : `Yes. Australian universities assess applications independently and many charge international students no application fee, so applying to both and comparing your offers is normal.`,
   });
   return items;
+}
+
+
+/** Course-level information, intentionally scoped to the Monash / UNSW comparison. */
+function MonashUnswMitGuide() {
+  const linkClass = "font-medium text-ink underline underline-offset-2";
+  return (
+    <section aria-labelledby="mit-comparison" className="mt-10 border-t border-line pt-6">
+      <p className="font-body text-xs font-semibold tracking-wide text-slate uppercase">
+        2027 entry · Master of Information Technology
+      </p>
+      <h2 id="mit-comparison" className="mt-2 font-display text-xl font-semibold text-ink">
+        Monash or UNSW for a Master of IT?
+      </h2>
+      <div className="mt-3 space-y-4 font-body text-base leading-relaxed text-ink">
+        <p>
+          Start with your transcript, not the university rankings. Both degrees normally take two
+          years of full-time study, but the amount of credit you receive can materially change your
+          tuition bill and the time you spend in Australia.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-line bg-mist p-4">
+            <h3 className="font-display text-lg font-semibold">Monash · Clayton, Melbourne</h3>
+            <p className="mt-2 text-sm">
+              <strong>Changing careers?</strong> An equivalent bachelor’s degree in any field with
+              a 60% minimum average can be considered for the two-year route.
+            </p>
+            <p className="mt-2 text-sm">
+              <strong>Already studied IT?</strong> The 18-month route requires relevant prior
+              qualifications and the same minimum average, with coverage of programming (Java
+              and Python), algorithms, architecture, operating systems, networking and databases.
+            </p>
+            <p className="mt-2 text-sm">
+              Standard teaching for 2027 begins on 1 March or 26 July, depending on your semester.
+              Check application dates separately.
+            </p>
+            <p className="mt-2 text-sm">
+              <a className={linkClass} href="https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true">International course C6001</a>
+              {" · "}
+              <a className={linkClass} href="https://www.monash.edu/students/admin/dates/summary-dates">Semester calendar</a>
+            </p>
+          </div>
+          <div className="rounded-xl border border-line bg-mist p-4">
+            <h3 className="font-display text-lg font-semibold">UNSW · Kensington, Sydney</h3>
+            <p className="mt-2 text-sm">
+              <strong>Changing careers?</strong> A bachelor’s degree in another field with a 65%
+              equivalent average may qualify you for the combined Graduate Certificate and Master
+              of IT pathway. Apply to the master’s program and check the progression terms in your offer.
+            </p>
+            <p className="mt-2 text-sm">
+              <strong>Already studied IT?</strong> Direct admission requires a relevant bachelor’s
+              degree with an equivalent average of 65%. Prior credit may reduce the length to
+              1.7 years for an eligible three-year degree or one year for an eligible four-year
+              honours-equivalent degree. Up to two areas of specialisation are available.
+            </p>
+            <p className="mt-2 text-sm">
+              Terms 1, 2 and 3 are listed; check which is available for your application.
+            </p>
+            <p className="mt-2 text-sm">
+              <a className={linkClass} href="https://www.unsw.edu.au/study/postgraduate/master-of-information-technology?studentType=International">International course 8543</a>
+              {" · "}
+              <a className={linkClass} href="https://www.unsw.edu.au/study/international-students/admissions-info">International admissions dates</a>
+            </p>
+          </div>
+        </div>
+        <h3 className="font-display text-lg font-semibold">What to budget for 2027</h3>
+        <p>
+          Monash lists A$57,540 for a full-time year of 48 credit points in 2027. UNSW’s
+          <a className={linkClass} href="https://www.unsw.edu.au/student/managing-your-studies/fees/international"> 2027 fee schedule</a>
+          {" "}prices postgraduate Computer Science (COMP) units at A$1,375 per unit of credit.
+          A hypothetical 48-credit year taken entirely at this rate costs A$66,000; this is an
+          example, not the advertised program amount. Ask UNSW for an estimate based on your
+          actual unit selection. Both estimates exclude living expenses and fees may rise each year.
+        </p>
+        <p>
+          Compare the tuition for your entire proposed study plan, then add accommodation,
+          everyday expenses, health cover and one-off costs such as flights. Use the
+          <a className={linkClass} href="https://costofliving.studyaustralia.gov.au/"> Study Australia living cost calculator</a>
+          {" "}for each city, and subtract only funding you have confirmed. Don’t treat the
+          institution-wide budget table above as a quote for either master’s degree.
+        </p>
+        <h3 className="font-display text-lg font-semibold">Funding and applications from Nepal</h3>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>Monash:</strong> Eligible new students from Nepal who receive a full offer can
+            be automatically considered for a one-time grant of A$5,000, A$10,000 or A$15,000,
+            paid over two semesters. Confirm that C6001 is eligible, and check award conditions.
+            {" "}<a className={linkClass} href="https://www.monash.edu/study/fees-scholarships/international-study-grants">2027 grant details</a>.
+          </li>
+          <li>
+            <strong>UNSW:</strong> Nepalese citizens may qualify for the International Student Award,
+            which contributes 20% of tuition for eligible 2027 entrants. Prepare a personal
+            statement of no more than 500 words. For a packaged pathway, confirm which
+            portion of the program is covered.
+            {" "}<a className={linkClass} href="https://www.scholarships.unsw.edu.au/international-student-award">Award eligibility and application</a>.
+          </li>
+          <li>
+            <strong>UNSW Term 2:</strong> The separate Scientia scholarship application closes
+            26 February 2027 and requires a qualifying admission offer by that date. The typical
+            offshore admission deadline is 25 February; apply considerably earlier to allow
+            time for assessment.
+            {" "}<a className={linkClass} href="https://www.scholarships.unsw.edu.au/scholarships/id/2017">Term 2 scholarship round</a>
+            {" · "}<a className={linkClass} href="https://www.unsw.edu.au/study/international-students/admissions-info">Admissions timetable</a>.
+          </li>
+          <li>
+            <strong>Before submitting:</strong> If you are applying directly to UNSW from Nepal
+            and your offer requires a Genuine Student assessment and financial declaration,
+            UNSW says a registered agent or regional manager must complete the declaration with you.
+            {" "}<a className={linkClass} href="https://www.unsw.edu.au/study/how-to-apply/international/gs-requirement">UNSW’s declaration process</a>.
+          </li>
+        </ul>
+        <p>
+          Standard international graduate application fees are A$125 at Monash and A$150 at UNSW,
+          unless an exemption or waiver applies. Budget A$275 for two applications without waivers.
+          {" "}<a className={linkClass} href="https://www.monash.edu/graduate-study/faqs">Monash fee FAQ</a>
+          {" · "}<a className={linkClass} href="https://www.unsw.edu.au/study/how-to-apply/fees">UNSW application fees</a>.
+        </p>
+        <div className="rounded-xl border border-line bg-mist p-4">
+          <h3 className="font-display text-lg font-semibold">How to make the decision</h3>
+          <p className="mt-2">
+            If your background is outside IT, compare Monash’s direct route with UNSW’s packaged
+            one, including any progression requirements. If you already hold an IT degree, send
+            your transcript and course outlines to both admissions teams for a credit assessment.
+            A four-year degree from Nepal does not automatically qualify as Australian honours.
+            Compare written offers on study length, remaining units, fees and confirmed funding.
+            Minimum marks alone do not guarantee a place.
+          </p>
+        </div>
+        <p className="text-xs text-slate">
+          Course, fee and funding details checked against the linked official sources on 23 December
+          2026. Reconfirm the details for your intake before applying.
+        </p>
+      </div>
+    </section>
+  );
 }
 
 export default async function ComparisonPage({
@@ -272,8 +411,19 @@ export default async function ComparisonPage({
       { label: `${a.name} vs ${b.name}` },
     ];
     const intro = pairIntro(ca, cb);
-    const faq = pairFaq(ca, cb);
-    const choices = chooseIf(ca, cb);
+    const faq = pairFaq(ca, cb, showScholarships);
+    const choices = chooseIf(ca, cb)
+      .map((choice) =>
+        showScholarships
+          ? {
+              ...choice,
+              reasons: choice.reasons.filter(
+                (reason) => reason !== "You would rather not pay an application fee",
+              ),
+            }
+          : choice,
+      )
+      .filter((choice) => choice.reasons.length > 0);
 
     const budget = (u: Uni) =>
       u.firstYearBudget != null
@@ -300,22 +450,26 @@ export default async function ComparisonPage({
         a: ca.minTuition != null ? `from ${formatCurrency(ca.minTuition, "AUD")}/yr` : null,
         b: cb.minTuition != null ? `from ${formatCurrency(cb.minTuition, "AUD")}/yr` : null,
       },
-      { label: "First-year budget", a: budget(ca), b: budget(cb) },
+      { label: showScholarships ? "First-year budget (general estimate)" : "First-year budget", a: budget(ca), b: budget(cb) },
       {
         label: "English (IELTS)",
         a: ca.ieltsOverall != null ? ca.ieltsOverall.toFixed(1) : null,
         b: cb.ieltsOverall != null ? cb.ieltsOverall.toFixed(1) : null,
       },
       {
-        label: "Application fee",
+        label: showScholarships ? "International graduate application fee" : "Application fee",
         a:
-          ca.applicationFee == null
+          showScholarships
+            ? "A$125 (standard)"
+            : ca.applicationFee == null
             ? null
             : ca.applicationFee === 0
               ? "None"
               : formatCurrency(ca.applicationFee, "AUD"),
         b:
-          cb.applicationFee == null
+          showScholarships
+            ? "A$150 (standard)"
+            : cb.applicationFee == null
             ? null
             : cb.applicationFee === 0
               ? "None"
@@ -426,6 +580,8 @@ export default async function ComparisonPage({
             </div>
           )}
 
+          {showScholarships && <MonashUnswMitGuide />}
+
           {showScholarships && (
             <UniversityScholarships
               heading={`Scholarships at ${a.name} and ${b.name}`}
@@ -485,9 +641,10 @@ export default async function ComparisonPage({
           </div>
 
           <p className="mt-8 font-body text-xs text-slate">
-            Tuition figures are approximate and drawn from this site&rsquo;s
-            database, and selectivity is a band, not an official rate. This is
-            general information, not admissions advice.
+            {showScholarships
+              ? "The institution-wide comparison uses database estimates; the Master of IT section uses the linked official university sources."
+              : "Tuition figures are approximate and drawn from this site’s database."}
+            {" "}Selectivity is a band, not an official rate. This is general information, not admissions advice.
           </p>
         </div>
       </main>
