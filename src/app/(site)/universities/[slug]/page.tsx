@@ -19,6 +19,7 @@ import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { FaqSection } from "@/components/site/FaqSection";
 import { faqJsonLd, universityFaq } from "@/lib/faq";
 import { INTAKE_YEAR, SITE_URL, SITE_YEAR } from "@/lib/site-config";
+import { MELBOURNE_DEADLINE_ENTRY_YEAR, MELBOURNE_DEADLINE_SLUG } from "@/lib/deadline-detail";
 import { deadlineBadgeStatus, formatDeadlineDateLong } from "@/lib/deadline-status";
 import { formatCurrency, selectivityLabel } from "@/lib/format";
 import { getPublishedProgramsForUniversity } from "@/lib/queries/public-programs";
@@ -78,9 +79,10 @@ export async function generateMetadata({
   const university = await getPublishedUniversity(slug);
   if (!university) return {};
 
+  const deadlineYear = slug === MELBOURNE_DEADLINE_SLUG ? MELBOURNE_DEADLINE_ENTRY_YEAR : INTAKE_YEAR;
   const title = composeTitle(university.name, [
-    `Fees, Entry Requirements & Deadlines ${INTAKE_YEAR}`,
-    `Fees, Entry & Deadlines ${INTAKE_YEAR}`,
+    `Fees, Entry Requirements & Deadlines ${deadlineYear}`,
+    `Fees, Entry & Deadlines ${deadlineYear}`,
     `Fees & Entry Requirements ${SITE_YEAR}`,
     `Fees & Entry ${SITE_YEAR}`,
   ]);
@@ -342,7 +344,15 @@ export default async function UniversityProfilePage({
           fact so it's citable without context. */}
       {nextDeadline && (
         <p className="mt-6 rounded-md border border-ink/15 bg-ink/[0.02] px-4 py-3 font-body text-base text-ink">
-          {nextDeadline.date_kind === "closing_date" ? (
+          {university.slug === MELBOURNE_DEADLINE_SLUG && nextDeadline.date_kind === "closing_date" ? (
+            <>
+              The next listed direct international undergraduate closing date is{" "}
+              <strong className="font-semibold">
+                {formatDeadlineDateLong(nextDeadline.deadline_date, nextDeadline.date_kind)}
+              </strong>
+              . Check your course for availability; graduate coursework deadlines differ by course.
+            </>
+          ) : nextDeadline.date_kind === "closing_date" ? (
             <>
               The closing date to apply to {university.name} for its next intake
               {nextDeadline.deadline_type?.name
@@ -626,7 +636,17 @@ export default async function UniversityProfilePage({
 
       {deadlines.length > 0 && (
         <ProfileSection title="Application deadlines">
-          {deadlines.every((d) => d.is_rolling) ? (
+          {university.slug === MELBOURNE_DEADLINE_SLUG ? (
+            <p className="mb-4 font-body text-base leading-relaxed text-slate">
+              These are the published dates for direct international undergraduate
+              entry. Graduate coursework application dates vary by faculty and course.
+              Some degrees require earlier application or selection tasks. Read the{" "}
+              <Link href={`/universities/${university.slug}/deadlines`} className="underline underline-offset-2">
+                detailed international deadlines guide
+              </Link>
+              {" "}before applying.
+            </p>
+          ) : deadlines.every((d) => d.is_rolling) ? (
             <p className="mb-4 font-body text-base leading-relaxed text-slate">
               {university.name} assesses international applications on a rolling
               basis rather than by a single fixed date. Apply as early as you

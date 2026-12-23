@@ -114,39 +114,23 @@ const PER_UNI = {
     },
   ],
   "university-of-melbourne": [
+    // Verified direct undergraduate dates only. Graduate coursework deadlines
+    // are course-specific: do not seed invented general dates for Melbourne.
     {
       type: "Semester 1",
       level: "Undergraduate",
       date: "2026-11-30",
-      note: "Closing date for direct international undergraduate applications for the start-year (Semester 1) 2027 intake, published by the University of Melbourne. Degrees with supplementary tasks such as Fine Arts and Music close before September. Applicants with an Australian Year 12 or an IB completed in Australia or New Zealand apply through VTAC, which closes in late September.",
+      note: "Published closing date for direct international undergraduate applications for start-year 2027. Courses with additional selection tasks may close earlier; the Australian Year 12 and Australia/New Zealand IB start-year routes generally use VTAC.",
       source:
-        "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/entry-requirements/important-dates",
+        "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/applications",
     },
     {
       type: "Semester 2",
       level: "Undergraduate",
       date: "2027-05-31",
-      note: "Closing date for direct international undergraduate applications for the mid-year (Semester 2) 2027 intake, published by the University of Melbourne. Only a limited set of courses is available mid-year.",
+      note: "Published closing date for direct international undergraduate applications for mid-year 2027, where the course offers July entry. Graduate coursework dates vary by faculty and course.",
       source:
-        "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/entry-requirements/important-dates",
-    },
-    {
-      type: "Semester 1",
-      level: "Graduate",
-      date: "2026-10-31",
-      is_rolling: true,
-      note: "Melbourne assesses most graduate coursework applications as they arrive and closes courses once they are full, so there is no single closing date. For a Semester 1 2027 (February or March) start, apply as early as you can; competitive courses fill months ahead. Each course page lists its own dates.",
-      source:
-        "https://study.unimelb.edu.au/how-to-apply/graduate-coursework-study/international-applications",
-    },
-    {
-      type: "Semester 2",
-      level: "Graduate",
-      date: "2027-04-15",
-      is_rolling: true,
-      note: "Melbourne assesses most graduate coursework applications on a rolling basis and closes courses once full. For a July 2027 start, apply as early as you can; not every course runs a mid-year intake. Each course page lists its own dates.",
-      source:
-        "https://study.unimelb.edu.au/how-to-apply/graduate-coursework-study/international-applications",
+        "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/applications",
     },
   ],
   "unsw-sydney": [

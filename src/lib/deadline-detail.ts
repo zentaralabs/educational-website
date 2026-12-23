@@ -1,3 +1,8 @@
+// The sourced Melbourne guide covers 2027 entry; do not increment the year
+// just because a new calendar year starts. Update with the next verified dates.
+export const MELBOURNE_DEADLINE_SLUG = "university-of-melbourne";
+export const MELBOURNE_DEADLINE_ENTRY_YEAR = 2027;
+
 /**
  * Universities whose `/universities/{slug}/deadlines` page is worth
  * indexing: they publish a firm international closing date, or carry

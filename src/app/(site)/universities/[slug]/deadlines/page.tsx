@@ -7,7 +7,7 @@ import { VerifiedInline } from "@/components/site/VerifiedInline";
 import { WhyTrust } from "@/components/site/WhyTrust";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { formatDeadlineDateLong } from "@/lib/deadline-status";
-import { DEADLINE_PAGE_INDEXED } from "@/lib/deadline-detail";
+import { DEADLINE_PAGE_INDEXED, MELBOURNE_DEADLINE_SLUG as MELBOURNE_SLUG, MELBOURNE_DEADLINE_ENTRY_YEAR as MELBOURNE_ENTRY_YEAR } from "@/lib/deadline-detail";
 import { faqJsonLd, RMIT_APPLICATION_FEE_NOTE, RMIT_SLUG } from "@/lib/faq";
 import { formatCurrency } from "@/lib/format";
 import { INTAKE_YEAR } from "@/lib/site-config";
@@ -22,6 +22,156 @@ import { JsonLd } from "@/lib/json-ld";
 import { composeTitle, pageMetadata } from "@/lib/page-metadata";
 
 export const revalidate = 3600;
+
+const MELBOURNE_UNDERGRAD_URL = "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/applications";
+const MELBOURNE_GRAD_URL = "https://study.unimelb.edu.au/how-to-apply/graduate-coursework-study/international-applications/applications";
+const MELBOURNE_FEE_ANSWER =
+  "New direct international applicants generally pay a non-refundable A$154 per application. Check the University of Melbourne’s exemption rules before paying.";
+const MELBOURNE_FAQ = [
+  {
+    q: "When is the University of Melbourne application deadline for international students?",
+    a: "For direct undergraduate applications, start-year 2027 closed on 30 November 2026. The listed deadline for mid-year 2027 is 31 May 2027 where July entry is available. Graduate coursework dates vary by course and faculty.",
+  },
+  {
+    q: "Can I apply to the University of Melbourne after the deadline?",
+    a: "The university may consider late applications if places remain, but this is not guaranteed. Some courses, including those requiring auditions, set earlier strict deadlines. Check your particular course before submitting a late application.",
+  },
+  {
+    q: "Can I apply to the University of Melbourne with Nepal Grade 12?",
+    a: "Applicants with an overseas secondary qualification normally use the university’s direct application route. Nepal’s NEB Grade 12 is not named on the published recognised qualifications list; the university assesses unlisted qualifications when you apply. Confirm your course prerequisites, documents and English requirements before paying the application fee.",
+  },
+  {
+    q: "Do I need an education agent for graduate coursework?",
+    a: "Applicants who last studied in Nepal may generally apply directly. The university has different document-verification rules for some applicants who last studied elsewhere, including those who completed tertiary study in India. Check its authorised agent guidance based on where you studied, not just your citizenship.",
+  },
+  {
+    q: "How much does it cost to apply to the University of Melbourne?",
+    a: MELBOURNE_FEE_ANSWER,
+  },
+];
+
+function MelbourneDeadlinesGuide() {
+  const linkClass = "font-medium text-status-open underline underline-offset-2";
+  return (
+    <section aria-labelledby="melbourne-dates" className="mt-6">
+      <div className="rounded-xl border border-line bg-mist px-5 py-4">
+        <p className="font-body text-xs font-semibold tracking-wide text-slate uppercase">
+          Direct international undergraduate · mid-year 2027
+        </p>
+        <p className="mt-1 font-display text-2xl font-semibold text-ink sm:text-3xl">
+          <time dateTime="2027-05-31">31 May 2027</time>
+        </p>
+        <p className="mt-1 font-body text-sm text-slate">
+          Only for degrees that offer July entry. Postgraduate dates vary by course.
+        </p>
+      </div>
+      <div className="mt-6 space-y-4 font-body text-base leading-relaxed text-ink">
+        <h2 id="melbourne-dates" className="font-display text-xl font-semibold">
+          Application dates for 2027 entry
+        </h2>
+        <div className="overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[25rem] border-collapse text-left text-sm">
+            <thead className="bg-mist text-slate">
+              <tr>
+                <th scope="col" className="px-3 py-3">Application route</th>
+                <th scope="col" className="px-3 py-3">Start-year 2027</th>
+                <th scope="col" className="px-3 py-3">Mid-year 2027</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-line">
+                <th scope="row" className="px-3 py-3 font-medium">Direct international undergraduate</th>
+                <td className="px-3 py-3"><time dateTime="2026-11-30">30 Nov 2026</time></td>
+                <td className="px-3 py-3"><time dateTime="2027-05-31">31 May 2027</time></td>
+              </tr>
+              <tr className="border-t border-line">
+                <th scope="row" className="px-3 py-3 font-medium">International graduate coursework</th>
+                <td className="px-3 py-3">Check your course</td>
+                <td className="px-3 py-3">Check your course</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-slate">
+          Sources: <a className={linkClass} href={MELBOURNE_UNDERGRAD_URL}>Undergraduate application dates</a>
+          {" · "}<a className={linkClass} href={MELBOURNE_GRAD_URL}>Graduate application dates</a>.
+          {" "}The start-year undergraduate date has passed. Some degrees have earlier cut-offs.
+        </p>
+        <h3 className="font-display text-lg font-semibold">Applying from Nepal</h3>
+        <p>
+          If you completed Nepal’s NEB Grade 12, use Melbourne’s direct international
+          undergraduate application route. That is an application method, not a guarantee of
+          direct entry. NEB is not named on the university’s published
+          {" "}<a className={linkClass} href="https://study.unimelb.edu.au/how-to-apply/undergraduate-study/recognised-vce-equivalent-qualifications">recognised qualifications list</a>.
+          {" "}Unlisted qualifications are assessed individually when you apply; a foundation
+          pathway may be necessary. Check your preferred degree’s subject and English requirements
+          and ask the university what documents it needs before paying.
+          {" "}<a className={linkClass} href="https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/entry-requirements">Entry requirements</a>
+          {" · "}<a className={linkClass} href="https://study.unimelb.edu.au/support/contact">Contact Future Students</a>.
+        </p>
+        <p>
+          For a direct undergraduate application, list up to three course preferences in one
+          submission, in your preferred order. Once the university can offer your highest
+          eligible preference, it does not assess the remaining choices. Do not submit duplicate
+          applications; multiple separate submissions may hold up assessment. The standard
+          non-refundable fee for new direct international applicants is A$154 per application
+          unless exempt.
+          {" "}<a className={linkClass} href={MELBOURNE_UNDERGRAD_URL}>Application instructions</a>
+          {" · "}<a className={linkClass} href="https://study.unimelb.edu.au/how-to-apply/fees/application-fee">Fee and exemptions</a>.
+        </p>
+        <p>
+          If you are completing Australian Year 12 (even overseas) or the IB Diploma in
+          Australia or New Zealand, the start-year application is normally through VTAC, with
+          different dates. For mid-year entry these applicants apply directly to Melbourne.
+          {" "}<a className={linkClass} href="https://vtac.edu.au/dates.html">VTAC dates</a>.
+        </p>
+        <h3 className="font-display text-lg font-semibold">Graduate coursework and earlier course deadlines</h3>
+        <p>
+          Choose your exact course, open its How to apply tab and select the international
+          applicant information. Check the application deadline and any separate portfolio,
+          interview or document requirements before choosing an intake. The Melbourne School
+          of Design publishes a 30 April deadline for its international graduate coursework
+          July intake; this is faculty guidance, not a university-wide postgraduate deadline.
+          {" "}<a className={linkClass} href="https://msd.unimelb.edu.au/study-with-us/how-to-apply">Design faculty dates</a>.
+        </p>
+        <p>
+          Applicants who most recently studied in Nepal can generally lodge graduate
+          coursework applications directly. The university has separate verification rules
+          for some applicants who studied in other countries, including those who completed
+          tertiary study in India. Check its
+          {" "}<a className={linkClass} href="https://study.unimelb.edu.au/how-to-apply/authorised-education-agent">authorised agent requirements</a>
+          {" "}before assuming a direct application is permitted.
+        </p>
+        <p>
+          Creative courses can close far earlier than general dates. For example, the
+          Bachelor of Fine Arts (Music Theatre) required a 2027 start-year course
+          application and audition submission by 28 September 2026. That round has closed.
+          {" "}<a className={linkClass} href="https://study.unimelb.edu.au/how-to-apply/creative-application-requirements/bachelor-of-fine-arts-music-theatre-auditions-and-interviews">Music Theatre application timeline</a>.
+        </p>
+        <div className="rounded-xl border border-line bg-mist p-4">
+          <h3 className="font-display text-lg font-semibold">Before you apply for July 2027</h3>
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
+            <li>Confirm your course offers a mid-year intake and save its own closing date.</li>
+            <li>Collect transcripts, proof of prerequisites, English results and any additional documents.</li>
+            <li>Check scholarship deadlines separately from your admission deadline.</li>
+            <li>Allow time for your offer, acceptance, Confirmation of Enrolment and visa process.</li>
+          </ol>
+          <p className="mt-3 text-sm">
+            Standard mid-year orientation runs 19–23 July 2027 and teaching begins 26 July.
+            These are calendar dates, not deadlines for admission.
+            {" "}<a className={linkClass} href="https://www.unimelb.edu.au/dates/future">University calendar</a>.
+          </p>
+        </div>
+        <p className="text-xs text-slate">
+          Official university sources checked 23 December 2026. Verify course-specific dates
+          and requirements again before submitting your application.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+
 
 export async function generateStaticParams() {
   const slugs = await listPublishedUniversitySlugs();
@@ -85,10 +235,14 @@ export async function generateMetadata({
   const data = await load(slug);
   if (!data) return {};
   const { university } = data;
-  const title = composeTitle(`${university.name} Deadlines ${INTAKE_YEAR}`, [
+  const isMelbourne = slug === MELBOURNE_SLUG;
+  const year = isMelbourne ? MELBOURNE_ENTRY_YEAR : INTAKE_YEAR;
+  const title = composeTitle(`${university.name} Deadlines ${year}`, [
     "International Students",
   ]);
-  const description = `When to apply to ${university.name} as an international student for the ${INTAKE_YEAR} intakes: closing dates by degree level, how the intakes work, and how early to lodge for a student visa.`;
+  const description = isMelbourne
+    ? "University of Melbourne 2027 international application deadlines: 31 May for eligible direct undergraduate July entry, course-specific graduate dates, and how to apply from Nepal."
+    : `When to apply to ${university.name} as an international student for the ${year} intakes: closing dates by degree level, how the intakes work, and how early to lodge for a student visa.`;
   return pageMetadata({
     title,
     description,
@@ -110,6 +264,7 @@ export default async function UniversityDeadlinesPage({
   if (!data) notFound();
   const { university, deadlines, programs, scholarships } = data;
   const name = university.name;
+  const isMelbourne = slug === MELBOURNE_SLUG;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const levels = summariseLevels(programs, university.currency ?? "AUD");
@@ -205,7 +360,7 @@ export default async function UniversityDeadlinesPage({
     { label: "Deadlines" },
   ];
 
-  const faq = [
+  const faq = isMelbourne ? MELBOURNE_FAQ : [
     {
       q: `When is the ${name} application deadline for international students?`,
       a: answer,
@@ -252,7 +407,12 @@ export default async function UniversityDeadlinesPage({
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: `${name} application deadlines`,
-      itemListElement: deadlines.map((d, i) => ({
+      itemListElement: isMelbourne
+        ? [
+            { "@type": "ListItem", position: 1, name: "Direct international undergraduate start-year 2027 — 30 November 2026" },
+            { "@type": "ListItem", position: 2, name: "Direct international undergraduate mid-year 2027 — 31 May 2027" },
+          ]
+        : deadlines.map((d, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: [d.deadline_type?.name, d.degree_level?.name]
@@ -271,9 +431,10 @@ export default async function UniversityDeadlinesPage({
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="page-title">
-        {name} application deadlines {INTAKE_YEAR}
+        {name} application deadlines {isMelbourne ? MELBOURNE_ENTRY_YEAR : INTAKE_YEAR}
       </h1>
 
+      {isMelbourne ? <MelbourneDeadlinesGuide /> : <>
       {/* The date is the whole reason for this page, so it leads as a display
           figure rather than sitting mid-sentence in the prose below. When the
           university has no firm date we say so here instead of inventing one. */}
@@ -348,6 +509,8 @@ export default async function UniversityDeadlinesPage({
           ))}
         </div>
       )}
+
+      </>}
 
       {levels.length > 0 && (
         <section className="mt-8">
