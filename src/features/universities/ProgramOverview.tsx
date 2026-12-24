@@ -1,0 +1,49 @@
+import { buildCourseOverview, readingParagraphs } from "@/features/universities/course-overview";
+
+export function ReadableCourseText({ text, small = false }: { text: string; small?: boolean }) {
+  return (
+    <div className={`max-w-[68ch] space-y-3 whitespace-pre-line font-body leading-relaxed ${small ? "text-sm text-slate" : "text-base text-ink"}`}>
+      {readingParagraphs(text).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+    </div>
+  );
+}
+
+export function ProgramOverview({ description }: { description: string }) {
+  const { lead, details, sourceNote, compact } = buildCourseOverview(description);
+  if (compact) return <ReadableCourseText text={lead} />;
+
+  return (
+    <div className="space-y-5">
+      {lead && (
+        <div className="rounded-xl border border-line bg-mist/40 px-4 py-4 sm:px-5">
+          <p className="mb-2 font-utility text-[0.7rem] font-semibold uppercase tracking-wider text-status-open">Course overview</p>
+          <ReadableCourseText text={lead} />
+        </div>
+      )}
+      {details.length > 0 && (
+        <div>
+          <p className="mb-3 font-body text-sm text-slate">Explore the details relevant to your application.</p>
+          <div className="divide-y divide-line rounded-xl border border-line bg-paper">
+            {details.map(({ title, text }, index) => (
+              <details key={index} className="group px-4 sm:px-5">
+                <summary className="flex cursor-pointer list-none items-center gap-3 py-4 font-body text-sm font-semibold text-ink hover:text-status-open focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-status-open [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" className="font-utility text-xs font-medium tabular-nums text-status-open">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1 text-base">{title}</span>
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-5 shrink-0 text-status-open transition-transform group-open:rotate-180">
+                    <path d="m5 8 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </summary>
+                <div className="border-t border-line pb-5 pt-4 sm:pl-8">
+                  <ReadableCourseText text={text} />
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+      {sourceNote && <p className="max-w-[68ch] font-body text-xs leading-relaxed text-slate">{sourceNote}</p>}
+    </div>
+  );
+}

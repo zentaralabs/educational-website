@@ -7,6 +7,7 @@ import { ProfileSection } from "@/components/site/ProfileSection";
 import { VerifiedInline } from "@/components/site/VerifiedInline";
 import { WhyTrust } from "@/components/site/WhyTrust";
 import { ProgramAdmissionsBlock } from "@/components/site/ProgramAdmissionsBlock";
+import { ProgramOverview } from "@/features/universities/ProgramOverview";
 import { ProgramSidebar } from "@/components/site/ProgramSidebar";
 import { OutboundLink } from "@/components/site/OutboundLink";
 import { ArrowUpRightIcon, BookIcon, PassportIcon } from "@/components/site/icons";
@@ -387,18 +388,7 @@ export default async function ProgramDetailPage({
               />
               About this program
             </h2>
-            <div className="mb-6 flex flex-col gap-5 font-body text-base leading-relaxed text-ink">
-              {program.description!.split("\n\n").map((paragraph, i) => (
-                <p key={i} className={i === 0 ? "text-pretty font-medium" : undefined}>
-                  {paragraph.split("\n").map((line, j, lines) => (
-                    <span key={j}>
-                      {line}
-                      {j < lines.length - 1 && <br />}
-                    </span>
-                  ))}
-                </p>
-              ))}
-            </div>
+            <ProgramOverview description={program.description!} />
           </>
         )}
 
