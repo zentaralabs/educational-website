@@ -4,6 +4,8 @@ import { SYDNEY_DEADLINE_SLUG, SYDNEY_DEADLINE_YEAR, SYDNEY_FAQ } from "@/featur
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { DeadlineTable } from "@/components/site/DeadlineTable";
+import { VuPolytechnicDates } from "@/features/universities/VuPolytechnicDates";
+import { VU_POLYTECHNIC_SLUG, VU_POLYTECHNIC_FAQ } from "@/features/universities/vu-polytechnic-dates";
 import { FaqSection } from "@/components/site/FaqSection";
 import { VerifiedInline } from "@/components/site/VerifiedInline";
 import { WhyTrust } from "@/components/site/WhyTrust";
@@ -183,12 +185,13 @@ export async function generateStaticParams() {
 async function load(slug: string) {
   const university = await getPublishedUniversity(slug);
   if (!university || university.country?.code !== "AU") return null;
-  const [deadlines, programs, scholarships] = await Promise.all([
+  const [rawDeadlines, programs, scholarships] = await Promise.all([
     getPublishedDeadlinesForUniversity(university.id),
     getPublishedProgramsForUniversity(university.id),
     getPublishedScholarshipsForUniversity(university.id),
   ]);
-  if (deadlines.length === 0) return null;
+  const deadlines = slug === VU_POLYTECHNIC_SLUG ? [] : rawDeadlines;
+  if (deadlines.length === 0 && slug !== VU_POLYTECHNIC_SLUG) return null;
   return { university, deadlines, programs, scholarships };
 }
 
@@ -239,11 +242,11 @@ export async function generateMetadata({
   const { university } = data;
   const isMelbourne = slug === MELBOURNE_SLUG;
   const isSydney = slug === SYDNEY_DEADLINE_SLUG;
-  const year = isMelbourne ? MELBOURNE_ENTRY_YEAR : isSydney ? SYDNEY_DEADLINE_YEAR : INTAKE_YEAR;
+  const year = isMelbourne ? MELBOURNE_ENTRY_YEAR : isSydney ? SYDNEY_DEADLINE_YEAR : slug === VU_POLYTECHNIC_SLUG ? 2027 : INTAKE_YEAR;
   const title = composeTitle(`${university.name} Deadlines ${year}`, [
     "International Students",
   ]);
-  const description = isMelbourne
+  const description = slug === VU_POLYTECHNIC_SLUG ? "International VU TAFE course intake examples and how to confirm your application closing date." : isMelbourne
     ? "University of Melbourne 2027 international application deadlines: 31 May for eligible direct undergraduate July entry, course-specific graduate dates, and how to apply from Nepal."
     : isSydney
       ? "University of Sydney 2027 international application deadlines: 29 May for August coursework entry, scholarship offer deadlines, application fee and applying from Nepal."
@@ -271,6 +274,7 @@ export default async function UniversityDeadlinesPage({
   const name = university.name;
   const isMelbourne = slug === MELBOURNE_SLUG;
   const isSydney = slug === SYDNEY_DEADLINE_SLUG;
+  const isVuPolytechnic = slug === VU_POLYTECHNIC_SLUG;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const levels = summariseLevels(programs, university.currency ?? "AUD");
@@ -367,7 +371,7 @@ export default async function UniversityDeadlinesPage({
     { label: "Deadlines" },
   ];
 
-  const faq = isMelbourne ? MELBOURNE_FAQ : isSydney ? SYDNEY_FAQ : [
+  const faq = isVuPolytechnic ? VU_POLYTECHNIC_FAQ : isMelbourne ? MELBOURNE_FAQ : isSydney ? SYDNEY_FAQ : [
     {
       q: `When is the ${name} application deadline for international students?`,
       a: answer,
@@ -410,7 +414,7 @@ export default async function UniversityDeadlinesPage({
   const jsonLd: Record<string, unknown>[] = [
     breadcrumbJsonLd(breadcrumbs),
     faqJsonLd(faq),
-    {
+    ...(!isVuPolytechnic ? [{
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: `${name} application deadlines`,
@@ -431,7 +435,7 @@ export default async function UniversityDeadlinesPage({
           .filter(Boolean)
           .join(" "),
       })),
-    },
+    }] : []),
   ];
 
   return (
@@ -443,10 +447,10 @@ export default async function UniversityDeadlinesPage({
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="page-title">
-        {name} application deadlines {isMelbourne ? MELBOURNE_ENTRY_YEAR : isSydney ? SYDNEY_DEADLINE_YEAR : INTAKE_YEAR}
+        {name} application deadlines {isMelbourne ? MELBOURNE_ENTRY_YEAR : isSydney ? SYDNEY_DEADLINE_YEAR : isVuPolytechnic ? 2027 : INTAKE_YEAR}
       </h1>
 
-      {isMelbourne ? <MelbourneDeadlinesGuide /> : isSydney ? <SydneyDeadlinesGuide /> : <>
+      {isVuPolytechnic ? <div className="mt-6"><VuPolytechnicDates /></div> : isMelbourne ? <MelbourneDeadlinesGuide /> : isSydney ? <SydneyDeadlinesGuide /> : <>
       {/* The date is the whole reason for this page, so it leads as a display
           figure rather than sitting mid-sentence in the prose below. When the
           university has no firm date we say so here instead of inventing one. */}
@@ -617,8 +621,7 @@ export default async function UniversityDeadlinesPage({
 
       <div className="mt-8 flow-copy flow-lead">
         <p>
-          These dates are for international applicants. Domestic dates, and the
-          exact date for a specific course, can differ. Always confirm on{" "}
+          {isVuPolytechnic ? "The examples above are international course start dates, not application closing dates. Always confirm the actual deadline on" : "These dates are for international applicants. Domestic dates and course-specific dates can differ. Always confirm on"}{" "}
           {name}&rsquo;s own website before you rely on a date.
         </p>
         <p>
@@ -630,7 +633,7 @@ export default async function UniversityDeadlinesPage({
           >
             subclass 500 student visa
           </Link>
-          . {isSydney ? "Check current official visa processing times and allow time for all required steps." : "Build that time into your plan: from some countries the visa alone takes one to three months."}
+          . {(isSydney || isVuPolytechnic) ? "Check current official visa processing times and allow time for all required steps." : "Build that time into your plan: from some countries the visa alone takes one to three months."}
         </p>
       </div>
 

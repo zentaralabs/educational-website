@@ -98,13 +98,13 @@ assert.deepEqual(labelled[0].items[1],{label:"Scholarship",text:"20%, if granted
 const plain = readingUnits("First-year price is indicative. Neither is a fixed quote. Confirm with the provider.",true);
 assert.equal(plain[0].items.length,3);
 assert.match(html,/<ul[^>]*role="list"/);
-assert.match(html,/<li[^>]*odd:bg-mist\/50 even:bg-paper/);
+assert.match(html,/<li[^>]*odd:bg-\[#e7f4ea\] even:bg-\[#f7faf7\]/);
 assert.match(html,/<span aria-hidden="true"[^>]*bg-status-open\/70/);
 const bullets = renderToStaticMarkup(React.createElement(ProgramAdmissionsBlock,{
   admissionRequirements:"- Term 2: 25 February 2027.\n- Term 3: 10 June 2027.\n- Check availability before applying."
 }));
-assert.match(bullets,/<strong[^>]*>Term 2:<\/strong> 25 February 2027/);
-assert.match(bullets,/<strong[^>]*>Term 3:<\/strong> 10 June 2027/);
+assert.match(bullets,/<strong[^>]*>Term 2:<\/strong><span[^>]*>25 February 2027/);
+assert.match(bullets,/<strong[^>]*>Term 3:<\/strong><span[^>]*>10 June 2027/);
 assert.match(bullets,/Check availability before applying/);
 const literal = renderToStaticMarkup(React.createElement(ProgramAdmissionsBlock,{admissionRequirements:"- Safety: <script>not executable</script>"}));
 assert.doesNotMatch(literal,/<script>/);
@@ -131,12 +131,13 @@ International application requirements:
 Official sources reviewed 24 December 2026.`;
 const editorialHtml = renderToStaticMarkup(React.createElement(ProgramOverview, { description: editorial }));
 assert.match(editorialHtml, /International application requirements/);
-assert.match(editorialHtml, /<strong[^>]*>First-year international tuition:<\/strong> A\$65,500 indicative/);
-assert.match(editorialHtml, /<strong[^>]*>Term 2:<\/strong> 25 February 2027/);
+assert.match(editorialHtml, /<strong[^>]*>First-year international tuition:<\/strong><span[^>]*>A\$65,500 indicative/);
+assert.match(editorialHtml, /<strong[^>]*>Term 2:<\/strong><span[^>]*>25 February 2027/);
 assert.match(editorialHtml, /Neither figure is a fixed quote/);
 assert.match(editorialHtml, /if granted/);
 assert.match(editorialHtml, /Check availability/);
 assert.match(editorialHtml, /Official sources reviewed 24 December 2026/);
 console.log("Structured course overview renders labelled fee, date and international requirement lists.");
 
+assert.match(editorialHtml, /md:grid-cols-\[minmax\(0,1fr\)_minmax\(0,2\.6fr\)\]/);
 console.log("Alternating subtle theme rows retain list semantics and content.");

@@ -393,7 +393,6 @@ const OVERRIDES = {
   "greenwich-college": ["s1_fp", "s2_fp"],
   "south-metropolitan-tafe": ["s1_fp", "s2_fp"],
   "box-hill-institute": ["s1_ug", "s2_ug"],
-  "victoria-university-polytechnic": ["s1_ug", "s2_ug"],
   "tafe-nsw": ["s1_ug", "s2_ug"],
 };
 
@@ -505,6 +504,8 @@ try {
       continue;
     }
 
+    // VU TAFE has course-specific intakes; do not fabricate university-wide deadlines.
+    if (u.slug === "victoria-university-polytechnic") continue;
     let keys = OVERRIDES[u.slug];
     if (!keys) {
       keys = [];

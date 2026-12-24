@@ -59,7 +59,7 @@ export function DeadlineTable({
         const body = (
           <>
             <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <span className="font-body text-sm text-slate">{item.label}</span>
+              <span className="font-body text-sm font-medium text-ink">{item.label}</span>
               <span className="flex flex-shrink-0 items-center gap-3">
                 <span
                   className={`flex items-center gap-1.5 font-utility text-base font-semibold tabular-nums ${
@@ -103,9 +103,14 @@ export function DeadlineTable({
                 )}
               </span>
             </div>
-            {item.notes && (
+            {item.notes && (item.href ? (
               <p className="mt-1.5 font-body text-xs text-slate">{item.notes}</p>
-            )}
+            ) : (
+              <details className="mt-2">
+                <summary className="cursor-pointer font-body text-xs font-medium text-status-open">Application notes</summary>
+                <p className="mt-2 max-w-[68ch] font-body text-xs leading-relaxed text-slate">{item.notes}</p>
+              </details>
+            ))}
           </>
         );
 
@@ -117,7 +122,7 @@ export function DeadlineTable({
             key={item.id}
             href={item.href}
             className={`${className} transition-colors duration-150 hover:bg-ink/[0.03]`}
-            style={{ borderLeftColor: `var(--color-status-${status})` }}
+            style={{ borderLeftColor: verified ? `var(--color-status-${status})` : "var(--color-line)" }}
           >
             {body}
           </Link>
@@ -125,7 +130,7 @@ export function DeadlineTable({
           <div
             key={item.id}
             className={className}
-            style={{ borderLeftColor: `var(--color-status-${status})` }}
+            style={{ borderLeftColor: verified ? `var(--color-status-${status})` : "var(--color-line)" }}
           >
             {body}
           </div>
