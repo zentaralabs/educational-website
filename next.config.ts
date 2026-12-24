@@ -72,6 +72,16 @@ const nextConfig: NextConfig = {
   // Don't advertise the framework version to fingerprinting scanners.
   poweredByHeader: false,
 
+  // The correct UniSC Primary Education registration now uses the established
+  // primary-intent URL. Preserve the formerly thin alternate slug.
+  async redirects() {
+    return [{
+      source: "/universities/university-of-the-sunshine-coast/programs/bachelor-of-primary-education",
+      destination: "/universities/university-of-the-sunshine-coast/programs/bachelor-of-education-primary",
+      permanent: true,
+    }];
+  },
+
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
