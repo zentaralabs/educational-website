@@ -27,7 +27,7 @@ import {
 } from "@/lib/queries/public-policy-updates";
 import { getHomepageStats } from "@/lib/queries/public-stats";
 import { listFeaturedUniversities } from "@/lib/queries/public-universities";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site-config";
 import { JsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -56,7 +56,7 @@ const websiteJsonLd = {
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: "Study in Australia: Universities, Costs & Visas",
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
   type: "website",

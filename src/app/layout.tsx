@@ -3,7 +3,7 @@ import { Fraunces, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/site/Analytics";
 import { CookieConsentBanner } from "@/components/site/CookieConsentBanner";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_SAME_AS, SITE_URL } from "@/lib/site-config";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_SAME_AS, SITE_TITLE, SITE_URL } from "@/lib/site-config";
 import { JsonLd } from "@/lib/json-ld";
 import { FOUNDER_JSON_LD } from "@/lib/author-jsonld";
 
@@ -51,7 +51,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `University Deadlines, Admissions & Costs | ${SITE_NAME}`,
+    default: `${SITE_TITLE} | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -64,12 +64,12 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_US",
     url: "/",
-    title: `University Deadlines, Admissions & Costs | ${SITE_NAME}`,
+    title: `${SITE_TITLE} | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `University Deadlines, Admissions & Costs | ${SITE_NAME}`,
+    title: `${SITE_TITLE} | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
   },
   robots: {

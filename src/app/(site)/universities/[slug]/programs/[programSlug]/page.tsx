@@ -24,18 +24,8 @@ import {
 } from "@/lib/queries/public-programs";
 import { filterOccupationsForProgram } from "@/lib/program-occupation-evidence";
 import { JsonLd } from "@/lib/json-ld";
-import { TITLE_MAX, composeTitle, pageMetadata } from "@/lib/page-metadata";
+import { composeProgramTitle, pageMetadata } from "@/lib/page-metadata";
 import { parseCurriculum } from "@/lib/curriculum-parser";
-
-/**
- * `name, University Name` when it fits the title budget; drops the
- * university suffix entirely (rather than truncating it mid-word) when the
- * program name alone already eats most or all of the budget.
- */
-function programTitleCore(name: string, universityName: string): string {
-  const withUniversity = `${name}, ${universityName}`;
-  return withUniversity.length <= TITLE_MAX ? withUniversity : name;
-}
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -91,9 +81,10 @@ export async function generateMetadata({
     const archived = await getArchivedProgramBySlug(slug, programSlug);
     if (archived?.university) {
       return pageMetadata({
-        title: composeTitle(programTitleCore(archived.name, archived.university.name), [
-          "No longer offered",
-        ]),
+        title: composeProgramTitle(archived.name, archived.university.name, {
+          year: SITE_YEAR,
+          archived: true,
+        }),
         description: `${archived.name} at ${archived.university.name} is no longer listed by the university. See related ${archived.subject?.name ?? "programs"} still open to international students.`,
         path: `/universities/${slug}/programs/${archived.slug}`,
         type: "website",
@@ -103,11 +94,7 @@ export async function generateMetadata({
     return {};
   }
 
-  const title = composeTitle(programTitleCore(program.name, program.university!.name), [
-    `Fees & Entry Requirements ${SITE_YEAR}`,
-    `Fees & Entry ${SITE_YEAR}`,
-    `${SITE_YEAR}`,
-  ]);
+  const title = composeProgramTitle(program.name, program.university!.name, { year: SITE_YEAR });
   const description = `${program.name} at ${program.university!.name}${program.university!.city ? ` in ${program.university!.city}` : ""}${program.subject?.name ? `, a ${program.subject.name} degree` : ""} for international students: tuition fees, entry requirements, English score and duration.`;
 
   return pageMetadata({

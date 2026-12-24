@@ -88,6 +88,29 @@ export function composeTitle(
 }
 
 /**
+ * A course is identified by both its degree name and its institution. The
+ * SERP budget is a display guideline, not a reason to discard either name.
+ * Preserve the existing concise format when it fits; otherwise lead with
+ * the institution and retain the complete course name, without boilerplate.
+ */
+export function composeProgramTitle(
+  name: string,
+  universityName: string,
+  options: { year: number; archived?: boolean },
+): string {
+  const course = name.trim();
+  const institution = universityName.trim();
+  const core = `${course}, ${institution}`;
+  if (options.archived) return `${core}: No longer offered`;
+  if (core.length > TITLE_MAX) return `${institution}: ${course}`;
+  return composeTitle(core, [
+    `Fees & Entry Requirements ${options.year}`,
+    `Fees & Entry ${options.year}`,
+    `${options.year}`,
+  ]);
+}
+
+/**
  * Decides whether the ` | Where To Apply` suffix is affordable.
  *
  * The brand costs 17 characters. On a short title it is worth it (recognition,

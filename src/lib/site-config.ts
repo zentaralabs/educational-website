@@ -48,5 +48,6 @@ export const INTAKE_YEAR = SITE_YEAR + 1;
 // its own path prefix (/uk/...) rather than triggering a site-wide migration.
 // See PROJECT_STATUS.md Section 1 + 4 and SEO_CHANGELOG.md (2026-08-30).
 // Update this string only once a second country actually goes live.
+export const SITE_TITLE = "Study, Work & Visas in Australia";
 export const SITE_DESCRIPTION =
-  "Application deadlines, admissions requirements, tuition costs, and scholarships for universities in Australia. Plus how-to guides for personal statements, visas, and international applications.";
+  "Compare Australian universities, course fees and scholarships. Explore skilled work pathways, visa requirements and practical tools for your next step.";
