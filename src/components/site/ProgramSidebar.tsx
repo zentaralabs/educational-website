@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { formatCurrency, formatEnglishScore } from "@/lib/format";
+import { formatCurrency, formatEnglishScore, formatTuitionRange } from "@/lib/format";
 import { useStudentType } from "@/lib/student-type";
 import { GlobeIcon } from "@/components/site/icons";
 
@@ -52,6 +52,7 @@ export function ProgramSidebar({
   tuitionInternationalFromUniversity = false,
   hasCourseEnglishNote = false,
   tuitionInternational,
+  tuitionInternationalMax = null,
   applicationFee,
   currency,
   ieltsOverall,
@@ -73,6 +74,7 @@ export function ProgramSidebar({
   tuitionInternationalFromUniversity?: boolean;
   hasCourseEnglishNote?: boolean;
   tuitionInternational: number | null;
+  tuitionInternationalMax?: number | null;
   applicationFee: number | null;
   currency: string;
   ieltsOverall: number | null;
@@ -94,7 +96,9 @@ export function ProgramSidebar({
   const tuitionAmount = primary;
   const showingDomestic = resolved === "domestic";
   const tuitionFromUniversity = showingDomestic ? tuitionDomesticFromUniversity : tuitionInternationalFromUniversity;
-  const tuitionLabel = tuitionFromUniversity ? "University fee guide" : `Listed ${resolved} tuition`;
+  const rangeMax = !showingDomestic && !tuitionFromUniversity ? tuitionInternationalMax : null;
+  const isRange = tuitionAmount != null && rangeMax != null && rangeMax > tuitionAmount;
+  const tuitionLabel = tuitionFromUniversity ? "University fee guide" : isRange ? "Indicative annual tuition range" : `Listed ${resolved} tuition`;
 
   const ieltsSummary = showEnglish
     ? formatEnglishScore(ieltsOverall, ieltsListening, ieltsReading, ieltsWriting, ieltsSpeaking)
@@ -108,8 +112,8 @@ export function ProgramSidebar({
       <dl className="grid grid-cols-2 gap-2 sm:gap-3">
         <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
           <dt className="text-xs font-semibold text-slate">{tuitionLabel}</dt>
-          <dd className="mt-1 break-words font-utility text-lg font-semibold text-status-open sm:text-xl">{formatCurrency(tuitionAmount, currency) ?? "Check provider"}</dd>
-          {tuitionAmount != null && <p className="mt-1 text-xs text-slate">Per year · confirm current fee</p>}
+          <dd className="mt-1 break-words font-utility text-lg font-semibold text-status-open sm:text-xl">{formatTuitionRange(tuitionAmount, rangeMax, currency) ?? "Check provider"}</dd>
+          {tuitionAmount != null && <p className="mt-1 text-xs text-slate">{isRange ? "Actual fees depend on subject choices" : "Per year · confirm current fee"}</p>}
         </div>
         <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
           <dt className="text-xs font-semibold text-slate">Duration</dt>

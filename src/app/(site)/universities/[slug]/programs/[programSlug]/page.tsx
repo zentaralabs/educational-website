@@ -221,7 +221,7 @@ export default async function ProgramDetailPage({
         }
       : {}),
     ...(isoDuration ? { timeToComplete: isoDuration } : {}),
-    ...(intlTuition
+    ...(intlTuition && !program.tuition_international_max
       ? {
           offers: {
             "@type": "Offer",
@@ -295,6 +295,7 @@ export default async function ProgramDetailPage({
             hasCourseEnglishNote={hasCourseEnglishNote}
             tuitionDomesticIsCsp={program.tuition_domestic_is_csp ?? university.tuition_domestic_is_csp}
             tuitionInternational={program.tuition_international ?? university.tuition_international}
+            tuitionInternationalMax={program.tuition_international_max}
             applicationFee={university.application_fee}
             currency={program.currency ?? university.currency}
             ieltsOverall={program.ielts_overall}

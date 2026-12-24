@@ -46,6 +46,7 @@ export type PublicProgramRow = {
   name: string;
   duration_years: number | null;
   tuition_international: number | null;
+  tuition_international_max: number | null;
   tuition_domestic: number | null;
   tuition_domestic_is_csp: boolean | null;
   currency: string | null;
@@ -100,7 +101,7 @@ export async function getPublishedProgramsForUniversity(
   const { data, error } = await supabase
     .from("programs")
     .select(
-      "id, slug, name, duration_years, tuition_international, tuition_domestic, tuition_domestic_is_csp, currency, application_url, admission_requirements, english_requirements, ielts_overall, ielts_listening, ielts_reading, ielts_writing, ielts_speaking, pte_overall, pte_listening, pte_reading, pte_writing, pte_speaking, last_verified_at, source_url, cricos_code, has_own_page, description, degree_level:degree_levels(name), subject:subjects(slug, name)",
+      "id, slug, name, duration_years, tuition_international, tuition_international_max, tuition_domestic, tuition_domestic_is_csp, currency, application_url, admission_requirements, english_requirements, ielts_overall, ielts_listening, ielts_reading, ielts_writing, ielts_speaking, pte_overall, pte_listening, pte_reading, pte_writing, pte_speaking, last_verified_at, source_url, cricos_code, has_own_page, description, degree_level:degree_levels(name), subject:subjects(slug, name)",
     )
     .eq("university_id", universityId)
     .eq("status", "published")
@@ -162,7 +163,7 @@ export type PublicProgramDetail = PublicProgramRow & {
   } | null;
 };
 
-const PROGRAM_DETAIL_SELECT = `id, slug, name, seo_noindex, intake_dates, description, curriculum, degree_level_id, duration_years, tuition_international, tuition_domestic, tuition_domestic_is_csp, currency, application_url, admission_requirements, english_requirements, ielts_overall, ielts_listening, ielts_reading, ielts_writing, ielts_speaking, pte_overall, pte_listening, pte_reading, pte_writing, pte_speaking, last_verified_at, source_url, cricos_code, has_own_page,
+const PROGRAM_DETAIL_SELECT = `id, slug, name, seo_noindex, intake_dates, description, curriculum, degree_level_id, duration_years, tuition_international, tuition_international_max, tuition_domestic, tuition_domestic_is_csp, currency, application_url, admission_requirements, english_requirements, ielts_overall, ielts_listening, ielts_reading, ielts_writing, ielts_speaking, pte_overall, pte_listening, pte_reading, pte_writing, pte_speaking, last_verified_at, source_url, cricos_code, has_own_page,
       degree_level:degree_levels(name), subject:subjects(slug, name),
       university:universities!inner(id, slug, name, status, city, apply_url, application_fee, tuition_international, tuition_domestic, tuition_domestic_is_csp, currency, ielts_overall, ielts_listening, ielts_reading, ielts_writing, ielts_speaking, pte_overall, pte_listening, pte_reading, pte_writing, pte_speaking, country:countries!inner(code, name, is_launched))`;
 

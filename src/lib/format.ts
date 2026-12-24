@@ -10,6 +10,18 @@ export function formatCurrency(
   }).format(amount);
 }
 
+/** A provider's published annual fee range, or the ordinary single figure. */
+export function formatTuitionRange(min: number | null, max: number | null | undefined, currency: string = "AUD"): string | null {
+  const low = formatCurrency(min, currency);
+  if (low == null || max == null || min == null || max <= min) return low;
+  return `${low}–${formatCurrency(max, currency)}`;
+}
+
+/** A maximum-budget filter must use the upper end, not promise the low end. */
+export function tuitionFitsBudget(min: number | null, max: number | null | undefined, budget: number): boolean {
+  return min != null && min > 0 && Math.max(min, max ?? min) <= budget;
+}
+
 /** Selectivity is a hand-assigned editorial band (see /methodology and
  * scripts/seed_university_selectivity.mjs), not a value derived from an
  * acceptance rate. Australian universities do not publish US-style admission

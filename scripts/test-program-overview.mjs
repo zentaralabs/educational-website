@@ -141,3 +141,6 @@ console.log("Structured course overview renders labelled fee, date and internati
 
 assert.match(editorialHtml, /md:grid-cols-\[minmax\(0,1fr\)_minmax\(0,2\.6fr\)\]/);
 console.log("Alternating subtle theme rows retain list semantics and content.");
+
+const pluralApplicationHeading = buildCourseOverview("This is a course overview. ".repeat(28) + "\n\n2027 applications: Apply before the provider deadline.");
+assert.ok(pluralApplicationHeading.details.some((section) => section.title === "2027 applications"));

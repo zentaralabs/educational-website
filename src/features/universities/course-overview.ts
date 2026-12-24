@@ -30,7 +30,7 @@ function titledDetail(text: string, index: number): OverviewDetail {
   // Only promote explicit, short topical prefixes; never invent facts or
   // classify arbitrary writing based on an isolated keyword in the middle.
   const explicit = text.match(/^([\p{L}\d][\p{L}\d\s&()'’–-]{0,55}):\s+([\s\S]+)$/u);
-  if (explicit && /\b(fees?|tuition|costs?|scholarships?|intakes?|application|applying|deadlines?|entry|admission|english|accreditation|placements?|campus|career|pathways?|duration|study|curriculum|structure)\b/i.test(explicit[1])) {
+  if (explicit && /\b(fees?|tuition|costs?|scholarships?|intakes?|applications?|applying|deadlines?|entry|admission|english|accreditation|placements?|campus|career|pathways?|duration|study|curriculum|structure)\b/i.test(explicit[1])) {
     return { title: explicit[1].trim(), text: explicit[2].trim() };
   }
   const starts: Array<[RegExp, string]> = [
