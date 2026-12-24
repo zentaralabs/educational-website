@@ -71,8 +71,8 @@ export async function occupationMetadata(slug: string, pageNum = 1) {
   ]);
   const description =
     pageNum === 1
-      ? `${occupation.name} (ANZSCO ${occupation.anzsco_code}): skilled occupation list status, visa pathway, and ${programs.length} real Australian degree${programs.length === 1 ? "" : "s"} that lead to it.`
-      : `${occupation.name} (ANZSCO ${occupation.anzsco_code}): more Australian universities offering a degree pathway into this occupation. Page ${pageNum} of ${totalPages}.`;
+      ? `${occupation.name} (ANZSCO ${occupation.anzsco_code}): skilled occupation list status, visa pathway, and ${programs.length} potentially related Australian study program${programs.length === 1 ? "" : "s"} to explore.`
+      : `${occupation.name} (ANZSCO ${occupation.anzsco_code}): more potentially related Australian study programs. Page ${pageNum} of ${totalPages}.`;
 
   return pageMetadata({
     title,
@@ -215,8 +215,8 @@ export async function renderOccupationDetail(slug: string, pageNum = 1) {
           className="mt-10 max-w-2xl"
           heading={
             leadSlug
-              ? "Same degree pathways: full list on the main page"
-              : "Occupations that share these degree pathways"
+              ? "Related occupations: explore separately"
+              : "Related occupations"
           }
           items={relatives}
         />
@@ -232,7 +232,7 @@ export async function renderOccupationDetail(slug: string, pageNum = 1) {
             <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 text-status-open">
               <PassportIcon className="h-3.5 w-3.5" />
             </span>
-            Published programs associated with this occupation in our database. Check the actual curriculum and assessing authority; inclusion does not establish a qualifying degree.
+            Programs matched by course title to this occupation for exploration. Check the curriculum, professional registration or accreditation, skills assessment and work experience requirements. Inclusion does not establish eligibility.
             {totalPages > 1 && ` — page ${pageNum} of ${totalPages}, alphabetically`}
           </p>
           <div className="flex flex-col gap-3">

@@ -24,8 +24,8 @@ const OCCUPATION_EVIDENCE: Record<string, RegExp> = {
   "254412": /nurs/i,
   "254418": /nurs/i,
   "254414": /nurs/i,
-  "254422": /mental health nurs|nurs/i,
-  "254411": /nurse practitioner|advanced (practice|nursing)|nurs/i,
+  "254422": /mental health nurs|psychiatric nurs/i,
+  "254411": /nurse practitioner/i,
   "254111": /midwif/i,
   "252511": /physiotherap/i,
   "252411": /occupational therapy/i,
@@ -94,6 +94,16 @@ function isResearchOrPathway(programName: string, degreeLevel: string | null | u
   );
 }
 
+/** A conservative browsing match, not accreditation or migration eligibility. */
+export function hasProgramOccupationEvidence(
+  code: string,
+  programName: string,
+  degreeLevel: string | null | undefined,
+): boolean {
+  return !isResearchOrPathway(programName, degreeLevel) &&
+    Boolean(OCCUPATION_EVIDENCE[code]?.test(programName));
+}
+
 /**
  * Occupations the program's own name evidences. Empty for research and
  * pathway degrees, and when nothing in the name points at a listed career.
@@ -106,6 +116,6 @@ export function filterOccupationsForProgram(
   if (isResearchOrPathway(programName, degreeLevel)) return [];
   return occupations.filter((o) => {
     const code = o.occupation?.anzsco_code;
-    return !!code && !!OCCUPATION_EVIDENCE[code]?.test(programName);
+    return !!code && hasProgramOccupationEvidence(code, programName, degreeLevel);
   });
 }

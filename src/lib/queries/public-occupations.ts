@@ -1,5 +1,6 @@
 import { createPublicClient } from "@/lib/supabase/public";
 import { isClusterDuplicate } from "@/lib/occupation-clusters";
+import { hasProgramOccupationEvidence } from "@/lib/program-occupation-evidence";
 
 export type PublicOccupationListRow = {
   slug: string;
@@ -102,7 +103,7 @@ async function listOccupationSlugsWithPrograms(): Promise<string[]> {
     const { data, error } = await supabase
       .from("program_occupations")
       .select(
-        "occupation:occupations!inner(slug, status), program:programs!inner(status, university:universities!inner(status, country:countries!inner(is_launched)))",
+        "occupation:occupations!inner(slug, anzsco_code, status), program:programs!inner(name, status, degree_level:degree_levels(name), university:universities!inner(status, country:countries!inner(is_launched)))",
       )
       .eq("occupation.status", "published")
       .eq("program.status", "published")
@@ -117,8 +118,10 @@ async function listOccupationSlugsWithPrograms(): Promise<string[]> {
       .range(from, from + pageSize - 1);
 
     if (error) throw error;
-    for (const row of (data ?? []) as unknown as Array<{ occupation: { slug: string } }>) {
-      slugs.add(row.occupation.slug);
+    for (const row of (data ?? []) as unknown as Array<{ occupation: { slug: string; anzsco_code: string }; program: { name: string; degree_level: { name: string } | null } }>) {
+      if (hasProgramOccupationEvidence(row.occupation.anzsco_code, row.program.name, row.program.degree_level?.name)) {
+        slugs.add(row.occupation.slug);
+      }
     }
     if (!data || data.length < pageSize) break;
   }
@@ -143,6 +146,7 @@ export type OccupationProgram = {
 };
 
 type ProgramOccupationRow = {
+  occupation: { anzsco_code: string };
   relevance: "primary" | "related";
   program: {
     slug: string;
@@ -175,7 +179,7 @@ export async function getProgramsForOccupation(
     const { data, error } = await supabase
       .from("program_occupations")
       .select(
-        "relevance, program:programs!inner(slug, name, status, has_own_page, degree_level:degree_levels(name), university:universities!inner(slug, name, city, status, country:countries!inner(is_launched))), occupation:occupations!inner(slug, status)",
+        "relevance, program:programs!inner(slug, name, status, has_own_page, degree_level:degree_levels(name), university:universities!inner(slug, name, city, status, country:countries!inner(is_launched))), occupation:occupations!inner(slug, anzsco_code, status)",
       )
       .eq("occupation.slug", occupationSlug)
       .eq("occupation.status", "published")
@@ -190,7 +194,9 @@ export async function getProgramsForOccupation(
     if (!data || data.length < pageSize) break;
   }
 
-  return rows.map((row) => ({
+  return rows.filter((row) => hasProgramOccupationEvidence(
+    row.occupation.anzsco_code, row.program.name, row.program.degree_level?.name,
+  )).map((row) => ({
     relevance: row.relevance,
     program: {
       slug: row.program.slug,
