@@ -205,8 +205,19 @@ export default async function VisasIndexPage() {
               Points calculator
             </span>
             <span className="mt-1 block font-body text-sm text-slate">
-              Add up your score for the 189, 190, and 491 skilled visas.
+              Estimate federal SkillSelect points for 189, 190 and 491.
             </span>
+          </span>
+          <ArrowUpRightIcon className="h-4 w-4 flex-shrink-0 text-slate" />
+        </Link>
+        <Link
+          href="/visas/victorian-points-calculator"
+          prefetch={false}
+          className="flex items-center justify-between gap-3 border border-line bg-mist p-5 hover:border-status-open"
+        >
+          <span>
+            <span className="font-display text-lg font-semibold text-ink">Victorian Points Test</span>
+            <span className="mt-1 block font-body text-sm text-slate">Estimate the separate 2026–27 Victorian nomination ranking score.</span>
           </span>
           <ArrowUpRightIcon className="h-4 w-4 flex-shrink-0 text-slate" />
         </Link>

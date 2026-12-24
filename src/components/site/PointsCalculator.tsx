@@ -28,7 +28,7 @@ const FIELDS: Field[] = [
   {
     key: "english",
     label: "English level",
-    help: "Competent = IELTS 6 / PTE 50. Proficient = IELTS 7 / PTE 65. Superior = IELTS 8 / PTE 79.",
+    help: "IELTS minimum in each skill: Competent 6, Proficient 7, Superior 8. For PTE and other tests, confirm the current Home Affairs thresholds for your test date.",
     options: [
       { label: "Competent", points: 0 },
       { label: "Proficient", points: 10 },

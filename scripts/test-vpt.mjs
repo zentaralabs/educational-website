@@ -1,0 +1,30 @@
+// Run: node scripts/test-vpt.mjs
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import ts from "typescript";
+
+const input = fs.readFileSync(new URL("../src/features/visas/vpt/score.ts", import.meta.url), "utf8");
+const compiled = ts.transpileModule(input, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+const { VPT_FACTORS, calculateVpt } = await import("data:text/javascript;base64," + Buffer.from(compiled).toString("base64"));
+const factor = id => VPT_FACTORS.find(row => row.id === id);
+const scoring = id => factor(id).options.map(row => row.points);
+assert.deepEqual(scoring("age"),[265,282,300,286,270,256,240,226,210,196,180,166,150,136,106,76,46,16]);
+assert.deepEqual(scoring("english"),[0,100,200]);
+assert.deepEqual(scoring("experience"),[0,20,40,60,80,100]);
+assert.deepEqual(scoring("education"),[25,50,75,100]);
+assert.deepEqual(scoring("occupation"),[0,0,50]);
+assert.deepEqual(scoring("partner"),[0,50]);
+assert.deepEqual(scoring("earnings"),[0,0,8,16,24,32,39,47,55,63,71,79,87,95,103,111,118,126,134,142,150]);
+assert.deepEqual(factor("earnings").options.slice(2).map(x=>Number(x.value)), Array.from({length:19},(_,i)=>80000+i*5000));
+const sample = { age:"20-29", english:"proficient", experience:"2-3", education:"masters", occupation:"1", partner:"no", earnings:"100000" };
+assert.equal(calculateVpt(sample).total,604);
+assert.equal(calculateVpt({...sample,earnings:"none"}).total,565);
+assert.equal(calculateVpt({...sample,partner:"yes"}).total,654);
+assert.equal(calculateVpt({...sample,age:"44"}).total,320);
+assert.equal(calculateVpt({...sample,age:"45"}).total,null);
+assert.equal(calculateVpt({...sample,english:""}).total,null);
+assert.equal(calculateVpt({}).answered,0);
+assert.equal(calculateVpt({}).total,null);
+assert.equal(calculateVpt({...sample,earnings:"79999"}).total,null);
+assert.equal(calculateVpt({...sample,earnings:"under80000"}).total,565);
+console.log("All seven VPT scoring tables, worked examples, unsupported inputs and incomplete selections passed.");
