@@ -49,8 +49,7 @@ export function ProgramSidebar({
   tuitionDomesticIsCsp,
   tuitionDomesticFromUniversity = false,
   tuitionInternationalFromUniversity = false,
-  ieltsFromUniversity = false,
-  pteFromUniversity = false,
+  hasCourseEnglishNote = false,
   tuitionInternational,
   applicationFee,
   currency,
@@ -70,8 +69,7 @@ export function ProgramSidebar({
   tuitionDomesticIsCsp: boolean | null;
   tuitionDomesticFromUniversity?: boolean;
   tuitionInternationalFromUniversity?: boolean;
-  ieltsFromUniversity?: boolean;
-  pteFromUniversity?: boolean;
+  hasCourseEnglishNote?: boolean;
   tuitionInternational: number | null;
   applicationFee: number | null;
   currency: string;
@@ -126,12 +124,25 @@ export function ProgramSidebar({
           </p>
         )}
       </div>
-      {(ieltsSummary || pteSummary) && (
-        <Widget title="English test scores" icon={<GlobeIcon className="h-3.5 w-3.5" />}>
-          <Row label={ieltsFromUniversity ? "IELTS (university guide)" : "IELTS"} value={ieltsSummary} />
-          <Row label={pteFromUniversity ? "PTE (university guide)" : "PTE"} value={pteSummary} />
-          {((ieltsSummary && ieltsFromUniversity) || (pteSummary && pteFromUniversity)) && (
-            <p className="pt-2 font-body text-xs text-slate">Individual course requirements may differ.</p>
+      {showEnglish && (
+        <Widget title="Course English requirements" icon={<GlobeIcon className="h-3.5 w-3.5" />}>
+          <Row label="IELTS" value={ieltsSummary} />
+          <Row label="PTE" value={pteSummary} />
+          {(!ieltsSummary || !pteSummary) && (
+            <p className="py-2 font-body text-xs text-slate">
+              {!ieltsSummary && !pteSummary
+                ? "Course-specific numeric scores are not listed here."
+                : "The course-specific score for the other test is not listed here."}
+              {" "}Check the provider; missing scores do not mean the test is waived.
+            </p>
+          )}
+          {hasCourseEnglishNote && (
+            <p className="py-2 font-body text-xs text-slate">
+              <a href="#admissions" className="font-medium text-ink underline underline-offset-2">
+                Read the course English requirements
+              </a>
+              {" "}for test dates, alternatives and conditions.
+            </p>
           )}
         </Widget>
       )}
