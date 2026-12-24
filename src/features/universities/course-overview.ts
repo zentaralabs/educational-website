@@ -76,3 +76,32 @@ export function buildCourseOverview(description: string): CourseOverview {
   paragraphs.forEach((paragraph, index) => details.push(titledDetail(paragraph, index)));
   return { lead, details, sourceNote, compact: false };
 }
+
+export type ReadingUnit =
+  | { kind: "paragraph"; text: string }
+  | { kind: "list"; items: Array<{ label: string | null; text: string }> };
+
+function bulletItem(text: string) {
+  // An editorial "Label: value" becomes an actual bold label. Plain sentences
+  // retain their original meaning and all qualifications in the same item.
+  const labelled = text.match(/^([\p{L}\d][\p{L}\d\s&()'’–-]{0,52}):\s+([\s\S]+)$/u);
+  return labelled ? { label: labelled[1].trim(), text: labelled[2].trim() } : { label: null, text };
+}
+
+/** Support explicitly authored lists without interpreting arbitrary HTML.
+ * For existing detail prose, make longer passages scannable as sentences.
+ */
+export function readingUnits(text: string, preferBullets = false): ReadingUnit[] {
+  return blocks(text).flatMap((block): ReadingUnit[] => {
+    const lines = block.split(/\r?\n/);
+    const explicit = lines.map((line) => line.match(/^\s*[-*•]\s+(.+)$/));
+    if (explicit.every(Boolean)) {
+      return [{ kind: "list", items: explicit.map((match) => bulletItem(match![1])) }];
+    }
+    const parts = sentences(block);
+    if (preferBullets && !block.includes("\n") && parts.length >= 3) {
+      return [{ kind: "list", items: parts.map((part) => ({ label: null, text: part })) }];
+    }
+    return readingParagraphs(block).map((paragraph) => ({ kind: "paragraph", text: paragraph }));
+  });
+}

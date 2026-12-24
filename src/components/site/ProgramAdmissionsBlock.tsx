@@ -22,7 +22,7 @@ export function ProgramAdmissionsBlock({
       {admission && (
         <div className="rounded-xl border border-line bg-paper p-4 sm:p-5">
           <h3 className="mb-3 font-body text-sm font-semibold text-status-open">Entry requirements</h3>
-          <ReadableCourseText text={admission} />
+          <ReadableCourseText text={admission} bullets />
         </div>
       )}
       {english && (

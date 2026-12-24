@@ -1,9 +1,18 @@
-import { buildCourseOverview, readingParagraphs } from "@/features/universities/course-overview";
+import { buildCourseOverview, readingUnits } from "@/features/universities/course-overview";
 
-export function ReadableCourseText({ text, small = false }: { text: string; small?: boolean }) {
+export function ReadableCourseText({ text, small = false, bullets = false }: { text: string; small?: boolean; bullets?: boolean }) {
   return (
     <div className={`max-w-[68ch] space-y-3 whitespace-pre-line font-body leading-relaxed ${small ? "text-sm text-slate" : "text-base text-ink"}`}>
-      {readingParagraphs(text).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      {readingUnits(text, bullets).map((unit, index) => unit.kind === "list" ? (
+        <ul key={index} className="list-disc space-y-3 pl-5 marker:text-status-open">
+          {unit.items.map((item, itemIndex) => (
+            <li key={itemIndex} className="pl-1">
+              {item.label && <><strong className="font-semibold text-ink">{item.label}:</strong>{" "}</>}
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      ) : <p key={index}>{unit.text}</p>)}
     </div>
   );
 }
@@ -36,7 +45,7 @@ export function ProgramOverview({ description }: { description: string }) {
                   </svg>
                 </summary>
                 <div className="border-t border-line pb-5 pt-4 sm:pl-8">
-                  <ReadableCourseText text={text} />
+                  <ReadableCourseText text={text} bullets />
                 </div>
               </details>
             ))}
