@@ -25,23 +25,23 @@ export const metadata = pageMetadata({
 const FAQ = [
   {
     q: "How much does it cost to study in Australia for international students?",
-    a: "For most students, a first year runs between A$40,000 and A$80,000 all in: roughly A$30,000 to A$50,000 tuition, about A$30,000 living costs, the A$2,500 student visa, around A$650 health cover, plus flights and setup. Group of Eight universities and the Sydney and Melbourne cost of living sit at the top of that range.",
+    a: "It depends on the course, city, accommodation and personal expenses. Enter the actual course tuition and check current quotes for health cover, transport and visa charges. The calculator estimates a single student’s first year and full degree, not a guaranteed total.",
   },
   {
     q: "How much money do I need to show for an Australian student visa?",
-    a: "You evidence 12 months of living costs (A$29,710 for the primary applicant, set by the Australian Government), plus first-year tuition and about A$2,000 for travel. Add A$10,394 for a partner and A$4,449 per child. The funds also need a genuine savings history, so most successful applications show a margin above the minimum.",
+    a: "For a solo student staying at least 12 months, the funds method includes A$29,710 in annual living costs, applicable course fees and travel costs. Payments already made and other circumstances affect the figure. Other evidence methods exist; check Home Affairs. Family members require an exemption under rules effective 2 October 2026, and this calculator does not estimate dependent costs.",
   },
   {
     q: "Is this cost calculator accurate?",
-    a: "It gives a realistic estimate from published 2026 ranges, but it is not a quote. Rent is the largest and most variable cost and the calculator uses a midpoint. Tuition depends on your exact course, and OSHC and airfares vary by provider and season. Use it to plan, then get real figures before you commit.",
+    a: "It gives a planning estimate using indicative 2026 ranges, not a quote. Rent is the largest and most variable cost and the calculator uses a midpoint. Tuition depends on your exact course, and OSHC and airfares vary by provider and season. Use it to plan, then get real figures before you commit.",
   },
   {
     q: "What is the cheapest way to study in Australia?",
-    a: "Pick a regional or newer university rather than a Group of Eight, study in Adelaide, Perth, or a regional city rather than Sydney or Melbourne, share accommodation, and choose a two-year master's over a longer degree. Studying regionally also earns skilled-migration points, which many students value more than the fee saving.",
+    a: "Compare the published fee and duration for the exact course, local rent, transport, and confirmed scholarships. A less expensive university or shared accommodation may lower costs, but do not assume all regional cities or courses are cheaper.",
   },
   {
     q: "Does the calculator include working part-time?",
-    a: "No. Student visa holders can work up to 48 hours a fortnight in session, which for many students covers a meaningful share of living costs, but the visa requires you to show you can fund your study without relying on that income. The figures here are what you plan for, not what you will necessarily spend from savings.",
+    a: "No. The budget does not assume any income from employment. Work eligibility, limits and job availability vary; check your visa conditions before planning around employment.",
   },
 ];
 
@@ -59,7 +59,7 @@ export default async function CostCalculatorPage() {
   const jsonLd = [breadcrumbJsonLd(breadcrumbs), faqJsonLd(FAQ)];
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 pt-8 pb-16">
+    <main className="mx-auto w-full max-w-5xl px-5 pt-8 pb-16 sm:px-6">
       {jsonLd.map((block, i) => (
         <JsonLd key={i} data={block} />
       ))}
@@ -69,20 +69,9 @@ export default async function CostCalculatorPage() {
       <h1 className="page-title">
         Cost of studying in Australia calculator
       </h1>
-      <p className="mt-3 font-body text-base leading-relaxed text-slate">
-        Add your course and city, and this works out the full first-year and
-        whole-degree cost: tuition, rent, food, transport, health cover, the{" "}
-        <Link
-          href="/visas/student-500"
-          className="text-status-open underline underline-offset-2"
-        >
-          student visa
-        </Link>
-        , and flights. It also shows the amount you need to evidence for the
-        visa. The totals update as you change each answer.
-      </p>
+      <p className="mt-3 max-w-2xl text-base text-slate">Estimate tuition, living costs and one-off expenses for one international student. Your totals update instantly as you change your plan.</p>
 
-      <div className="mt-8">
+      <div className="mt-4">
         <CostCalculator universities={universities} />
       </div>
 

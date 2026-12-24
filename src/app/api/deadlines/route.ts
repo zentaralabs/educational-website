@@ -12,8 +12,10 @@ export async function GET(request: NextRequest) {
     country: params.get("country") ?? undefined,
     degreeLevel: params.get("degreeLevel") ?? undefined,
     type: params.get("type") ?? undefined,
+    period: params.get("period") === "past" ? "past" as const : "upcoming" as const,
   };
-  const page = Math.max(1, Number(params.get("page")) || 1);
+  const requestedPage = Number(params.get("page"));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 1000) : 1;
 
   const result = await listPublishedDeadlines(filters, page);
   return NextResponse.json(result);

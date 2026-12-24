@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { DEADLINE_PAGE_INDEXED, universityDeadlineHref } from "@/lib/deadline-detail";
-import { SITE_NAME, SITE_URL, SITE_YEAR } from "@/lib/site-config";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 import {
   listDeadlineFilterOptions,
   listPublishedDeadlines,
@@ -25,7 +25,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: `Australian University Application Deadlines ${SITE_YEAR + 1}`,
+    title: "Australian University Application Deadline Calendar",
     description:
       "International application dates for every intake at Australian universities, by degree level: firm closing dates where they exist, recommended apply-by dates where admissions are rolling.",
     path: "/deadlines",
@@ -84,7 +84,7 @@ export default async function DeadlinesPage() {
       <div className="page-hero">
         <p className="page-eyebrow">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-status-open" />
-          {totalCount} sourced deadlines
+          {totalCount} upcoming sourced dates
         </p>
         <h1 className="page-title">
           Application deadline calendar
@@ -95,16 +95,7 @@ export default async function DeadlinesPage() {
         </p>
       </div>
 
-      <p className="mt-4 rounded-xl border border-status-pending/25 bg-status-pending/5 px-4 py-3 font-body text-sm text-slate">
-        Australian universities run fixed intakes (Semester 1 starts in February
-        or March, Semester 2 in July; a few use terms or trimesters). Some, such
-        as the University of Sydney and ANU, publish a firm international closing
-        date; others assess applications on a rolling basis and close courses
-        once full, so the date shown is the recommended time to apply, roughly
-        three to four months before the intake. Postgraduate coursework and
-        competitive courses (medicine, law, portfolio-based programs) close
-        earlier. Confirm the date for your specific course with the university.
-      </p>
+      <p className="mt-3 text-sm text-slate">Published closing dates and approximate planning dates are labelled separately. Confirm your course’s exact deadline.</p>
 
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         {[
@@ -135,6 +126,21 @@ export default async function DeadlinesPage() {
           options={options}
         />
       </Suspense>
+
+      <details className="mt-6 rounded-lg border border-line p-4">
+        <summary className="cursor-pointer font-semibold text-ink">How to interpret these dates</summary>
+      <p className="mt-4 rounded-xl border border-status-pending/25 bg-status-pending/5 px-4 py-3 font-body text-sm text-slate">
+        Australian universities run fixed intakes (Semester 1 starts in February
+        or March, Semester 2 in July; a few use terms or trimesters). Some, such
+        as the University of Sydney and ANU, publish a firm international closing
+        date; others assess applications on a rolling basis and close courses
+        once full, so the date shown is the recommended time to apply, roughly
+        three to four months before the intake. Postgraduate coursework and
+        competitive courses (medicine, law, portfolio-based programs) close
+        earlier. Confirm the date for your specific course with the university.
+      </p>
+
+      </details>
 
       {indexedUniversities.length > 0 && (
         <section className="mt-12 border-t border-ink/10 pt-8">

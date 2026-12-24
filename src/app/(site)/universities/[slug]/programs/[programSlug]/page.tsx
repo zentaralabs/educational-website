@@ -171,7 +171,7 @@ export default async function ProgramDetailPage({
   const hasAdmissionDetails = Boolean(
     program.admission_requirements?.trim() || hasCourseEnglishNote,
   );
-  const intlTuition = program.tuition_international ?? university.tuition_international;
+  const intlTuition = program.tuition_international;
   // `city` is stored as "Locality, REGION" (e.g. "Perth, WA"); split for the
   // PostalAddress. Messy multi-campus values fall through as the locality.
   const [addrLocality, ...addrRegionParts] = (university.city ?? "").split(",");
@@ -260,7 +260,7 @@ export default async function ProgramDetailPage({
             </Link>
           )}
         </p>
-        <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+        <div className="mt-1">
           <div>
             <h1 className="page-title">
               {program.name}
@@ -273,38 +273,13 @@ export default async function ProgramDetailPage({
               {university.country?.name && `, ${university.country.name}`}
             </p>
           </div>
-          {(program.application_url ?? university.apply_url) && (
-            <OutboundLink
-              event="apply_click"
-              eventParams={{
-                university: university.name,
-                program: program.name,
-                location: "program_page",
-              }}
-              href={program.application_url ?? university.apply_url!}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 font-body text-sm font-medium text-paper shadow-md shadow-brand/25 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/15"
-            >
-              Apply on provider site
-              <ArrowUpRightIcon className="h-3.5 w-3.5" />
-            </OutboundLink>
-          )}
+
         </div>
       </div>
 
-      <PageJumpLinks items={[
-        { id: "course-facts", label: "Fees & entry scores" },
-        { id: "about-program", label: "About this course" },
-        hasAdmissionDetails && { id: "admissions", label: "Admissions" },
-        Boolean(curriculumTerms?.length) && { id: "course-structure", label: "Course structure" },
-        subjectOccupations.length > 0 && { id: "career-pathways", label: "Careers" },
-        Boolean(program.subject) && { id: "related-programs", label: "Explore courses" },
-      ]} />
-
-      <section id="course-facts" className="mt-6 scroll-mt-6" aria-labelledby="course-facts-title">
+      <section id="course-facts" className="mt-4 scroll-mt-6 rounded-xl border border-line bg-mist/30 p-4 sm:p-5" aria-labelledby="course-facts-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="course-facts-title" className="font-display text-2xl font-semibold text-ink">At a glance</h2>
+          <h2 id="course-facts-title" className="font-body text-base font-semibold text-ink">Course at a glance</h2>
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-body text-xs text-slate">Student type:</span>
             <StudentTypeToggle />
@@ -313,6 +288,7 @@ export default async function ProgramDetailPage({
         <div className="mt-3">
           <ProgramSidebar
             durationYears={program.duration_years}
+            intakeDates={program.intake_dates}
             tuitionDomestic={program.tuition_domestic ?? university.tuition_domestic}
             tuitionDomesticFromUniversity={program.tuition_domestic == null && university.tuition_domestic != null}
             tuitionInternationalFromUniversity={program.tuition_international == null && university.tuition_international != null}
@@ -339,6 +315,36 @@ export default async function ProgramDetailPage({
           />
         </div>
       </section>
+
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        {(program.application_url ?? university.apply_url) && (
+            <OutboundLink
+              event="apply_click"
+              eventParams={{
+                university: university.name,
+                program: program.name,
+                location: "program_page",
+              }}
+              href={program.application_url ?? university.apply_url!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 font-body text-sm font-medium text-paper shadow-md shadow-brand/25 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/15"
+            >
+              Apply on provider site
+              <ArrowUpRightIcon className="h-3.5 w-3.5" />
+            </OutboundLink>
+          )}
+        {hasAdmissionDetails && <a href="#admissions" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm font-semibold text-status-open hover:underline">Check entry requirements</a>}
+        <a href="#about-program" className="text-sm font-medium text-status-open underline underline-offset-2">Explore this course ↓</a>
+      </div>
+      <PageJumpLinks items={[
+        { id: "course-facts", label: "Fees & entry scores" },
+        { id: "about-program", label: "About this course" },
+        hasAdmissionDetails && { id: "admissions", label: "Admissions" },
+        Boolean(curriculumTerms?.length) && { id: "course-structure", label: "Course structure" },
+        subjectOccupations.length > 0 && { id: "career-pathways", label: "Careers" },
+        Boolean(program.subject) && { id: "related-programs", label: "Explore courses" },
+      ]} />
 
       <section id="about-program" className="mt-8 scroll-mt-6 border-t border-line pt-6">
         {!hasDescription && (
