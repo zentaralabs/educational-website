@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import { canApplyProgramSnapshot, importUpdateCondition } from "./program-snapshot-guard.mjs";
+const live = {last_verified_at:"2026-12-24", tuition_international_max:65344};
+assert.equal(canApplyProgramSnapshot(live,{last_verified_at:"2026-12-23",tuition_international_max:null}),false);
+assert.equal(canApplyProgramSnapshot(live,{last_verified_at:"2026-12-24T22:00:00Z",tuition_international_max:null}),false);
+assert.equal(canApplyProgramSnapshot(live,{last_verified_at:null,tuition_international_max:null}),false);
+assert.equal(canApplyProgramSnapshot(live,{last_verified_at:"2026-12-25",tuition_international_max:66000}),true);
+assert.equal(canApplyProgramSnapshot(live,{last_verified_at:"2026-12-25"}),false);
+assert.equal(canApplyProgramSnapshot(live,{last_verified_at:"2026-12-20"},true),false);
+assert.equal(canApplyProgramSnapshot(live,{last_verified_at:"2026-12-20",tuition_international_max:65000},true),true);
+assert.equal(canApplyProgramSnapshot({last_verified_at:null,tuition_international_max:null},{last_verified_at:null}),true);
+assert.match(importUpdateCondition({}),/programs.tuition_international_max is null/);
+assert.match(importUpdateCondition({tuition_international_max:null}),/excluded.last_verified_at > programs.last_verified_at/);
+assert.equal(importUpdateCondition({tuition_international_max:null},true),"true and true");
+console.log("Stale/same-day exports and missing range fields are protected.");
