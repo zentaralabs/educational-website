@@ -1,4 +1,5 @@
 import { createPublicClient } from "@/lib/supabase/public";
+import { isComparableCourseTitle, relatedTitlePrefix } from "@/features/universities/related-programs";
 
 /**
  * Minimum "About this program" word count for any program page to be
@@ -262,17 +263,19 @@ export type RelatedProgram = {
 };
 
 /**
- * Other published programs in the same subject, for the "Related programs"
- * block on a program page — gives every program page outbound internal links
- * to its subject siblings, not just up to its university. Excludes the
- * current program; capped so the block stays scannable.
+ * Published courses with comparable titles in the same subject and study
+ * level. Prefer no recommendation over a weak match; the subject browse link
+ * remains available. Excludes the current program and exit-only awards.
  */
 export async function getRelatedProgramsBySubject(
   subjectSlug: string,
   excludeProgramId: string,
   degreeLevelId: number | null,
+  programName: string,
   limit = 6,
 ): Promise<RelatedProgram[]> {
+  const prefix = relatedTitlePrefix(programName);
+  if (!prefix || degreeLevelId == null) return [];
   const supabase = createPublicClient([`related-programs:${subjectSlug}`]);
   const query = supabase
     .from("programs")
@@ -288,11 +291,15 @@ export async function getRelatedProgramsBySubject(
     .eq("has_own_page", true)
     // Prefer siblings at the same study level (other master's, other
     // bachelor's) — a far more useful cross-link than an alphabetical mix.
-    .eq("degree_level_id", degreeLevelId ?? -1);
-  const { data, error } = await query.order("name").limit(limit);
+    .eq("degree_level_id", degreeLevelId)
+    .ilike("name", `${prefix}%`)
+    .not("name", "ilike", "%exit%only%");
+  const { data, error } = await query.order("name").limit(limit * 2);
 
   if (error) throw error;
-  return (data ?? []) as unknown as RelatedProgram[];
+  return ((data ?? []) as unknown as RelatedProgram[])
+    .filter((candidate) => isComparableCourseTitle(programName, candidate.name))
+    .slice(0, limit);
 }
 
 /**

@@ -153,6 +153,7 @@ export default async function ProgramDetailPage({
         program.subject.slug,
         program.id,
         program.degree_level_id,
+        program.name,
       )
     : [];
 
@@ -296,7 +297,7 @@ export default async function ProgramDetailPage({
         hasAdmissionDetails && { id: "admissions", label: "Admissions" },
         Boolean(curriculumTerms?.length) && { id: "course-structure", label: "Course structure" },
         subjectOccupations.length > 0 && { id: "career-pathways", label: "Careers" },
-        Boolean(relatedPrograms.length && program.subject) && { id: "related-programs", label: "Similar courses" },
+        Boolean(program.subject) && { id: "related-programs", label: "Explore courses" },
       ]} />
 
       <section id="course-facts" className="mt-6 scroll-mt-6" aria-labelledby="course-facts-title">
@@ -577,8 +578,11 @@ export default async function ProgramDetailPage({
         </ProfileSection>
       )}
 
-      {relatedPrograms.length > 0 && program.subject && (
-        <ProfileSection id="related-programs" title={`More ${program.subject.name} programs`}>
+      {program.subject && (
+        <ProfileSection id="related-programs" title="Explore related courses">
+          {relatedPrograms.length > 0 && (
+            <p className="mb-3 text-sm text-slate">Courses with similar titles. Check each provider’s entry requirements, accreditation and fees separately.</p>
+          )}
           <div className="flex flex-col gap-2">
             {relatedPrograms.map((rp) => (
               <Link
@@ -642,6 +646,7 @@ async function DiscontinuedProgram({
         // no id to exclude — pass a sentinel the `neq` can't match
         "00000000-0000-0000-0000-000000000000",
         archived.degree_level_id,
+        archived.name,
       )
     : [];
 
@@ -702,8 +707,11 @@ async function DiscontinuedProgram({
         </p>
       </div>
 
-      {relatedPrograms.length > 0 && archived.subject && (
-        <ProfileSection title={`Current ${archived.subject.name} programs`}>
+      {archived.subject && (
+        <ProfileSection title="Explore current courses">
+          {relatedPrograms.length > 0 && (
+            <p className="mb-3 text-sm text-slate">Courses with similar titles. Check each provider’s entry requirements, accreditation and fees separately.</p>
+          )}
           <div className="flex flex-col gap-2">
             {relatedPrograms.map((rp) => (
               <Link
