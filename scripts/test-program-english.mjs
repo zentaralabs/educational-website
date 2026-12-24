@@ -44,6 +44,18 @@ const empty = {
 const sidebar = (props) => renderToStaticMarkup(React.createElement(
   StudentTypeProvider, null, React.createElement(ProgramSidebar, { ...empty, ...props }),
 ));
+const { formatTuitionRange, tuitionFitsBudget } = load("src/lib/format");
+assert.match(formatTuitionRange(55556, 65344, "AUD"), /55,556.*65,344/);
+assert.match(formatTuitionRange(55556, null, "AUD"), /55,556/);
+assert.equal(formatTuitionRange(null, 65344, "AUD"), null);
+assert.equal(tuitionFitsBudget(55556, 65344, 60000), false);
+assert.equal(tuitionFitsBudget(55556, 65344, 65344), true);
+assert.equal(tuitionFitsBudget(55556, null, 60000), true);
+assert.equal(tuitionFitsBudget(null, null, 60000), false);
+const ranged = sidebar({tuitionInternational: 55556, tuitionInternationalMax: 65344});
+assert.match(ranged, /55,556.*65,344/);
+assert.match(ranged, /Indicative annual tuition range/);
+assert.match(ranged, /Actual fees depend on subject choices/);
 const absent = sidebar({ hasCourseEnglishNote: false });
 assert.match(absent, /Course-specific numeric scores are not listed/);
 assert.doesNotMatch(absent, /IELTS \(university guide\)|PTE \(university guide\)|href="#admissions"/);

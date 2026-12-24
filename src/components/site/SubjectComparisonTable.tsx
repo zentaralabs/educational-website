@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatTuitionRange, tuitionFitsBudget } from "@/lib/format";
 import type { SubjectProgram } from "@/lib/queries/public-subjects";
 
 function formatDuration(years: number | null): string {
@@ -44,7 +44,7 @@ export function SubjectComparisonTable({
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filtered = programs.filter((p) =>
     (!level || p.degreeLevel === level) &&
-    (!budget || (p.tuition != null && p.tuition > 0 && p.currency === "AUD" && p.tuition <= Number(budget))) &&
+    (!budget || (p.currency === "AUD" && tuitionFitsBudget(p.tuition, p.tuitionMax, Number(budget)))) &&
     words.every((word) => `${p.name} ${p.universityName} ${p.universityCity ?? ""}`.toLowerCase().includes(word)),
   );
   if (programs.length === 0) return null;
@@ -65,7 +65,7 @@ export function SubjectComparisonTable({
   return (
     <section id="compare-programs" className="mt-6 scroll-mt-6">
       <h2 className="mb-2 font-display text-xl font-semibold text-ink">Compare {subjectName} programs</h2>
-      <p className="mb-4 text-sm text-slate">Indicative annual international tuition, cheapest first. IELTS shows course-specific overall scores only. Confirm the exact course requirements before applying.</p>
+      <p className="mb-4 text-sm text-slate">Indicative annual international tuition, lowest listed amount first. Budget filters use the upper end of published ranges. IELTS shows course-specific overall scores only. Confirm the exact course requirements before applying.</p>
       <div className="grid gap-2 rounded-xl border border-line bg-mist/50 p-3 sm:grid-cols-3">
         <label className="grid gap-1 text-sm font-medium text-ink">Course, university or city
           <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(60); }} placeholder="Search programs" className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm" />
@@ -145,7 +145,7 @@ export function SubjectComparisonTable({
                 </td>
                 <td className="px-3 py-3 whitespace-nowrap font-utility font-medium text-status-open">
                   {p.tuition != null
-                    ? `${formatCurrency(p.tuition, p.currency)}`
+                    ? `${formatTuitionRange(p.tuition, p.tuitionMax, p.currency)}`
                     : "—"}
                 </td>
                 <td className="px-3 py-3 font-utility text-slate">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { PublicProgramRow } from "@/lib/queries/public-programs";
-import { formatCurrency } from "@/lib/format";
+import { formatTuitionRange } from "@/lib/format";
 
 function formatDuration(years: number | null): string | null {
   if (years == null || years <= 0) return null;
@@ -108,7 +108,7 @@ export function ProgramsList({
           const facts = [
             formatDuration(p.duration_years),
             p.tuition_international != null
-              ? `Tuition ${formatCurrency(p.tuition_international, p.currency ?? "AUD")} (international)`
+              ? `Tuition ${formatTuitionRange(p.tuition_international, p.tuition_international_max, p.currency ?? "AUD")} (international)`
               : null,
           ].filter(Boolean).join(" · ");
           // Merged into this list (migration 0040): no page of our own yet, so

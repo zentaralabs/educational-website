@@ -198,6 +198,7 @@ export interface Database {
           subject_id: number | null;
           duration_years: number | null;
           tuition_international: number | null;
+          tuition_international_max: number | null;
           tuition_domestic: number | null;
           tuition_domestic_is_csp: boolean | null;
           currency: string | null;
@@ -248,6 +249,7 @@ export interface Database {
           subject_id?: number | null;
           duration_years?: number | null;
           tuition_international?: number | null;
+          tuition_international_max?: number | null;
           tuition_domestic?: number | null;
           tuition_domestic_is_csp?: boolean | null;
           currency?: string | null;

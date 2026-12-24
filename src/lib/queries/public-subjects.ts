@@ -13,6 +13,7 @@ type ProgRow = {
   slug: string;
   name: string;
   tuition_international: number | null;
+  tuition_international_max: number | null;
   currency: string | null;
   duration_years: number | null;
   ielts_overall: number | null;
@@ -30,7 +31,7 @@ type ProgRow = {
 };
 
 const PROG_SELECT =
-  "id, slug, name, tuition_international, currency, duration_years, ielts_overall, has_own_page, " +
+  "id, slug, name, tuition_international, tuition_international_max, currency, duration_years, ielts_overall, has_own_page, " +
   "degree_level:degree_levels!inner(name), " +
   "subject:subjects!inner(id, slug, name), " +
   "university:universities!inner(slug, name, city, status, ielts_overall, country:countries!inner(is_launched))";
@@ -116,6 +117,7 @@ export type SubjectProgram = {
   degreeLevel: string | null;
   durationYears: number | null;
   tuition: number | null;
+  tuitionMax: number | null;
   currency: string;
   /** Published course-specific IELTS overall minimum only. */
   ielts: number | null;
@@ -150,6 +152,7 @@ export async function getSubjectBySlug(slug: string): Promise<SubjectDetail | nu
       degreeLevel: p.degree_level?.name ?? null,
       durationYears: p.duration_years,
       tuition: p.tuition_international,
+      tuitionMax: p.tuition_international_max,
       currency: p.currency ?? "AUD",
       ielts: p.ielts_overall ?? null,
       universitySlug: p.university?.slug ?? "",
@@ -168,6 +171,8 @@ export async function getSubjectBySlug(slug: string): Promise<SubjectDetail | nu
     .filter((n): n is number => typeof n === "number" && n > 0)
     .sort((a, b) => a - b);
 
+  const highest = programs.map((p) => p.tuitionMax ?? p.tuition).filter((n): n is number => typeof n === "number" && n > 0);
+
   const uniMap = new Map<string, { slug: string; name: string; city: string | null }>();
   for (const p of programs) {
     if (p.universitySlug && !uniMap.has(p.universitySlug))
@@ -184,7 +189,7 @@ export async function getSubjectBySlug(slug: string): Promise<SubjectDetail | nu
     programs,
     universities: [...uniMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
     minTuition: fees[0] ?? null,
-    maxTuition: fees[fees.length - 1] ?? null,
+    maxTuition: highest.length ? Math.max(...highest) : null,
     medianTuition: fees.length ? fees[Math.floor(fees.length / 2)] : null,
   };
 }

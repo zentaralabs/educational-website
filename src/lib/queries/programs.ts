@@ -56,6 +56,7 @@ type ProgramEditableFields =
   | "subject_id"
   | "duration_years"
   | "tuition_international"
+  | "tuition_international_max"
   | "tuition_domestic"
   | "tuition_domestic_is_csp"
   | "currency"

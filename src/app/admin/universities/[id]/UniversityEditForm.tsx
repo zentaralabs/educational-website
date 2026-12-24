@@ -241,6 +241,7 @@ function ProgramsPanel({
   const [subjectId, setSubjectId] = useState("");
   const [durationYears, setDurationYears] = useState("");
   const [tuition, setTuition] = useState("");
+  const [tuitionMax, setTuitionMax] = useState("");
   const [tuitionDomestic, setTuitionDomestic] = useState("");
   const [tuitionDomesticIsCsp, setTuitionDomesticIsCsp] = useState(false);
   const [currency, setCurrency] = useState("");
@@ -291,6 +292,7 @@ function ProgramsPanel({
     setSubjectId("");
     setDurationYears("");
     setTuition("");
+    setTuitionMax("");
     setTuitionDomestic("");
     setTuitionDomesticIsCsp(false);
     setCurrency("");
@@ -319,6 +321,7 @@ function ProgramsPanel({
     setSubjectId(p.subject_id ? String(p.subject_id) : "");
     setDurationYears(p.duration_years !== null ? String(p.duration_years) : "");
     setTuition(p.tuition_international !== null ? String(p.tuition_international) : "");
+    setTuitionMax(p.tuition_international_max != null ? String(p.tuition_international_max) : "");
     setTuitionDomestic(p.tuition_domestic !== null ? String(p.tuition_domestic) : "");
     setTuitionDomesticIsCsp(p.tuition_domestic_is_csp ?? false);
     setCurrency(p.currency ?? "");
@@ -350,6 +353,10 @@ function ProgramsPanel({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !degreeLevelId) return;
+    if (tuitionMax && (!tuition || !Number.isFinite(Number(tuitionMax)) || Number(tuitionMax) <= Number(tuition) || Number(tuition) <= 0)) {
+      setErrorMsg("The international fee range high must exceed a positive low amount.");
+      return;
+    }
     setSaving(true);
     setErrorMsg(null);
     try {
@@ -362,6 +369,7 @@ function ProgramsPanel({
         subject_id: subjectId ? Number(subjectId) : null,
         duration_years: durationYears ? Number(durationYears) : null,
         tuition_international: tuition ? Number(tuition) : null,
+        tuition_international_max: tuitionMax ? Number(tuitionMax) : null,
         tuition_domestic: tuitionDomestic ? Number(tuitionDomestic) : null,
         tuition_domestic_is_csp: tuitionDomestic ? tuitionDomesticIsCsp : null,
         currency: currency ? currency.toUpperCase() : null,
@@ -661,7 +669,7 @@ function ProgramsPanel({
         </label>
         <label className="block">
           <span className="mb-1 block font-body text-xs font-semibold tracking-wide text-slate uppercase">
-            Tuition (intl., optional)
+            Tuition (intl., amount or range low)
           </span>
           <input
             value={tuition}
@@ -669,6 +677,14 @@ function ProgramsPanel({
             placeholder="Falls back to university tuition"
             className="rounded-md border border-ink/20 bg-paper px-2 py-1.5 font-body text-sm text-ink placeholder:text-slate/60"
           />
+        </label>
+        <label className="block">
+          <span className="mb-1 block font-body text-xs font-semibold tracking-wide text-slate uppercase">
+            International fee range high (optional)
+          </span>
+          <input value={tuitionMax} onChange={(e) => setTuitionMax(e.target.value)}
+            placeholder="Only for published ranges" type="number" min={Number(tuition) || 0}
+            className="rounded-md border border-ink/20 bg-paper px-2 py-1.5 font-body text-sm text-ink" />
         </label>
         <label className="block">
           <span className="mb-1 block font-body text-xs font-semibold tracking-wide text-slate uppercase">
