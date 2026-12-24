@@ -8,9 +8,10 @@ import { VerifiedInline } from "@/components/site/VerifiedInline";
 import { WhyTrust } from "@/components/site/WhyTrust";
 import { ProgramAdmissionsBlock } from "@/components/site/ProgramAdmissionsBlock";
 import { ProgramOverview } from "@/features/universities/ProgramOverview";
+import { CourseCareerPathways } from "@/features/universities/CourseCareerPathways";
 import { ProgramSidebar } from "@/components/site/ProgramSidebar";
 import { OutboundLink } from "@/components/site/OutboundLink";
-import { ArrowUpRightIcon, BookIcon, PassportIcon } from "@/components/site/icons";
+import { ArrowUpRightIcon, BookIcon } from "@/components/site/icons";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { SITE_URL, SITE_YEAR } from "@/lib/site-config";
 import {
@@ -478,76 +479,7 @@ export default async function ProgramDetailPage({
 
       {occupations.length > 0 && (
         <ProfileSection id="career-pathways" title="Career & skilled migration pathways">
-          <p className="mb-4 flex items-center gap-2 font-body text-sm text-slate">
-            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 text-status-open">
-              <PassportIcon className="h-3.5 w-3.5" />
-            </span>
-            Potentially related occupations matched by course title, and their skilled-migration list status. A match is not confirmation of accreditation, registration or visa eligibility.
-          </p>
-          <div className="flex flex-col gap-3">
-            {occupations.map(({ occupation, pathway_note }) => {
-              if (!occupation) return null;
-              const lists = [
-                occupation.mltssl && "MLTSSL",
-                occupation.stsol && "STSOL",
-                occupation.rol && "ROL",
-                occupation.csol && "CSOL",
-              ].filter(Boolean) as string[];
-              return (
-                <div
-                  key={occupation.slug}
-                  className="relative block rounded-xl border border-line bg-mist p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-status-open/30 hover:shadow-[0_14px_36px_-18px_rgba(22,35,63,0.28)]"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-body text-sm font-semibold text-ink">
-                      {/* Stretched link: only the occupation name is the anchor
-                          text; the pseudo-element makes the whole card clickable. */}
-                      <Link
-                        href={`/occupations/${occupation.slug}`}
-                        className="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-status-open"
-                      >
-                        {occupation.name}
-                      </Link>
-                      <span className="ml-2 font-utility text-[11px] font-normal text-slate">
-                        ANZSCO {occupation.anzsco_code}
-                      </span>
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {lists.map((list) => (
-                        <span
-                          key={list}
-                          className="rounded-full bg-ink/[0.05] px-2 py-0.5 font-utility text-[10px] text-slate"
-                        >
-                          {list}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  {(pathway_note ?? occupation.visa_pathway_note ?? occupation.summary) && (
-                    <p className="mt-2 font-body text-sm text-slate">
-                      {pathway_note ?? occupation.visa_pathway_note ?? occupation.summary}
-                    </p>
-                  )}
-                  {occupation.assessing_authority && (
-                    <p className="mt-1.5 font-body text-xs text-slate">
-                      Assessed by {occupation.assessing_authority}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-3 font-body text-xs text-slate">
-            List membership changes over time and does not guarantee an invitation. See the{" "}
-            <Link href="/guides/skilled-occupation-lists-explained" className="underline underline-offset-2 hover:text-ink">
-              skilled occupation lists guide
-            </Link>{" "}
-            and the{" "}
-            <Link href="/visas/points-calculator" className="underline underline-offset-2 hover:text-ink">
-              points calculator
-            </Link>{" "}
-            before relying on this for a visa decision.
-          </p>
+          <CourseCareerPathways occupations={occupations} />
         </ProfileSection>
       )}
 
