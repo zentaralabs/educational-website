@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SydneyDeadlinesGuide } from "@/features/universities/SydneyDeadlinesGuide";
+import { SYDNEY_DEADLINE_SLUG, SYDNEY_DEADLINE_YEAR, SYDNEY_FAQ } from "@/features/universities/sydney-deadlines";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { DeadlineTable } from "@/components/site/DeadlineTable";
@@ -236,13 +238,16 @@ export async function generateMetadata({
   if (!data) return {};
   const { university } = data;
   const isMelbourne = slug === MELBOURNE_SLUG;
-  const year = isMelbourne ? MELBOURNE_ENTRY_YEAR : INTAKE_YEAR;
+  const isSydney = slug === SYDNEY_DEADLINE_SLUG;
+  const year = isMelbourne ? MELBOURNE_ENTRY_YEAR : isSydney ? SYDNEY_DEADLINE_YEAR : INTAKE_YEAR;
   const title = composeTitle(`${university.name} Deadlines ${year}`, [
     "International Students",
   ]);
   const description = isMelbourne
     ? "University of Melbourne 2027 international application deadlines: 31 May for eligible direct undergraduate July entry, course-specific graduate dates, and how to apply from Nepal."
-    : `When to apply to ${university.name} as an international student for the ${year} intakes: closing dates by degree level, how the intakes work, and how early to lodge for a student visa.`;
+    : isSydney
+      ? "University of Sydney 2027 international application deadlines: 29 May for August coursework entry, scholarship offer deadlines, application fee and applying from Nepal."
+      : `When to apply to ${university.name} as an international student for the ${year} intakes: closing dates by degree level, how the intakes work, and how early to lodge for a student visa.`;
   return pageMetadata({
     title,
     description,
@@ -265,6 +270,7 @@ export default async function UniversityDeadlinesPage({
   const { university, deadlines, programs, scholarships } = data;
   const name = university.name;
   const isMelbourne = slug === MELBOURNE_SLUG;
+  const isSydney = slug === SYDNEY_DEADLINE_SLUG;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const levels = summariseLevels(programs, university.currency ?? "AUD");
@@ -280,7 +286,8 @@ export default async function UniversityDeadlinesPage({
     .slice(0, 6)
     .map(([n]) => n);
   const nextScholarships = scholarships
-    .filter((sch) => !sch.deadline_date || new Date(sch.deadline_date) >= today)
+    .filter((sch) => (!sch.deadline_date || new Date(sch.deadline_date) >= today) &&
+      !(isSydney && sch.name.toLowerCase().includes("vice-chancellor") && sch.name.toLowerCase().includes("international")))
     .slice()
     .sort((a, b) => (a.deadline_date ?? "9999").localeCompare(b.deadline_date ?? "9999"))
     .slice(0, 5);
@@ -360,7 +367,7 @@ export default async function UniversityDeadlinesPage({
     { label: "Deadlines" },
   ];
 
-  const faq = isMelbourne ? MELBOURNE_FAQ : [
+  const faq = isMelbourne ? MELBOURNE_FAQ : isSydney ? SYDNEY_FAQ : [
     {
       q: `When is the ${name} application deadline for international students?`,
       a: answer,
@@ -412,7 +419,12 @@ export default async function UniversityDeadlinesPage({
             { "@type": "ListItem", position: 1, name: "Direct international undergraduate start-year 2027 — 30 November 2026" },
             { "@type": "ListItem", position: 2, name: "Direct international undergraduate mid-year 2027 — 31 May 2027" },
           ]
-        : deadlines.map((d, i) => ({
+        : isSydney
+          ? [
+              { "@type": "ListItem", position: 1, name: "Standard international coursework February 2027 – 1 December 2026" },
+              { "@type": "ListItem", position: 2, name: "Standard international coursework August 2027 – 29 May 2027" },
+            ]
+          : deadlines.map((d, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: [d.deadline_type?.name, d.degree_level?.name]
@@ -431,10 +443,10 @@ export default async function UniversityDeadlinesPage({
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="page-title">
-        {name} application deadlines {isMelbourne ? MELBOURNE_ENTRY_YEAR : INTAKE_YEAR}
+        {name} application deadlines {isMelbourne ? MELBOURNE_ENTRY_YEAR : isSydney ? SYDNEY_DEADLINE_YEAR : INTAKE_YEAR}
       </h1>
 
-      {isMelbourne ? <MelbourneDeadlinesGuide /> : <>
+      {isMelbourne ? <MelbourneDeadlinesGuide /> : isSydney ? <SydneyDeadlinesGuide /> : <>
       {/* The date is the whole reason for this page, so it leads as a display
           figure rather than sitting mid-sentence in the prose below. When the
           university has no firm date we say so here instead of inventing one. */}
@@ -618,8 +630,7 @@ export default async function UniversityDeadlinesPage({
           >
             subclass 500 student visa
           </Link>
-          . Build that time into your plan: from some countries the visa alone
-          takes one to three months.
+          . {isSydney ? "Check current official visa processing times and allow time for all required steps." : "Build that time into your plan: from some countries the visa alone takes one to three months."}
         </p>
       </div>
 
