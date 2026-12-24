@@ -23,10 +23,11 @@ const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, "");
  * link is worse than none. */
 function linkNamesThisCourse(url: string | null, name: string, slug: string): boolean {
   if (!url) return false;
+  if (!/^https?:\/\//i.test(url)) return false;
   const last = norm(url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() ?? "");
   if (last.length < 6) return false;
   const n = norm(name), sl = norm(slug);
-  return n.includes(last) || last.includes(n) || sl.includes(last) || last.includes(sl);
+  return last === n || last === sl;
 }
 
 const PAGE_SIZE = 10;
@@ -34,9 +35,11 @@ const PAGE_SIZE = 10;
 export function ProgramsList({
   programs,
   universitySlug,
+  providerWebsite,
 }: {
   programs: PublicProgramRow[];
   universitySlug: string;
+  providerWebsite?: string | null;
 }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -67,6 +70,11 @@ export function ProgramsList({
 
   return (
     <div className="mt-4">
+      {programs.some((p) => !p.has_own_page) && (
+        <p className="mb-3 text-sm text-slate">
+          Course guides open on this site. Catalogue entries link to the provider where a matching course page is available; confirm current availability before applying.
+        </p>
+      )}
       {programs.length > PAGE_SIZE && (
         <input
           type="search"
@@ -107,28 +115,32 @@ export function ProgramsList({
           // the row points at the course on the university's own site.
           if (!p.has_own_page) {
             const official = linkNamesThisCourse(p.source_url, p.name, p.slug) ? p.source_url : null;
+            const provider = providerWebsite && /^https?:\/\//i.test(providerWebsite) ? providerWebsite : null;
+            const destination = official ?? provider;
             return (
               <div
                 key={p.id}
                 hidden={hidden}
-                className="flex items-start justify-between gap-4 rounded-md border border-ink/10 bg-paper py-3 pr-3 pl-3 text-sm"
+                className="flex flex-col gap-3 rounded-md border border-ink/10 bg-paper px-3 py-3 text-sm sm:flex-row sm:items-start sm:justify-between"
                 style={{ borderLeftWidth: 3, borderLeftColor: "var(--color-line)" }}
               >
                 <div className="min-w-0">
+                  <p className="mb-1 font-utility text-[10px] font-semibold uppercase tracking-wide text-slate">Catalogue entry</p>
                   {label}
                   {p.blurb && (
                     <p className="mt-1.5 line-clamp-2 font-body text-xs leading-relaxed text-slate">{p.blurb}</p>
                   )}
-                  {facts && <p className="mt-1 font-utility text-xs text-slate">{facts}</p>}
+                  {facts && <p className="mt-1 font-utility text-xs text-slate">{facts} · confirm with provider</p>}
+                  {!official && <p className="mt-1 text-xs text-slate">Current course availability not verified.</p>}
                 </div>
-                {official && (
+                {destination && (
                   <a
-                    href={official}
+                    href={destination}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    className="flex-shrink-0 font-utility text-xs text-slate underline underline-offset-2 hover:text-ink"
+                    className="w-fit shrink-0 rounded-md border border-line bg-mist/40 px-3 py-2 text-xs font-semibold text-status-open underline-offset-2 hover:underline"
                   >
-                    Official page
+                    {official ? "Official course page ↗" : "Find on provider site ↗"}
                   </a>
                 )}
               </div>

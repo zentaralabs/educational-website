@@ -1,3 +1,4 @@
+import { VU_POLYTECHNIC_SLUG } from "@/features/universities/vu-polytechnic-dates";
 import type { DeadlineDateKind } from "@/lib/deadline-status";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -34,6 +35,7 @@ export async function listPublishedDeadlines(
     )
     .eq("status", "published")
     .eq("university.country.is_launched", true)
+    .neq("university.slug", VU_POLYTECHNIC_SLUG)
     .order("deadline_date");
 
   if (filters.country) {
@@ -129,6 +131,7 @@ export async function listIntakeDeadlines(
     )
     .eq("status", "published")
     .eq("university.country.is_launched", true)
+    .neq("university.slug", VU_POLYTECHNIC_SLUG)
     .in("deadline_type.name", intakeTypes)
     .order("deadline_date");
 

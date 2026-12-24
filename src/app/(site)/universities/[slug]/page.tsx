@@ -7,6 +7,8 @@ import { GO8_SLUGS, isRegionalCity } from "@/lib/australia";
 import { PageJumpLinks } from "@/components/site/PageJumpLinks";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { DeadlineTable } from "@/components/site/DeadlineTable";
+import { VuPolytechnicDates } from "@/features/universities/VuPolytechnicDates";
+import { VU_POLYTECHNIC_SLUG } from "@/features/universities/vu-polytechnic-dates";
 import { GuideContent } from "@/components/site/GuideContent";
 import { CheckBadgeIcon } from "@/components/site/icons";
 import { Fact, FactBox, ProfileSection } from "@/components/site/ProfileSection";
@@ -81,7 +83,7 @@ export async function generateMetadata({
   const university = await getPublishedUniversity(slug);
   if (!university) return {};
 
-  const deadlineYear = slug === MELBOURNE_DEADLINE_SLUG ? MELBOURNE_DEADLINE_ENTRY_YEAR : slug === SYDNEY_DEADLINE_SLUG ? SYDNEY_DEADLINE_YEAR : INTAKE_YEAR;
+  const deadlineYear = slug === MELBOURNE_DEADLINE_SLUG ? MELBOURNE_DEADLINE_ENTRY_YEAR : slug === SYDNEY_DEADLINE_SLUG ? SYDNEY_DEADLINE_YEAR : slug === VU_POLYTECHNIC_SLUG ? 2027 : INTAKE_YEAR;
   const title = composeTitle(university.name, [
     `Fees, Entry Requirements & Deadlines ${deadlineYear}`,
     `Fees, Entry & Deadlines ${deadlineYear}`,
@@ -126,7 +128,7 @@ export default async function UniversityProfilePage({
     notFound();
   }
 
-  const [deadlines, scholarships, programs, relatedUniversities] =
+  const [rawDeadlines, scholarships, programs, relatedUniversities] =
     await Promise.all([
       getPublishedDeadlinesForUniversity(university.id),
       getPublishedScholarshipsForUniversity(university.id),
@@ -170,6 +172,8 @@ export default async function UniversityProfilePage({
     university.website_url,
   );
 
+  const isVuPolytechnic = slug === VU_POLYTECHNIC_SLUG;
+  const deadlines = isVuPolytechnic ? [] : rawDeadlines;
   const deadlineSource = pickPrimarySource(
     deadlines.map((d) => d.source_url).filter((u): u is string => Boolean(u)),
     primarySource,
@@ -207,7 +211,7 @@ export default async function UniversityProfilePage({
   // beats closed, so a school with any rolling/open path reads as open.
   const statusPriority = ["open", "upcoming", "closed"] as const;
   const overallStatus = statusPriority.find((s) =>
-    deadlines.some((d) => deadlineBadgeStatus(d.deadline_date, d.is_rolling) === s),
+    deadlines.some((d) => d.date_kind === "closing_date" && deadlineBadgeStatus(d.deadline_date, d.is_rolling) === s),
   );
 
   // FactBox renders a visible tinted box even with zero facts inside, so
@@ -348,7 +352,7 @@ export default async function UniversityProfilePage({
         hasCostData && { id: "tuition", label: "Fees & budget" },
         programs.length > 0 && { id: "programs", label: "Courses" },
         scholarships.length > 0 && { id: "scholarships", label: "Scholarships" },
-        deadlines.length > 0 && { id: "deadlines", label: "Deadlines" },
+        (isVuPolytechnic || deadlines.length > 0) && { id: "deadlines", label: "Deadlines" },
         { id: "how-to-apply", label: "How to apply" },
         { id: "sources", label: "Sources" },
       ]} />
@@ -620,7 +624,7 @@ export default async function UniversityProfilePage({
 
           {programs.length > 0 && (
             <div id="programs" className="scroll-mt-24">
-              <ProgramsList programs={programs} universitySlug={university.slug} />
+              <ProgramsList programs={programs} universitySlug={university.slug} providerWebsite={university.website_url} />
             </div>
           )}
 
@@ -650,7 +654,11 @@ export default async function UniversityProfilePage({
         />
       </ProfileSection>
 
-      {deadlines.length > 0 && (
+      {isVuPolytechnic ? (
+        <ProfileSection id="deadlines" title="Application dates and intakes">
+          <VuPolytechnicDates />
+        </ProfileSection>
+      ) : deadlines.length > 0 && (
         <ProfileSection id="deadlines" title="Application deadlines">
           {university.slug === MELBOURNE_DEADLINE_SLUG ? (
             <p className="mb-4 font-body text-base leading-relaxed text-slate">
@@ -677,13 +685,8 @@ export default async function UniversityProfilePage({
             </p>
           ) : (
             <p className="mb-4 font-body text-base leading-relaxed text-slate">
-              {university.name} runs fixed intakes rather than one hard deadline.
-              The dates below are the recommended times to have your
-              international application in, about three to four months before
-              each intake. Postgraduate and competitive courses close earlier;
-              later applications are often still accepted while places and visa
-              time remain. Confirm the exact date for your course on the
-              university&rsquo;s site.
+              Dates marked Recommended are planning estimates, not published closing dates.
+              Confirm your course&rsquo;s actual deadline and availability with the provider.
             </p>
           )}
           <DeadlineTable
