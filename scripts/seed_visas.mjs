@@ -864,18 +864,17 @@ const rounds = [
     source_url: "https://themigration.com.au/blog/skillselect-invitation-round",
   },
   {
-    round_date: "2026-09-30",
+    round_date: "2026-10-15",
     visa_code: "189",
     stream: "Points-tested",
-    invitations_issued: 7000,
+    invitations_issued: 20000,
     min_points: 65,
     occupation_notes:
-      "Projection based on the quarterly cadence and the 2026-27 skilled allocation. Home Affairs does not announce round dates or cut-offs in advance.",
+      "Selected published scores: Carpenter 65; Registered Nurse (Aged Care) 70; Social Worker 80; Chemical Engineer 85; ICT Security Specialist 100.",
     program_year: "2026-27",
-    notes:
-      "Projected first 189 round of the 2026-27 program year, expected around September 2026. Figures are indicative only.",
-    is_estimated: true,
-    source_url: "https://themigration.com.au/blog/189-visa-invitation-rounds",
+    notes: "Official October round; state nominations are separate.",
+    is_estimated: false,
+    source_url: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/rounds/invitation-rounds",
   },
 ];
 

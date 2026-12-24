@@ -177,31 +177,31 @@ export function visaFaq(v: VisaFaqInput): FaqItem[] {
   if (v.base_application_charge) {
     items.push({
       q: `How much does the subclass ${v.code} visa cost?`,
-      a: `Base application charge for the ${label}: ${terminated(v.base_application_charge)} Family members you include each pay an additional charge, and there are separate costs for health checks, police certificates, and skills assessments.`,
+      a: `Base application charge for the ${label}: ${terminated(v.base_application_charge)} Check the current visa pricing estimator for any separate charges, concessions or ancillary costs applicable to your circumstances.`,
     });
   }
   if (v.processing_time) {
     items.push({
       q: `How long does the subclass ${v.code} visa take to process?`,
-      a: `Typical processing time for the ${label}: ${terminated(v.processing_time)} Times vary with your occupation, how complete your application is, and demand at the time.`,
+      a: `Typical processing time for the ${label}: ${terminated(v.processing_time)} Actual processing times vary with the visa stream, completeness, current priorities and individual circumstances.`,
     });
   }
   items.push({
     q: `Does the subclass ${v.code} visa lead to permanent residence?`,
     a: v.leads_to_pr
       ? v.pr_pathway ?? `Yes. The ${label} is a permanent visa or a direct pathway to one.`
-      : `No. The ${label} is a temporary visa. Some holders move onto a skilled or employer-sponsored visa afterward, but the ${v.code} itself gives no permanent residence entitlement.`,
+      : `No direct permanent residence entitlement. ${v.pr_pathway ?? `The ${label} is temporary; any future permanent visa requires a separate eligible application.`}`,
   });
   if (v.age_limit) {
     items.push({
       q: `What is the age limit for the subclass ${v.code} visa?`,
-      a: `${v.age_limit}. Age is assessed at a specific point in the process, usually the date of invitation or application, so check exactly when before you plan around it.`,
+      a: `${terminated(v.age_limit)} Check the official age criteria and relevant assessment date for this visa.`,
     });
   }
   if (v.is_points_tested) {
     items.push({
       q: `How many points do I need for the subclass ${v.code} visa?`,
-      a: `You need at least 65 points to submit an Expression of Interest, but 65 rarely gets an invitation. Recent rounds have invited trades occupations near 65, most professional occupations from about 75, and ICT and accounting from 90 or higher. Work out your score with our points calculator.`,
+      a: `The current federal minimum is 65 points; an invitation is not guaranteed. Check your occupation, nomination or sponsorship criteria where applicable, and published results. New federal points rules begin on 1 July 2027; use the current calculator and official transition guidance.`,
     });
   }
   if (v.stay_period) {
