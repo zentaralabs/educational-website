@@ -161,20 +161,12 @@ export default async function ProgramDetailPage({
 
   const hasDescription = Boolean(program.description?.trim());
 
-  // English scores: take IELTS/PTE as a whole set from the program when it
-  // sets its own overall (its per-skill bands may be null, and are then just
-  // omitted), otherwise from the university. Never mix a program's overall
-  // with the university's bands.
-  const ielts = program.ielts_overall != null ? program : university;
-  const pte = program.pte_overall != null ? program : university;
-
-  const hasStructuredEnglishScore = Boolean(
-    (program.ielts_overall ?? university.ielts_overall) ||
-      (program.pte_overall ?? university.pte_overall),
-  );
-
+  // Individual courses may have stricter English requirements than the
+  // university's general entry guide. Never substitute a university score.
+  // Preserve the course notes even when structured scores are also present.
+  const hasCourseEnglishNote = Boolean(program.english_requirements?.trim());
   const hasAdmissionDetails = Boolean(
-    program.admission_requirements || (program.english_requirements && !hasStructuredEnglishScore),
+    program.admission_requirements?.trim() || hasCourseEnglishNote,
   );
   const intlTuition = program.tuition_international ?? university.tuition_international;
   // `city` is stored as "Locality, REGION" (e.g. "Perth, WA"); split for the
@@ -321,22 +313,21 @@ export default async function ProgramDetailPage({
             tuitionDomestic={program.tuition_domestic ?? university.tuition_domestic}
             tuitionDomesticFromUniversity={program.tuition_domestic == null && university.tuition_domestic != null}
             tuitionInternationalFromUniversity={program.tuition_international == null && university.tuition_international != null}
-            ieltsFromUniversity={program.ielts_overall == null && university.ielts_overall != null}
-            pteFromUniversity={program.pte_overall == null && university.pte_overall != null}
+            hasCourseEnglishNote={hasCourseEnglishNote}
             tuitionDomesticIsCsp={program.tuition_domestic_is_csp ?? university.tuition_domestic_is_csp}
             tuitionInternational={program.tuition_international ?? university.tuition_international}
             applicationFee={university.application_fee}
             currency={program.currency ?? university.currency}
-            ieltsOverall={ielts.ielts_overall}
-            ieltsListening={ielts.ielts_listening}
-            ieltsReading={ielts.ielts_reading}
-            ieltsWriting={ielts.ielts_writing}
-            ieltsSpeaking={ielts.ielts_speaking}
-            pteOverall={pte.pte_overall}
-            pteListening={pte.pte_listening}
-            pteReading={pte.pte_reading}
-            pteWriting={pte.pte_writing}
-            pteSpeaking={pte.pte_speaking}
+            ieltsOverall={program.ielts_overall}
+            ieltsListening={program.ielts_listening}
+            ieltsReading={program.ielts_reading}
+            ieltsWriting={program.ielts_writing}
+            ieltsSpeaking={program.ielts_speaking}
+            pteOverall={program.pte_overall}
+            pteListening={program.pte_listening}
+            pteReading={program.pte_reading}
+            pteWriting={program.pte_writing}
+            pteSpeaking={program.pte_speaking}
           />
           <VerifiedInline
             date={program.last_verified_at}
@@ -417,7 +408,6 @@ export default async function ProgramDetailPage({
           <ProgramAdmissionsBlock
             admissionRequirements={program.admission_requirements}
             englishRequirements={program.english_requirements}
-            hasStructuredEnglishScore={hasStructuredEnglishScore}
           />
         </ProfileSection>
       )}
