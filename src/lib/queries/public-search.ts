@@ -15,12 +15,14 @@ export type SearchResults = {
     universitySlug: string;
     universityName: string;
     subjectName: string | null;
+    slug: string;
+    hasOwnPage: boolean;
   }[];
   visas: { slug: string; code: string; name: string }[];
   scholarships: { slug: string; name: string; scope: string }[];
   blogPosts: { slug: string; title: string }[];
   /** Fields of study, e.g. "Nursing" → /study/nursing. */
-  subjects: { slug: string; name: string }[];
+  subjects: { slug: string; name: string; programCount: number; universityCount: number }[];
   /** Applying-from-<country> hubs, e.g. "Nepal" → /international/nepal. */
   originCountries: { slug: string; name: string }[];
   /** Cost-of-living city pages, e.g. "Melbourne" → /cost-of-living/melbourne. */
@@ -130,10 +132,11 @@ export async function searchSite(query: string): Promise<SearchResults> {
       supabase
         .from("programs")
         .select(
-          "id, name, university:universities!inner(slug, name, country:countries!inner(is_launched)), subject:subjects(name)",
+          "id, slug, name, has_own_page, university:universities!inner(slug, name, status, country:countries!inner(is_launched)), subject:subjects(name)",
         )
         .eq("status", "published")
         .eq("university.country.is_launched", true)
+        .eq("university.status", "published")
         .or(programFilter)
         .limit(60),
       supabase
@@ -172,7 +175,9 @@ export async function searchSite(query: string): Promise<SearchResults> {
   }[];
   const programRows = (programs.data ?? []) as unknown as {
     id: string;
+    slug: string;
     name: string;
+    has_own_page: boolean;
     university: { slug: string; name: string } | null;
     subject: { name: string } | null;
   }[];
@@ -202,7 +207,7 @@ export async function searchSite(query: string): Promise<SearchResults> {
     excerpt: string | null;
   }[];
 
-  const rank = <T>(rows: T[], text: (r: T) => string, limit: number): T[] => {
+  const rank = <T>(rows: T[], text: (r: T) => string, limit: number, title?: (r: T) => string): T[] => {
     const scored = rows
       .map((r) => ({ r, s: score(text(r), tokens) }))
       .filter((x) => x.s > 0);
@@ -213,7 +218,7 @@ export async function searchSite(query: string): Promise<SearchResults> {
     const minKeep = maxScore >= 2 ? Math.max(2, maxScore - 1) : 1;
     return scored
       .filter((x) => x.s >= minKeep)
-      .sort((a, b) => b.s - a.s)
+      .sort((a, b) => b.s - a.s || (title ? score(title(b.r), tokens) - score(title(a.r), tokens) || title(a.r).localeCompare(title(b.r)) : 0))
       .slice(0, limit)
       .map((x) => x.r);
   };
@@ -243,8 +248,11 @@ export async function searchSite(query: string): Promise<SearchResults> {
       programRows,
       (p) => `${p.name} ${p.subject?.name ?? ""} ${p.university?.name ?? ""}`,
       20,
+      (p) => p.name,
     ).map((p) => ({
       id: p.id,
+      slug: p.slug,
+      hasOwnPage: p.has_own_page,
       name: p.name,
       universitySlug: p.university?.slug ?? "",
       universityName: p.university?.name ?? "",
@@ -266,6 +274,8 @@ export async function searchSite(query: string): Promise<SearchResults> {
     subjects: rank(subjects, (s) => s.name, 8).map((s) => ({
       slug: s.slug,
       name: s.name,
+      programCount: s.programCount,
+      universityCount: s.universityCount,
     })),
     // Config-driven, not a DB round trip: filter in memory the same way the
     // DB queries above filter with `ilike`. Named `originCountries`, not

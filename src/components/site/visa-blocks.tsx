@@ -67,21 +67,15 @@ export function EligibilityChecklist({
           <Inline>{intro.join(" ")}</Inline>
         </p>
       )}
-      <ol className="flex flex-col gap-3">
-        {items.map((item, i) => (
-          <li
-            key={i}
-            className="flex gap-4 rounded-xl border border-line bg-paper p-4 shadow-card sm:p-5"
-          >
-            <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 font-utility text-sm font-semibold text-status-open">
-              {i + 1}
-            </span>
-            <p className="font-body text-base leading-relaxed text-ink">
+      <div className="prose-guide prose-steps">
+        <ol role="list">
+          {items.map((item, i) => (
+            <li key={i} className="font-body text-base leading-relaxed text-ink">
               <Inline>{item}</Inline>
-            </p>
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

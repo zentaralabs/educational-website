@@ -117,8 +117,7 @@ export type SubjectProgram = {
   durationYears: number | null;
   tuition: number | null;
   currency: string;
-  /** Program's own IELTS overall minimum, falling back to the university's
-   * institutional minimum when the program row doesn't set one. */
+  /** Published course-specific IELTS overall minimum only. */
   ielts: number | null;
   universitySlug: string;
   universityName: string;
@@ -152,7 +151,7 @@ export async function getSubjectBySlug(slug: string): Promise<SubjectDetail | nu
       durationYears: p.duration_years,
       tuition: p.tuition_international,
       currency: p.currency ?? "AUD",
-      ielts: p.ielts_overall ?? p.university?.ielts_overall ?? null,
+      ielts: p.ielts_overall ?? null,
       universitySlug: p.university?.slug ?? "",
       universityName: p.university?.name ?? "",
       universityCity: p.university?.city ?? null,

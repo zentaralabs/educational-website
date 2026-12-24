@@ -9,15 +9,15 @@ import { HeaderNav } from "@/components/site/HeaderNav";
  */
 export function SiteHeader() {
   return (
-    <header className="border-b border-ink/10 bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-0 px-4 py-3 sm:px-6 lg:flex-nowrap">
+    <header className="relative z-30 border-b border-ink/10 bg-paper">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-x-2 px-4 py-2 sm:gap-x-4 sm:px-6 lg:py-3">
         <Link
           href="/"
           className="flex min-h-11 items-center gap-2 whitespace-nowrap font-display text-lg font-semibold tracking-tight text-ink"
         >
           <span aria-hidden className="logo-mark" />
           <span>Where To Apply</span>
-          <span className="ml-1 border-l border-line pl-3 font-utility text-xs font-medium tracking-wide text-slate uppercase">Australia</span>
+          <span className="ml-1 hidden border-l border-line pl-3 font-utility sm:inline text-xs font-medium tracking-wide text-slate uppercase">Australia</span>
         </Link>
 
         <HeaderNav />

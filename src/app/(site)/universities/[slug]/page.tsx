@@ -187,8 +187,9 @@ export default async function UniversityProfilePage({
 
   // Prefer a date the university actually published; fall back to our own
   // apply-by guidance, said as guidance rather than as a deadline.
+  const today = new Date().toISOString().slice(0, 10);
   const upcomingDeadlines = deadlines
-    .filter((d) => deadlineBadgeStatus(d.deadline_date, d.is_rolling) !== "closed")
+    .filter((d) => d.deadline_date >= today)
     .sort((a, b) => a.deadline_date.localeCompare(b.deadline_date));
   const nextDeadline =
     upcomingDeadlines.find((d) => d.date_kind === "closing_date") ??
@@ -346,16 +347,25 @@ export default async function UniversityProfilePage({
         </div>
       </div>
 
-      <PageJumpLinks items={[
-        { id: "at-a-glance", label: "Key facts" },
-        hasAdmissionsData && { id: "admissions", label: "Entry requirements" },
-        hasCostData && { id: "tuition", label: "Fees & budget" },
-        programs.length > 0 && { id: "programs", label: "Courses" },
-        scholarships.length > 0 && { id: "scholarships", label: "Scholarships" },
-        (isVuPolytechnic || deadlines.length > 0) && { id: "deadlines", label: "Deadlines" },
-        { id: "how-to-apply", label: "How to apply" },
-        { id: "sources", label: "Sources" },
-      ]} />
+      <div id="at-a-glance" className="scroll-mt-6">
+      <UniversityAtAGlance
+        tuition={anchorTuition}
+        tuitionIsFrom={tuitionIsFrom}
+        currency={currency}
+        applicationFee={university.application_fee}
+        budgetLow={budgetLow}
+        budgetHigh={budgetHigh}
+        ielts={university.ielts_overall}
+        pte={university.pte_overall}
+        selectivity={selectivityLabel(university.selectivity_band)}
+        intakeTypes={intakeTypes}
+        degreeLevels={university.degree_levels.map((d) => d.name)}
+        isGo8={isGo8}
+        isRegional={isRegional}
+        isMetro={isMetro}
+      />
+      <VerifiedInline date={university.last_verified_at} source={primarySource} label="University data last checked" />
+      </div>
 
       {/* Answer-first fact, per GEO strategy Section 5 — lead with the direct
           fact so it's citable without context. */}
@@ -386,8 +396,7 @@ export default async function UniversityProfilePage({
             </>
           ) : (
             <>
-              {university.name} does not publish a single closing date. For its
-              next intake
+              For an upcoming listed intake at {university.name}
               {nextDeadline.deadline_type?.name
                 ? ` (${nextDeadline.deadline_type.name})`
                 : ""}
@@ -398,31 +407,22 @@ export default async function UniversityProfilePage({
                   nextDeadline.date_kind,
                 )}
               </strong>
-              , roughly three to four months ahead.
+              . This is a planning estimate, not an official closing date. Check your course.
             </>
           )}
         </p>
       )}
 
-      <div id="at-a-glance" className="scroll-mt-6">
-      <UniversityAtAGlance
-        tuition={anchorTuition}
-        tuitionIsFrom={tuitionIsFrom}
-        currency={currency}
-        applicationFee={university.application_fee}
-        budgetLow={budgetLow}
-        budgetHigh={budgetHigh}
-        ielts={university.ielts_overall}
-        pte={university.pte_overall}
-        selectivity={selectivityLabel(university.selectivity_band)}
-        intakeTypes={intakeTypes}
-        degreeLevels={university.degree_levels.map((d) => d.name)}
-        isGo8={isGo8}
-        isRegional={isRegional}
-        isMetro={isMetro}
-      />
-      <VerifiedInline date={university.last_verified_at} source={primarySource} label="University data last checked" />
-      </div>
+      <PageJumpLinks items={[
+        { id: "at-a-glance", label: "Key facts" },
+        hasAdmissionsData && { id: "admissions", label: "Entry requirements" },
+        hasCostData && { id: "tuition", label: "Fees & budget" },
+        programs.length > 0 && { id: "programs", label: "Courses" },
+        scholarships.length > 0 && { id: "scholarships", label: "Scholarships" },
+        (isVuPolytechnic || deadlines.length > 0) && { id: "deadlines", label: "Deadlines" },
+        { id: "how-to-apply", label: "How to apply" },
+        { id: "sources", label: "Sources" },
+      ]} />
 
       {university.distinctive_summary && (
         <ProfileSection title="Overview">

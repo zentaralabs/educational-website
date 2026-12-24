@@ -102,22 +102,24 @@ export function GuideContent({
   content: string;
   /** `article` is the rich long-form treatment (guides, blog, comparisons);
    *  `compact` is the quieter style for sub-sections and legal copy. */
-  variant?: "compact" | "article" | "section";
+  variant?: "compact" | "article" | "section" | "steps";
 }) {
-  const article = variant !== "compact";
+  const article = variant === "article" || variant === "section";
   return (
     <div
       className={`prose-guide font-body text-base leading-relaxed text-ink${
         article ? " prose-article" : ""
       }${variant === "section" ? " prose-section" : ""
-      }`}
+      }${variant === "steps" ? " prose-steps" : ""}`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={
           article
             ? { h2: H2, h3: H3, p: P, li: Li, td: Td, table: Table }
-            : { h2: H2, h3: H3 }
+            : variant === "steps"
+              ? { h2: H2, h3: H3, ol: ({ children, start }: ComponentPropsWithoutRef<"ol">) => <ol role="list" start={start}>{children}</ol> }
+              : { h2: H2, h3: H3 }
         }
       >
         {content}

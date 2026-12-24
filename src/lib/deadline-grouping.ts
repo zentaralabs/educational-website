@@ -7,6 +7,7 @@ export function groupDeadlinesByMonth(
   const groups = new Map<string, PublicDeadlineRow[]>();
   for (const d of deadlines) {
     const key = new Date(d.deadline_date).toLocaleDateString("en-US", {
+      timeZone: "UTC",
       month: "long",
       year: "numeric",
     });

@@ -1,5 +1,5 @@
 import { formatCurrency } from "@/lib/format";
-import { Fact, FactBox } from "@/components/site/ProfileSection";
+import { Fact } from "@/components/site/ProfileSection";
 
 export type AtAGlanceProps = {
   tuition: number | null;
@@ -32,7 +32,7 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
   const goodFor: string[] = [];
   if (p.isGo8) goodFor.push("Research reputation and global rankings");
   if (p.isRegional)
-    goodFor.push("Regional migration points (491 and 190 pathways)");
+    goodFor.push("Potential regional study benefits; check the campus and eligibility");
   if (p.tuition != null && p.tuition < 35_000 && !p.isGo8)
     goodFor.push(
       `Lower tuition, from ${formatCurrency(p.tuition, p.currency)}/yr`,
@@ -50,17 +50,17 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
     weakerFor.push("The lowest possible tuition budget");
   if (p.isMetro)
     weakerFor.push("Regional migration points, if you study on the metro campus");
-  if (p.intakeTypes.length < 2)
+  if (p.intakeTypes.length === 1)
     weakerFor.push("A mid-year start, if only one intake runs");
   if ((p.ielts != null && p.ielts >= 7.0) || (p.pte != null && p.pte >= 65))
-    weakerFor.push("A lower English score (it wants IELTS 7.0 or equivalent)");
+    weakerFor.push("Applicants below the listed English requirements");
 
   return (
-    <section className="mt-6">
+    <section className="mt-4 rounded-xl border border-line bg-mist/25 p-4 sm:p-5">
       <h2 className="mb-4 font-display text-2xl font-semibold text-ink sm:text-[1.75rem]">
         At a glance
       </h2>
-      <FactBox>
+      <dl className="grid grid-cols-2 gap-x-4 border-t border-line sm:grid-cols-3 sm:gap-x-6">
         <Fact
           label="International tuition"
           value={
@@ -101,7 +101,7 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
           label="Degree levels"
           value={p.degreeLevels.length ? p.degreeLevels.join(", ") : null}
         />
-      </FactBox>
+      </dl>
 
       {(goodFor.length > 0 || weakerFor.length > 0) && (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">

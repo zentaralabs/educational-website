@@ -17,6 +17,7 @@ export type DeadlineFilters = {
   country?: string;
   degreeLevel?: string;
   type?: string;
+  period?: "past" | "upcoming";
 };
 
 const PAGE_SIZE = 40;
@@ -35,8 +36,13 @@ export async function listPublishedDeadlines(
     )
     .eq("status", "published")
     .eq("university.country.is_launched", true)
-    .neq("university.slug", VU_POLYTECHNIC_SLUG)
-    .order("deadline_date");
+    .neq("university.slug", VU_POLYTECHNIC_SLUG);
+
+  const today = new Date().toISOString().slice(0, 10);
+  const past = filters.period === "past";
+  query = (past ? query.lt("deadline_date", today) : query.gte("deadline_date", today))
+    .order("deadline_date", { ascending: !past })
+    .order("id");
 
   if (filters.country) {
     query = query.eq("university.country.code", filters.country);

@@ -68,6 +68,15 @@ export function UniversityPicker({
         </button>
       </div>
 
+      {selected.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2" aria-label="Selected universities">
+          {selected.map((slug) => (
+            <button key={slug} type="button" onClick={() => toggle(slug)} aria-label={`Remove ${universities.find((u) => u.slug === slug)?.name ?? slug}`} className="rounded-full border border-status-open/30 bg-status-open/5 px-3 py-2 text-xs font-medium text-status-open">
+              {universities.find((u) => u.slug === slug)?.name ?? slug} ×
+            </button>
+          ))}
+        </div>
+      )}
       {errorMsg && (
         <p className="mt-3 font-body text-sm text-status-closed">{errorMsg}</p>
       )}
@@ -76,6 +85,7 @@ export function UniversityPicker({
         type="search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
+        aria-label="Search universities to compare"
         placeholder="Filter universities…"
         className="mt-4 w-full rounded-md border border-ink/20 bg-paper px-3 py-2 font-body text-sm text-ink placeholder:text-slate/60 focus-visible:border-status-open"
       />

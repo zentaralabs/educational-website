@@ -43,24 +43,70 @@ export default async function SearchPage({
     results.cities.length;
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 pt-16 pb-16 text-center">
-      <h1 className="font-display text-4xl font-semibold text-ink text-balance sm:text-5xl">
-        Need help? We&rsquo;re here
+    <main className="mx-auto w-full max-w-4xl px-5 pt-8 pb-16 sm:px-6">
+      <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
+        Find your next step
       </h1>
-      <p className="mt-4 font-body text-lg text-slate text-balance">
+      <p className="mt-2 font-body text-base text-slate">
         Search Australian universities, programs, visas, scholarships, and
         guides.
       </p>
 
-      <div className="mt-8">
-        <SearchBar defaultValue={q} autoFocus variant="pill" />
+      <div className="mt-4 max-w-2xl">
+        <SearchBar key={q} defaultValue={q} autoFocus={!q.trim()} variant="pill" className="mt-0" placeholder="Try computer science, nursing, UNSW or visa 500" />
       </div>
 
       <div className="text-left">
       {q.trim() && (
         <p className="mt-6 font-body text-sm text-slate">
-          {total} result{total === 1 ? "" : "s"} for &ldquo;{q}&rdquo;
+          Showing {total} selected result{total === 1 ? "" : "s"} for &ldquo;{q}&rdquo;
         </p>
+      )}
+
+      {results.subjects.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-3 font-body text-xs font-semibold tracking-wide text-slate uppercase">
+            Fields of study
+          </h2>
+          <ul className="flex flex-col gap-3">
+            {results.subjects.map((s) => (
+              <li key={s.slug} className="border-b border-ink/10 pb-3">
+                <Link
+                  href={`/study/${s.slug}#compare-programs`}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-line bg-mist p-4 hover:border-brand"
+                >
+                  <span><span className="block font-semibold text-ink">{s.name}</span><span className="mt-1 block text-sm text-slate">{s.programCount} catalogued programs at {s.universityCount} institutions</span></span>
+                  <span className="shrink-0 text-sm font-medium text-brand">Explore →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {results.programs.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-3 font-body text-xs font-semibold tracking-wide text-slate uppercase">
+            Programs
+          </h2>
+          <ul className="flex flex-col gap-3">
+            {results.programs.map((p) => (
+              <li key={p.id} className="border-b border-ink/10 pb-3">
+                <Link
+                  href={p.hasOwnPage ? `/universities/${p.universitySlug}/programs/${p.slug}` : `/universities/${p.universitySlug}#programs`}
+                  className="font-body text-base font-medium text-ink hover:text-brand hover:underline"
+                >
+                  {p.name}
+                </Link>
+                <p className="mt-0.5 text-sm text-slate">
+                  {p.universityName}
+                  {p.subjectName && ` · ${p.subjectName}`}
+                  <span className="ml-2 text-xs text-slate">{p.hasOwnPage ? "Course guide" : "University catalogue"}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {results.pages.length > 0 && (
@@ -122,50 +168,6 @@ export default async function SearchPage({
                   {v.name}
                 </Link>
                 <p className="mt-0.5 text-sm text-slate">Subclass {v.code}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {results.subjects.length > 0 && (
-        <section className="mt-8">
-          <h2 className="mb-3 font-body text-xs font-semibold tracking-wide text-slate uppercase">
-            Fields of study
-          </h2>
-          <ul className="flex flex-col gap-3">
-            {results.subjects.map((s) => (
-              <li key={s.slug} className="border-b border-ink/10 pb-3">
-                <Link
-                  href={`/study/${s.slug}`}
-                  className="font-body text-base text-ink hover:underline"
-                >
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {results.programs.length > 0 && (
-        <section className="mt-8">
-          <h2 className="mb-3 font-body text-xs font-semibold tracking-wide text-slate uppercase">
-            Programs
-          </h2>
-          <ul className="flex flex-col gap-3">
-            {results.programs.map((p) => (
-              <li key={p.id} className="border-b border-ink/10 pb-3">
-                <Link
-                  href={`/universities/${p.universitySlug}`}
-                  className="font-body text-base text-ink hover:underline"
-                >
-                  {p.name}
-                </Link>
-                <p className="mt-0.5 text-sm text-slate">
-                  {p.universityName}
-                  {p.subjectName && ` · ${p.subjectName}`}
-                </p>
               </li>
             ))}
           </ul>
@@ -277,7 +279,8 @@ export default async function SearchPage({
 
       {q.trim() && total === 0 && (
         <p className="mt-8 font-body text-sm text-slate">
-          No results. Try a different search, or browse the{" "}
+          No results. Try a shorter course name, or browse{" "}
+          <Link href="/study" className="underline">fields of study</Link>, the{" "}
           <Link href="/deadlines" className="underline">
             deadline calendar
           </Link>{" "}

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { formatCurrency, formatEnglishScore } from "@/lib/format";
 import { useStudentType } from "@/lib/student-type";
-import { CoinIcon, GlobeIcon } from "@/components/site/icons";
+import { GlobeIcon } from "@/components/site/icons";
 
 function Widget({
   title,
@@ -45,6 +45,7 @@ function Row({ label, value }: { label: string; value: string | null }) {
  */
 export function ProgramSidebar({
   durationYears,
+  intakeDates = null,
   tuitionDomestic,
   tuitionDomesticIsCsp,
   tuitionDomesticFromUniversity = false,
@@ -65,6 +66,7 @@ export function ProgramSidebar({
   pteSpeaking,
 }: {
   durationYears: number | null;
+  intakeDates?: string | null;
   tuitionDomestic: number | null;
   tuitionDomesticIsCsp: boolean | null;
   tuitionDomesticFromUniversity?: boolean;
@@ -88,12 +90,11 @@ export function ProgramSidebar({
   const showEnglish = resolved !== "domestic";
 
   const primary = resolved === "domestic" ? tuitionDomestic : tuitionInternational;
-  const fallback = resolved === "domestic" ? tuitionInternational : tuitionDomestic;
-  const tuitionAmount = primary ?? fallback;
-  const usedFallback = primary === null && fallback !== null;
-  const showingDomestic = tuitionAmount != null && (resolved === "domestic" ? !usedFallback : usedFallback);
-  const tuitionFromUniversity = (showingDomestic ? tuitionDomesticFromUniversity : tuitionInternationalFromUniversity);
-  const tuitionLabel = `Tuition (${usedFallback ? (resolved === "domestic" ? "international" : "domestic") : resolved})`;
+  // Do not silently show the opposite student type's fee.
+  const tuitionAmount = primary;
+  const showingDomestic = resolved === "domestic";
+  const tuitionFromUniversity = showingDomestic ? tuitionDomesticFromUniversity : tuitionInternationalFromUniversity;
+  const tuitionLabel = tuitionFromUniversity ? "University fee guide" : `Listed ${resolved} tuition`;
 
   const ieltsSummary = showEnglish
     ? formatEnglishScore(ieltsOverall, ieltsListening, ieltsReading, ieltsWriting, ieltsSpeaking)
@@ -103,16 +104,30 @@ export function ProgramSidebar({
     : null;
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2">
+    <div className="space-y-4">
+      <dl className="grid grid-cols-2 gap-2 sm:gap-3">
+        <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
+          <dt className="text-xs font-semibold text-slate">{tuitionLabel}</dt>
+          <dd className="mt-1 break-words font-utility text-lg font-semibold text-status-open sm:text-xl">{formatCurrency(tuitionAmount, currency) ?? "Check provider"}</dd>
+          {tuitionAmount != null && <p className="mt-1 text-xs text-slate">Per year · confirm current fee</p>}
+        </div>
+        <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
+          <dt className="text-xs font-semibold text-slate">Duration</dt>
+          <dd className="mt-1 break-words font-utility text-lg font-semibold text-ink sm:text-xl">{durationYears ? `${durationYears} yr` : "Check provider"}</dd>
+          <p className="mt-1 text-xs text-slate">Standard listed duration</p>
+        </div>
+        <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
+          <dt className="text-xs font-semibold text-slate">Listed intake</dt>
+          <dd className="mt-1 break-words font-body text-sm font-semibold text-ink">{intakeDates?.trim() || "Check course availability"}</dd>
+          <p className="mt-1 text-xs text-slate">Not an application deadline</p>
+        </div>
+        <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
+          <dt className="text-xs font-semibold text-slate">Provider application fee</dt>
+          <dd className="mt-1 break-words font-utility text-lg font-semibold text-ink">{formatCurrency(applicationFee, currency) ?? "Check provider"}</dd>
+          <p className="mt-1 text-xs text-slate">Check course and exemptions</p>
+        </div>
+      </dl>
       <div className="flex flex-col gap-2">
-        <Widget title="Fees & duration" icon={<CoinIcon className="h-3.5 w-3.5" />}>
-          <Row label="Duration" value={durationYears ? `${durationYears} yr` : null} />
-          <Row label={tuitionLabel} value={formatCurrency(tuitionAmount, currency)} />
-          <Row label="Application fee" value={formatCurrency(applicationFee, currency)} />
-          {durationYears == null && tuitionAmount == null && applicationFee == null && (
-            <p className="font-body text-sm text-slate">Fee and duration are not listed here. Check the provider directly.</p>
-          )}
-        </Widget>
         {tuitionAmount != null && tuitionFromUniversity && (
           <p className="px-1 font-body text-xs text-slate">
             University-level tuition guide, not a confirmed fee for this course. Check the provider.

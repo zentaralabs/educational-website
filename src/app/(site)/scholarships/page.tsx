@@ -96,33 +96,10 @@ export default async function ScholarshipsIndexPage({
           with value, level and deadline
         </p>
       )}
-      <div className="mt-2 flow-copy flow-lead">
-        <p>
-          Government schemes, university awards, and external funding for
-          international students, grouped by who runs them. Each entry says what
-          it is worth, who it is for, and whether it needs a separate application
-          or is applied automatically when you are admitted.
-        </p>
-        <p>
-          Set your expectations before you start. Most awards labelled
-          &ldquo;scholarship&rdquo; for international students are partial tuition
-          reductions, often 10 to 50 percent off the course fee, decided on your
-          academic record at the offer stage. The awards that also cover living
-          costs, mainly Australia Awards and the Research Training Program for
-          research degrees, are far fewer, far more competitive, and run on
-          their own timelines rather than through your admission application.
-        </p>
-        <p>
-          Use the &ldquo;separate application&rdquo; and &ldquo;automatic on
-          admission&rdquo; labels to plan your effort. Automatic awards need
-          nothing more than a strong application by the normal deadline. The rest
-          have their own forms, essays, and cut-off dates, sometimes six to
-          twelve months before your intake, so check those first.
-        </p>
-      </div>
+      <p className="mt-3 text-base text-slate">Browse funding by study level. Check value, eligibility, deadline and how to apply.</p>
 
       {levels.length > 0 && (
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/scholarships"
             className={`rounded-full border px-3 py-1 font-utility text-xs transition-colors ${
@@ -154,7 +131,7 @@ export default async function ScholarshipsIndexPage({
           No scholarships match that filter.
         </p>
       ) : (
-        <div className="mt-10 flex flex-col gap-10">
+        <div className="mt-5 flex flex-col gap-8">
           {scopes.map((scope) => (
             <section key={scope}>
               <h2 className="mb-4 font-body text-xs font-semibold tracking-wide text-slate uppercase">
@@ -210,6 +187,34 @@ export default async function ScholarshipsIndexPage({
           ))}
         </div>
       )}
+
+      <details className="mt-6 rounded-lg border border-line p-4">
+        <summary className="cursor-pointer font-semibold text-ink">How to choose and apply for scholarships</summary>
+      <div className="mt-3 space-y-3 font-body text-sm leading-relaxed text-slate">
+        <p>
+          Government schemes, university awards, and external funding for
+          international students, grouped by who runs them. Each entry says what
+          it is worth, who it is for, and whether it needs a separate application
+          or is applied automatically when you are admitted.
+        </p>
+        <p>
+          Set your expectations before you start. Most awards labelled
+          &ldquo;scholarship&rdquo; for international students are partial tuition
+          reductions, often 10 to 50 percent off the course fee, decided on your
+          academic record at the offer stage. The awards that also cover living
+          costs, mainly Australia Awards and the Research Training Program for
+          research degrees, are far fewer, far more competitive, and run on
+          their own timelines rather than through your admission application.
+        </p>
+        <p>
+          Use the &ldquo;separate application&rdquo; and &ldquo;automatic on
+          admission&rdquo; labels to plan your effort. Automatic awards are assessed with admission; check each award’s conditions. The rest
+          have their own forms, essays, and cut-off dates, sometimes six to
+          twelve months before your intake, so check those first.
+        </p>
+      </div>
+
+      </details>
 
       <p className="mt-10 font-body text-xs text-slate">
         Scholarship amounts, criteria, and deadlines change every year. Each page

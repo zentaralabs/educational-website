@@ -4,6 +4,7 @@ import { PageJumpLinks } from "@/components/site/PageJumpLinks";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FieldNotes } from "@/components/site/FieldNotes";
 import { GuideContent } from "@/components/site/GuideContent";
+import { ReadableCourseText } from "@/features/universities/ProgramOverview";
 import { LastVerified } from "@/components/site/LastVerified";
 import { ArrowUpRightIcon, CheckBadgeIcon } from "@/components/site/icons";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
@@ -154,11 +155,60 @@ export default async function VisaPage({
           {visa.name}
           {!visa.code.includes("/") && ` (Subclass ${visa.code})`}
         </h1>
-        {visa.summary && (
-          <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-ink/90 sm:text-lg">
-            {visa.summary}
-          </p>
-        )}
+      </div>
+
+      <section id="jump-visa-facts" className="mt-4 scroll-mt-6 rounded-xl border border-line bg-mist/30 p-4 sm:p-5" aria-labelledby="visa-facts-title">
+      <h2 id="visa-facts-title" className="font-body text-base font-semibold text-ink">Visa at a glance</h2>
+      <div className="mt-3 rounded-lg border border-line bg-paper p-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate">Application charges</p>
+        <p className="mt-1 break-words font-body text-base font-normal leading-relaxed text-neutral-900">{visa.base_application_charge || "Check current official visa charges"}</p>
+        <div className="mt-2"><LastVerified date={visa.last_verified_at} /></div>
+        <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges" className="mt-2 inline-block text-sm font-medium text-status-open underline underline-offset-2">Official visa fees ↗</a>
+      </div>
+      {visa.summary && (
+        <div className="mt-4">
+          <h3 className="mb-2 font-body text-sm font-semibold text-ink">Overview and key rules</h3>
+          <ReadableCourseText text={visa.summary} bullets small />
+        </div>
+      )}
+      <div className="mt-3 rounded-lg border border-line bg-paper px-3 py-2"><FactGrid>
+        <Fact label="Stay period" value={visa.stay_period} />
+        <Fact
+          label="Permanent residence"
+          value={
+            visa.leads_to_pr
+              ? "Yes, PR or a pathway to it"
+              : "No, temporary only"
+          }
+        />
+        <Fact
+          label="Points tested"
+          value={
+            visa.is_points_tested
+              ? `Yes${visa.min_points != null ? `, ${visa.min_points} minimum points; invitations may require more` : ""}`
+              : "No"
+          }
+        />
+      </FactGrid></div>
+      {(visa.age_limit || visa.processing_time || visa.english_requirement || visa.work_experience_requirement || visa.occupation_list) && (
+      <details className="mt-3 rounded-lg border border-line bg-paper p-3">
+        <summary className="cursor-pointer text-sm font-semibold text-status-open">More visa requirements and processing information</summary>
+        <FactGrid>
+        <Fact label="Age limit" value={visa.age_limit} />
+        <Fact label="Processing time" value={visa.processing_time} />
+        <Fact label="English requirement" value={visa.english_requirement} />
+        <Fact
+          label="Work experience"
+          value={visa.work_experience_requirement}
+        />
+        <Fact label="Skilled occupation list" value={visa.occupation_list} />
+        </FactGrid>
+      </details>)}
+      <p className="mt-3 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-slate">
+        These are general reference facts. <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing" target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline underline-offset-4">Check current Home Affairs requirements ↗</a> before applying.
+      </p>
+      </section>
+
         {visa.author && (
           <div className="mt-5 flex items-center gap-3">
             <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-ink font-utility text-xs font-semibold text-paper">
@@ -178,8 +228,6 @@ export default async function VisaPage({
             </p>
           </div>
         )}
-      </div>
-
       <PageJumpLinks items={[
         { id: "jump-visa-facts", label: "Fees & key facts" },
         Boolean(visa.eligibility || streams?.length) && { id: "jump-eligibility", label: "Eligibility" },
@@ -190,41 +238,6 @@ export default async function VisaPage({
         rounds.length > 0 && { id: "jump-invitation-rounds", label: "Invitation rounds" },
         Boolean(visa.last_verified_at || visa.source_urls?.length) && { id: "jump-sources", label: "Official sources" },
       ]} />
-      <section id="jump-visa-facts" className="mt-6 scroll-mt-6" aria-labelledby="visa-facts-title">
-      <h2 id="visa-facts-title" className="font-display text-2xl font-semibold text-ink">At a glance</h2>
-      <FactGrid>
-        <Fact label="Base application charge" value={visa.base_application_charge} />
-        <Fact label="Stay period" value={visa.stay_period} />
-        <Fact
-          label="Permanent residence"
-          value={
-            visa.leads_to_pr
-              ? "Yes, PR or a pathway to it"
-              : "No, temporary only"
-          }
-        />
-        <Fact
-          label="Points tested"
-          value={
-            visa.is_points_tested
-              ? `Yes${visa.min_points != null ? `, ${visa.min_points} minimum points; invitations may require more` : ""}`
-              : "No"
-          }
-        />
-        <Fact label="Age limit" value={visa.age_limit} />
-        <Fact label="Processing time" value={visa.processing_time} />
-        <Fact label="English requirement" value={visa.english_requirement} />
-        <Fact
-          label="Work experience"
-          value={visa.work_experience_requirement}
-        />
-        <Fact label="Skilled occupation list" value={visa.occupation_list} />
-      </FactGrid>
-      <p className="mt-3 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-slate">
-        These are general reference facts. <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing" target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline underline-offset-4">Check current Home Affairs requirements ↗</a> before applying.
-      </p>
-      </section>
-
       {/* Eligibility checklist + streams sidebar. A two-column grid only when
           the visa actually has streams to show alongside; otherwise the
           checklist runs in the contained reading column. */}
@@ -257,9 +270,7 @@ export default async function VisaPage({
 
       {visa.field_notes && (
         <div className="max-w-2xl">
-          <FieldNotes date={visa.field_notes_observed_at}>
-            <GuideContent content={visa.field_notes} />
-          </FieldNotes>
+          <FieldNotes date={visa.field_notes_observed_at} content={visa.field_notes} />
         </div>
       )}
 
@@ -274,7 +285,7 @@ export default async function VisaPage({
 
       {visa.content && (
         <section id="jump-visa-guide" className="mt-8 max-w-2xl scroll-mt-6">
-          <GuideContent content={visa.content} />
+          <GuideContent content={visa.content} variant="steps" />
         </section>
       )}
 

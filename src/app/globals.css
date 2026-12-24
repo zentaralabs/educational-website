@@ -524,15 +524,28 @@ h3.font-display,
 }
 
 /* Numbered lists become a step timeline. */
-.prose-article ol {
+.prose-article ol,
+.prose-steps > ol:not([start]) {
   counter-reset: step;
 }
-.prose-article ol > li {
+.prose-steps > ol:not([start]) {
+  padding-left: 0;
+  list-style: none;
+}
+.prose-steps > ol:not([start]) > li {
+  position: relative;
+}
+.prose-steps > ol:not([start]) > li + li {
+  margin-top: 0.7em;
+}
+.prose-article ol > li,
+.prose-steps > ol:not([start]) > li {
   counter-increment: step;
   padding-left: 3.4rem;
   padding-bottom: 0.35rem;
 }
-.prose-article ol > li::before {
+.prose-article ol > li::before,
+.prose-steps > ol:not([start]) > li::before {
   content: counter(step);
   position: absolute;
   left: 0;
@@ -550,7 +563,8 @@ h3.font-display,
   font-weight: 600;
   z-index: 1;
 }
-.prose-article ol > li:not(:last-child)::after {
+.prose-article ol > li:not(:last-child)::after,
+.prose-steps > ol:not([start]) > li:not(:last-child)::after {
   content: "";
   position: absolute;
   left: calc(1.125rem - 1px);
@@ -846,8 +860,10 @@ h3.font-display,
 .prose-article h2:not(.is-question)::before { color: var(--acc); }
 .prose-article h2:not(.is-question)::after { background: var(--acc); }
 .prose-article h3::before { background: var(--color-sun); }
-.prose-article ol > li::before { background: var(--color-brand); }
-.prose-article ol > li:not(:last-child)::after {
+.prose-article ol > li::before,
+.prose-steps > ol:not([start]) > li::before { background: var(--color-brand); }
+.prose-article ol > li:not(:last-child)::after,
+.prose-steps > ol:not([start]) > li:not(:last-child)::after {
   background: color-mix(in srgb, var(--color-brand) 25%, white);
 }
 .prose-article h2.is-question::before { background: var(--color-violet); }
