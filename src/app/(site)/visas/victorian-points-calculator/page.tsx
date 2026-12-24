@@ -5,6 +5,7 @@ import { JsonLd } from "@/lib/json-ld";
 import { faqJsonLd } from "@/lib/faq";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { pageMetadata } from "@/lib/page-metadata";
+import { CalculatorSwitcher } from "@/features/visas/calculators/CalculatorSwitcher";
 import { VptCalculator } from "@/features/visas/vpt/VptCalculator";
 import { VPT_CHECKED, VPT_SOURCE, VPT_PROGRAM, VPT_ROI, VPT_EARNINGS, FEDERAL_CHANGE } from "@/features/visas/vpt/score";
 
@@ -30,22 +31,23 @@ const breadcrumbs = [{label:"Home",href:"/"},{label:"Visas",href:"/visas"},{labe
 
 export default function VictorianPointsCalculatorPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-5 pt-8 pb-16 sm:px-6">
+    <main className="mx-auto w-full max-w-5xl px-4 pt-6 pb-16 sm:px-6">
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <JsonLd data={faqJsonLd(faq)} />
       <Breadcrumbs items={breadcrumbs} />
-      <p className="mt-5 page-eyebrow">Australia · Skilled migration · 2026–27</p>
-      <h1 className="page-title">Victorian Points Test (VPT) calculator</h1>
-      <p className="mt-3 text-base leading-relaxed text-ink/85">
-        Calculate your estimated Victoria state nomination ranking points using the seven published scoring factors for subclasses 190 and 491. This is a different score from the{" "}
-        <Link href="/visas/points-calculator" prefetch={false} className={linkClass}>Australian federal skilled migration points test</Link>.
-      </p>
-      <div className="mt-5 border-l-2 border-status-pending bg-mist px-4 py-3 text-sm leading-relaxed">
-        <strong>No fixed pass mark.</strong> A VPT score ranks your ROI against others; it does not determine visa eligibility. As checked {VPT_CHECKED}, Victoria’s 491 program was not accepting new ROIs. Check{" "}
-        <a className={linkClass} href={VPT_PROGRAM}>live program availability</a>{" "}before preparing a nomination application.
+      <header className="mt-4">
+        <p className="page-eyebrow">Australia · Skilled migration tools</p>
+        <h1 className="mt-1 font-display text-2xl leading-tight font-semibold text-ink sm:text-4xl">Victorian Points Test (VPT) calculator</h1>
+        <p className="mt-2 text-sm text-slate sm:text-base">Choose a test and estimate your points.</p>
+      </header>
+      <CalculatorSwitcher active="victoria" />
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-status-pending bg-mist/60 px-3 py-2 text-xs leading-relaxed sm:text-sm">
+        <strong className="text-ink">2026–27 Victorian rules</strong>
+        <span className="text-slate">No fixed pass mark. 491 ROIs closed as checked {VPT_CHECKED}.</span>
+        <a className={linkClass} href={VPT_PROGRAM}>Check program status</a>
       </div>
       <VptCalculator />
-      <section className="mt-9 space-y-4 leading-relaxed">
+      <section className="mt-9 max-w-3xl space-y-4 leading-relaxed">
         <h2 className="font-display text-xl font-semibold">Example: why VPT and federal points differ</h2>
         <p>Consider a hypothetical 28-year-old with Proficient English, three completed years of eligible skilled employment, a master’s degree, an ANZSCO skill-level 1 occupation, no qualifying partner skills and A$100,000 in eligible Victorian annual earnings.</p>
         <p className="border-y border-line py-3 font-medium tabular-nums">300 + 100 + 40 + 75 + 50 + 0 + 39 = 604 VPT points.</p>

@@ -5,6 +5,7 @@ import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { SITE_YEAR } from "@/lib/site-config";
 import { JsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/page-metadata";
+import { CalculatorSwitcher } from "@/features/visas/calculators/CalculatorSwitcher";
 import { FEDERAL_CHANGE } from "@/features/visas/vpt/score";
 
 export const revalidate = 3600;
@@ -61,41 +62,43 @@ export default function PointsCalculatorPage() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 pt-8 pb-16">
+    <main className="mx-auto w-full max-w-5xl px-4 pt-6 pb-16 sm:px-6">
       {jsonLd.map((block, i) => (
         <JsonLd key={i} data={block} />
       ))}
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="page-title">
-        Australia skilled migration points calculator
-      </h1>
-      <p className="mt-3 font-body text-base leading-relaxed text-slate">
-        Add up your score for the points test that decides invitations for the{" "}
-        <Link href="/visas/skilled-independent-189" className="text-status-open underline underline-offset-2">
-          Skilled Independent (189)
-        </Link>
-        ,{" "}
-        <Link href="/visas/skilled-nominated-190" className="text-status-open underline underline-offset-2">
-          Skilled Nominated (190)
-        </Link>
-        , and{" "}
-        <Link href="/visas/skilled-work-regional-491" className="text-status-open underline underline-offset-2">
-          Skilled Work Regional (491)
-        </Link>{" "}
-        visas. The total updates as you change each answer.
-      </p>
+      <header className="mt-4">
+        <p className="page-eyebrow">Australia · Skilled migration tools</p>
+        <h1 className="mt-1 font-display text-2xl leading-tight font-semibold text-ink sm:text-4xl">Australian PR points calculator</h1>
+        <p className="mt-2 text-sm text-slate sm:text-base">Choose a test and estimate your points.</p>
+      </header>
+      <CalculatorSwitcher active="federal" />
 
-      <div className="mt-6 border-l-2 border-status-pending bg-mist p-4 text-sm leading-relaxed">
-        <h2 className="font-display text-lg font-semibold">Federal points test changes: 1 July 2027</h2>
-        <p className="mt-2">This calculator uses the current pre-July 2027 rules. Home Affairs announced changes to age, qualifications, priority housing-construction occupations, English and partner points, and removal of Professional Year points in the new test. It has not published the complete new scoring table in the 15 December announcement; do not treat this calculator as a forecast for the new test.</p>
-        <p className="mt-2">EOI updates for the new test open 2 April 2027. If invited under the current test, lodge within your 60-day invitation period and by 30 June 2027 to be assessed under the current points test. <a href={FEDERAL_CHANGE} className="text-status-open underline underline-offset-2">Official announcement and transition dates</a>.</p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-status-pending bg-mist/60 px-3 py-2 text-xs leading-relaxed sm:text-sm">
+        <strong className="text-ink">Current federal rules</strong>
+        <span className="text-slate">New points test starts 1 July 2027.</span>
+        <a href="#federal-changes" className="font-semibold text-status-open underline underline-offset-2">What changes?</a>
       </div>
-      <p className="mt-4 text-sm text-slate">Applying for Victorian nomination? The{" "}<Link href="/visas/victorian-points-calculator" prefetch={false} className="font-medium text-status-open underline underline-offset-2">Victorian Points Test calculator</Link>{" "}estimates the state’s separate ROI ranking score.</p>
-      <div className="mt-8">
-        <PointsCalculator />
-      </div>
+      <PointsCalculator />
+
+      <section id="federal-changes" className="mt-9 scroll-mt-28 border-y border-line py-5">
+        <h2 className="font-display text-xl font-semibold text-ink">Federal points test changes: 1 July 2027</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate">This tool uses the current pre-July 2027 rules. The future scoring table was not published in the December announcement. Do not use this calculation to forecast your new-test score.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[["2 Apr 2027", "EOIs can be updated for the new test."], ["30 Jun 2027", "Last day to lodge under the current test; also meet your individual 60-day invitation deadline."], ["1 Jul 2027", "New federal points test begins."]].map(([date, detail]) => (
+            <div key={date} className="border-t-2 border-status-pending bg-mist/50 p-3">
+              <p className="font-semibold text-ink">{date}</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate">{detail}</p>
+            </div>
+          ))}
+        </div>
+        <details className="mt-4 text-sm text-slate">
+          <summary className="cursor-pointer font-semibold text-status-open">Read the announced changes</summary>
+          <p className="mt-2 leading-relaxed">Home Affairs announced changes to age, qualifications, priority housing-construction occupations, English and partner points, and removal of Professional Year points. <a href={FEDERAL_CHANGE} className="text-status-open underline underline-offset-2">Official announcement and transition dates</a>.</p>
+        </details>
+      </section>
 
       <section className="mt-12">
         <h2 className="mb-4 font-display text-xl font-semibold text-ink">
@@ -103,12 +106,12 @@ export default function PointsCalculatorPage() {
         </h2>
         <div className="flex flex-col gap-4">
           {FAQ.map((f) => (
-            <div key={f.q}>
-              <h3 className="font-body text-base font-semibold text-ink">{f.q}</h3>
+            <details key={f.q} className="border-b border-line pb-3">
+              <summary className="cursor-pointer font-body text-base font-semibold text-ink">{f.q}</summary>
               <p className="mt-1 font-body text-base leading-relaxed text-slate">
                 {f.a}
               </p>
-            </div>
+            </details>
           ))}
         </div>
       </section>
