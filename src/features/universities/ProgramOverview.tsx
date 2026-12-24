@@ -4,11 +4,14 @@ export function ReadableCourseText({ text, small = false, bullets = false }: { t
   return (
     <div className={`max-w-[68ch] space-y-3 whitespace-pre-line font-body leading-relaxed ${small ? "text-sm text-slate" : "text-base text-ink"}`}>
       {readingUnits(text, bullets).map((unit, index) => unit.kind === "list" ? (
-        <ul key={index} className="list-disc space-y-3 pl-5 marker:text-status-open">
+        <ul key={index} role="list" className="list-none overflow-hidden rounded-lg border border-line/70">
           {unit.items.map((item, itemIndex) => (
-            <li key={itemIndex} className="pl-1">
-              {item.label && <><strong className="font-semibold text-ink">{item.label}:</strong>{" "}</>}
-              {item.text}
+            <li key={itemIndex} className="grid grid-cols-[0.375rem_minmax(0,1fr)] items-start gap-3 px-3 py-3 odd:bg-mist/50 even:bg-paper sm:px-4">
+              <span aria-hidden="true" className="mt-[0.65em] size-1.5 rounded-full bg-status-open/70" />
+              <span className="min-w-0 break-words">
+                {item.label && <><strong className="font-semibold text-ink">{item.label}:</strong>{" "}</>}
+                {item.text}
+              </span>
             </li>
           ))}
         </ul>

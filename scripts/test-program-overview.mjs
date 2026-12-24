@@ -97,7 +97,9 @@ assert.deepEqual(labelled[0].items[0],{label:"Tuition",text:"A$65,500 (indicativ
 assert.deepEqual(labelled[0].items[1],{label:"Scholarship",text:"20%, if granted."});
 const plain = readingUnits("First-year price is indicative. Neither is a fixed quote. Confirm with the provider.",true);
 assert.equal(plain[0].items.length,3);
-assert.match(html,/<ul[^>]*list-disc/);
+assert.match(html,/<ul[^>]*role="list"/);
+assert.match(html,/<li[^>]*odd:bg-mist\/50 even:bg-paper/);
+assert.match(html,/<span aria-hidden="true"[^>]*bg-status-open\/70/);
 const bullets = renderToStaticMarkup(React.createElement(ProgramAdmissionsBlock,{
   admissionRequirements:"- Term 2: 25 February 2027.\n- Term 3: 10 June 2027.\n- Check availability before applying."
 }));
@@ -136,3 +138,5 @@ assert.match(editorialHtml, /if granted/);
 assert.match(editorialHtml, /Check availability/);
 assert.match(editorialHtml, /Official sources reviewed 24 December 2026/);
 console.log("Structured course overview renders labelled fee, date and international requirement lists.");
+
+console.log("Alternating subtle theme rows retain list semantics and content.");
