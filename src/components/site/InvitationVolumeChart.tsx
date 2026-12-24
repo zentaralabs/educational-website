@@ -137,8 +137,7 @@ export function InvitationVolumeChart({ bars }: { bars: Bar[] }) {
         />
       </svg>
       <figcaption className="mt-2 font-body text-xs text-slate">
-        Subclass 189 invitations issued per round. Hatched bars are our projections, not
-        official figures.
+        Subclass 189 invitations issued per round.{bars.some((bar) => bar.isEstimated) ? " Hatched bars are estimates, not official figures." : " Published results, not forecasts."}
       </figcaption>
     </figure>
   );

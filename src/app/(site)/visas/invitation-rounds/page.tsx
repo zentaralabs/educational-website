@@ -14,7 +14,7 @@ export const revalidate = 3600;
 export const metadata = pageMetadata({
   title: "SkillSelect Invitation Rounds: Dates & Points Cut-Offs",
   description:
-    "Every Australian SkillSelect invitation round since 2022: dates, invitations issued, and the minimum points cut-off for the subclass 189 and 491 skilled visas, with the latest round highlighted.",
+    "Selected published Australian SkillSelect invitation rounds since 2022: dates, invitations issued, and the minimum points cut-off for the subclass 189 and 491 skilled visas, with the latest round highlighted.",
   path: "/visas/invitation-rounds",
   type: "website",
 });
@@ -34,7 +34,7 @@ function fmtDate(d: string) {
 }
 
 export default async function InvitationRoundsPage() {
-  const rounds = await listPublishedInvitationRounds();
+  const rounds = (await listPublishedInvitationRounds()).filter((r) => !r.is_estimated);
 
   const byYear = new Map<string, typeof rounds>();
   for (const r of rounds) {
@@ -53,7 +53,7 @@ export default async function InvitationRoundsPage() {
   ];
 
   // Most recent round that has actually happened.
-  const latestActual = rounds.find((r) => !r.is_estimated) ?? null;
+  const latestActual = rounds[0] ?? null;
 
   // Subclass 189 rounds, oldest first, for the volume chart.
   const chartBars = rounds
@@ -78,19 +78,17 @@ export default async function InvitationRoundsPage() {
   const faq: FaqItem[] = [
     {
       q: "How often are subclass 189 invitation rounds held?",
-      a: "It has changed. Through the 2022-23 program year rounds ran roughly monthly while the department cleared a backlog. In 2023-24 there were only two 189 rounds, in December 2023 and June 2024. Since the 2025-26 year the department has settled on a roughly quarterly pattern, with rounds in August, November, and June. Dates are never announced in advance.",
+      a: "Home Affairs holds invitations periodically according to migration priorities and application volumes. Round timing varies by program year. State and territory nomination processes are separate; there is no guaranteed monthly or quarterly schedule.",
     },
     latestActual
       ? {
           q: "What was the minimum points score in the most recent round?",
-          a: `The pool pass mark is 65 points and every round to date has invited from 65 for the most in-demand occupations, mostly trades. The ${fmtDate(
-            latestActual.round_date,
-          )} round for the subclass ${latestActual.visa_code} was no different: 65 at the floor, rising through the 80s for health and engineering and to about 100 for ICT and accounting.`,
+          a: `The current federal points threshold is 65; the lowest published score for the ${fmtDate(latestActual.round_date)} subclass ${latestActual.visa_code} round was ${latestActual.min_points ?? "not recorded here"}. Occupation-specific results vary. An occupation absent from the official table has no published cut-off for that round.`,
         }
       : null,
     {
-      q: "Why do ICT and accounting applicants need 95 or more when the pass mark is 65?",
-      a: "Each occupation group has an annual ceiling on how many people can be invited. Accounting, ICT, and engineering attract far more high-scoring expressions of interest than their ceilings allow, so the department works down from the top and the effective cut-off for those occupations sits well above the 65-point floor. Trades occupations receive fewer applications, so they clear near the floor.",
+      q: "Why can the invited score be higher than 65?",
+      a: "The federal minimum is an eligibility threshold, not an invitation guarantee. Selection depends on eligible occupations, program priorities, ranking and available invitations. Check the official occupation-specific result rather than applying a broad score to all ICT, accounting or trade applicants.",
     },
     minVol != null && maxVol != null
       ? {
@@ -104,11 +102,11 @@ export default async function InvitationRoundsPage() {
       : null,
     {
       q: "When is the next subclass 189 round?",
-      a: "The Department of Home Affairs does not publish a schedule. Based on the recent quarterly pattern the next round is likely around September 2026, but treat any date before it appears on the official SkillSelect page as an estimate.",
+      a: "No confirmed future round date is listed here. Check the official Home Affairs SkillSelect page for announcements and published results. Keep your EOI accurate and current in ImmiAccount.",
     },
     {
       q: "Where do these figures come from?",
-      a: "The 2022-23 and 2023-24 rounds are from the Department of Home Affairs' own invitation-rounds page and its 2022-23 Freedom of Information release. Later rounds are cross-checked against established Australian migration-practice sources because the official SkillSelect page blocks automated access. Every row links its source and carries a last-verified date.",
+      a: "The current round is checked against the Department of Home Affairs official results. Historical rows use the listed official or historical sources; the table is a selected history, not a complete record of every round.",
     },
   ].filter((x): x is FaqItem => x !== null);
 
@@ -133,7 +131,7 @@ export default async function InvitationRoundsPage() {
       <p className="mt-2 font-body text-base text-slate">
         In periodic rounds, the Department of Home Affairs invites the highest-ranked
         SkillSelect candidates to apply for a skilled visa. This is the round-by-round
-        history since 2022: how many invitations went out, and the lowest points score
+        selected published history since 2022: how many invitations went out, and the lowest points score
         that got one.{" "}
         <Link
           href="/visas/points-calculator"
@@ -161,8 +159,8 @@ export default async function InvitationRoundsPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs tracking-wide text-slate uppercase">Points floor</dt>
-              <dd className="mt-0.5 text-lg text-ink">{latestActual.min_points ?? "65"}</dd>
+              <dt className="text-xs tracking-wide text-slate uppercase">Lowest published score</dt>
+              <dd className="mt-0.5 text-lg text-ink">{latestActual.min_points ?? "Not published"}</dd>
             </div>
             <div>
               <dt className="text-xs tracking-wide text-slate uppercase">Program year</dt>
@@ -183,9 +181,7 @@ export default async function InvitationRoundsPage() {
             189 invitation volume by round
           </h2>
           <p className="mt-1 font-body text-sm text-slate">
-            Round sizes swing hard with the backlog and each year&rsquo;s skilled
-            allocation. The monthly 2022-23 rounds cleared a pandemic backlog; 2023-24 had
-            just two.
+            Published invitation totals vary with program needs. These are invitations, not visa grants.
           </p>
           <InvitationVolumeChart bars={chartBars} />
         </section>
@@ -223,13 +219,6 @@ export default async function InvitationRoundsPage() {
                             month: "short",
                             year: "numeric",
                           })}
-                          {r.is_estimated && (
-                            <span className="ml-1 text-status-pending">
-                              {r.round_date < new Date().toISOString().slice(0, 10)
-                                ? "(projected; official figures not yet published)"
-                                : "(projected)"}
-                            </span>
-                          )}
                         </td>
                         <td className="py-2 pr-4 whitespace-nowrap">
                           {r.visa ? (
@@ -265,23 +254,19 @@ export default async function InvitationRoundsPage() {
         </div>
       )}
 
-      <div className="mt-10 rounded-2xl border border-status-pending/30 bg-status-pending/5 p-5">
-        <h2 className="font-display text-lg font-semibold text-ink">
-          A note on projected rounds
-        </h2>
+      <div className="mt-10 border-l-2 border-status-open bg-status-open/5 p-4">
+        <h2 className="font-display text-lg font-semibold text-ink">Check the official results</h2>
         <p className="mt-2 font-body text-sm text-slate">
-          Rows marked <span className="text-status-pending">projected</span> are
-          our estimate of a future round&rsquo;s likely timing and cut-off, based
-          on the pattern of past rounds and published program allocations. They
-          are not official. Home Affairs does not announce round dates or cut-offs
-          in advance. For the reasoning behind each projection, see our{" "}
-          <Link
-            href="/blog?tag=what-we-are-watching"
-            className="text-status-open underline underline-offset-2"
-          >
-            What we&rsquo;re watching
-          </Link>{" "}
-          posts.
+          Historical results are not predictions. From 28 November 2026, manage your EOI
+          through ImmiAccount. The new federal points test begins on 1 July 2027.{" "}
+          <Link href="/visas/points-calculator" className="text-status-open underline underline-offset-2">
+            Check the points test and transition dates
+          </Link>
+          .{" "}
+          <a href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/rounds/invitation-rounds"
+             className="text-status-open underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+            Home Affairs published round results
+          </a>.
         </p>
       </div>
 
@@ -306,7 +291,7 @@ export default async function InvitationRoundsPage() {
       <p className="mt-6 font-body text-xs text-slate">
         This is general information, not immigration advice, and Where To
         Apply is not a registered migration agent. Points cut-offs and round
-        timing are historical and estimated data, not a guarantee for any
+        timing are historical data, not a guarantee for any
         future round — always confirm current SkillSelect rules on the
         Department of Home Affairs website or with a registered migration
         agent (check their MARN on the OMARA website) before you apply.

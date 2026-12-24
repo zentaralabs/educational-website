@@ -98,6 +98,7 @@ export async function listPublishedInvitationRounds(opts: {
     .from("invitation_rounds")
     .select(ROUND_COLUMNS)
     .eq("status", "published")
+    .eq("is_estimated", false)
     .order("round_date", { ascending: false });
 
   if (opts.visaCode) query = query.eq("visa_code", opts.visaCode);
