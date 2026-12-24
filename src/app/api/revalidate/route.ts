@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { pingIndexNow } from "@/lib/indexnow";
+import { programIndexNowPaths } from "@/lib/program-indexnow";
 
 /**
  * Supabase Database Webhook target — configured to fire on UPDATE to
@@ -114,7 +115,9 @@ export async function POST(req: NextRequest) {
   // Tell IndexNow (Bing/Yandex/etc.) the affected URL changed, so
   // time-sensitive pages — the SkillSelect invitation-round tracker above
   // all — get re-crawled in minutes rather than on the next scheduled pass.
-  const paths = indexNowPaths(table, slug);
+  const paths = table === "programs"
+    ? await programIndexNowPaths(payload)
+    : indexNowPaths(table, slug);
   const pinged = paths.length > 0 ? await pingIndexNow(paths) : false;
 
   return NextResponse.json({ revalidated: true, tags, indexNow: { paths, pinged } });
