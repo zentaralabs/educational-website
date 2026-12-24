@@ -1,5 +1,6 @@
 import { GO8_SLUGS, isRegionalCity } from "@/lib/australia";
 import { formatCurrency } from "@/lib/format";
+import { SYDNEY_DEADLINE_SLUG, SYDNEY_FEE_ANSWER } from "@/features/universities/sydney-deadlines";
 
 export type FaqItem = { q: string; a: string };
 
@@ -70,7 +71,9 @@ export function universityFaq(u: UniFaqInput): FaqItem[] {
   const items: FaqItem[] = [];
   const cityShort = u.city?.split(",")[0] ?? "this location";
 
-  if (u.slug === RMIT_SLUG) {
+  if (u.slug === SYDNEY_DEADLINE_SLUG) {
+    items.push({ q: `Does ${u.name} charge an application fee for international students?`, a: SYDNEY_FEE_ANSWER });
+  } else if (u.slug === RMIT_SLUG) {
     items.push({
       q: `Does ${u.name} charge an application fee for international students?`,
       a: RMIT_APPLICATION_FEE_NOTE,
@@ -114,7 +117,9 @@ export function universityFaq(u: UniFaqInput): FaqItem[] {
     const hasTri = u.intakeTypes.some((t) => t.startsWith("Trimester"));
     items.push({
       q: `When can I start studying at ${u.name}?`,
-      a: hasTri
+      a: u.slug === SYDNEY_DEADLINE_SLUG
+        ? "Sydney’s standard 2027 teaching start dates are 22 February and 2 August. General international coursework applications close 1 December 2026 and 29 May 2027 respectively, but some degrees have separate deadlines and not all offer mid-year entry."
+        : hasTri
         ? `${u.name} runs three intakes a year rather than the usual two, so you can start sooner and, on an accelerated calendar, finish faster. Recommended international application dates fall a few months before each intake.`
         : `${u.name} has two main intakes a year: Semester 1, starting in February or March, and Semester 2, starting in July. The recommended time to apply is about three to four months before the intake, and postgraduate and competitive courses close earlier.`,
     });

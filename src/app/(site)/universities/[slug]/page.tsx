@@ -20,6 +20,7 @@ import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { FaqSection } from "@/components/site/FaqSection";
 import { faqJsonLd, universityFaq } from "@/lib/faq";
 import { INTAKE_YEAR, SITE_URL, SITE_YEAR } from "@/lib/site-config";
+import { SYDNEY_DEADLINE_SLUG, SYDNEY_DEADLINE_YEAR } from "@/features/universities/sydney-deadlines";
 import { MELBOURNE_DEADLINE_ENTRY_YEAR, MELBOURNE_DEADLINE_SLUG } from "@/lib/deadline-detail";
 import { deadlineBadgeStatus, formatDeadlineDateLong } from "@/lib/deadline-status";
 import { formatCurrency, selectivityLabel } from "@/lib/format";
@@ -80,7 +81,7 @@ export async function generateMetadata({
   const university = await getPublishedUniversity(slug);
   if (!university) return {};
 
-  const deadlineYear = slug === MELBOURNE_DEADLINE_SLUG ? MELBOURNE_DEADLINE_ENTRY_YEAR : INTAKE_YEAR;
+  const deadlineYear = slug === MELBOURNE_DEADLINE_SLUG ? MELBOURNE_DEADLINE_ENTRY_YEAR : slug === SYDNEY_DEADLINE_SLUG ? SYDNEY_DEADLINE_YEAR : INTAKE_YEAR;
   const title = composeTitle(university.name, [
     `Fees, Entry Requirements & Deadlines ${deadlineYear}`,
     `Fees, Entry & Deadlines ${deadlineYear}`,
@@ -660,6 +661,11 @@ export default async function UniversityProfilePage({
                 detailed international deadlines guide
               </Link>
               {" "}before applying.
+            </p>
+          ) : university.slug === SYDNEY_DEADLINE_SLUG ? (
+            <p className="mb-4 font-body text-base leading-relaxed text-slate">
+              These are Sydney’s standard international coursework closing dates. Mid-year teaching begins 2 August 2027; check your course’s intake, earlier deadlines and scholarship offer rounds in the{" "}
+              <Link href={`/universities/${university.slug}/deadlines`} className="underline underline-offset-2">2027 deadlines guide</Link>.
             </p>
           ) : deadlines.every((d) => d.is_rolling) ? (
             <p className="mb-4 font-body text-base leading-relaxed text-slate">
