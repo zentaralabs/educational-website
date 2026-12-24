@@ -174,6 +174,11 @@ export default async function SubjectPage({
         <p className="mt-3 font-body text-xs text-slate">{content.costNote}</p>
       )}
 
+      <SubjectComparisonTable
+        subjectName={subject.name}
+        programs={subject.programs}
+      />
+
       <div className="mt-8 flow-copy flow-lead">
         {intro.map((p) => (
           <p key={p.slice(0, 24)} className="font-body text-base leading-relaxed text-ink">
@@ -193,11 +198,6 @@ export default async function SubjectPage({
           {content.careers}
         </p>
       )}
-
-      <SubjectComparisonTable
-        subjectName={subject.name}
-        programs={subject.programs}
-      />
 
       {strongAt.length > 0 && (
         <section className="mt-10">

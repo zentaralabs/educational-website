@@ -76,6 +76,7 @@ function isLink(item: NavItem): item is NavLink {
 export function HeaderNav() {
   const [openLabel, setOpenLabel] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const mobileButton = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const router = useRouter();
   const pathname = usePathname();
@@ -91,7 +92,10 @@ export function HeaderNav() {
       }
     }
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpenLabel(null);
+      if (e.key === "Escape") {
+        setOpenLabel(null);
+        if (openLabel === "__mobile") mobileButton.current?.focus();
+      }
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -121,7 +125,7 @@ export function HeaderNav() {
     <nav
       ref={navRef}
       aria-label="Main navigation"
-      className="relative flex w-full flex-wrap items-center gap-x-0 gap-y-1 sm:gap-x-1 lg:w-auto"
+      className="flex shrink-0 items-center gap-x-1 lg:relative"
     >
       {NAV.map((item) => {
         if (isLink(item)) {
@@ -129,7 +133,7 @@ export function HeaderNav() {
             <Link
               key={item.label}
               href={item.href}
-              className={linkClass}
+              className={`hidden lg:block ${linkClass}`}
               onClick={close}
             >
               {item.label}
@@ -141,7 +145,7 @@ export function HeaderNav() {
         const panelId = `${menuId}-${item.label.replace(/\W+/g, "-")}`;
 
         return (
-          <div key={item.label} className="lg:relative">
+          <div key={item.label} className="hidden lg:relative lg:block">
             <button
               type="button"
               aria-haspopup="true"
@@ -212,6 +216,35 @@ export function HeaderNav() {
       >
         <SearchIcon className="h-[18px] w-[18px]" />
       </Link>
+      <button
+        ref={mobileButton}
+        type="button"
+        aria-label={openLabel === "__mobile" ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={openLabel === "__mobile"}
+        aria-controls={`${menuId}-mobile`}
+        onClick={() => setOpenLabel((current) => current === "__mobile" ? null : "__mobile")}
+        className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-paper text-ink hover:bg-mist lg:hidden"
+      >
+        {openLabel === "__mobile" ? (
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        )}
+      </button>
+      <div id={`${menuId}-mobile`} hidden={openLabel !== "__mobile"} className="absolute inset-x-3 top-full mt-2 max-h-[65dvh] overflow-y-auto rounded-xl border border-line bg-paper p-3 shadow-xl lg:hidden">
+        {NAV.map((item) => isLink(item) ? (
+          <Link key={item.href} href={item.href} onClick={close} className="block rounded-md px-3 py-3 text-sm font-semibold text-ink">{item.label}</Link>
+        ) : (
+          <details key={item.label} open={item.label === "Study"} className="border-b border-line last:border-b-0">
+            <summary className="cursor-pointer px-3 py-3 font-body text-sm font-semibold text-ink">{item.label}</summary>
+            <div className="pb-2">
+              {item.children.map((child) => (
+                <Link key={child.href} href={child.href} prefetch={false} onClick={close} className="block rounded-md px-4 py-3 font-body text-sm text-slate hover:bg-mist hover:text-ink">{child.label}</Link>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
     </nav>
   );
 }

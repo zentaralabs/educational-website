@@ -195,12 +195,19 @@ export default async function Home() {
                   Study, work &amp; visas in <span className="text-ink">Australia.</span>
                 </h1>
                 <p className="mt-3 max-w-lg font-body text-base leading-relaxed text-slate">
-                  Compare universities and costs, explore skilled careers, and understand visa requirements with information you can check at the source.
+                  Find courses, compare costs, and check Australian visa and career requirements.
                 </p>
                 <p className="mt-3 flex items-center gap-2 font-body text-sm font-medium text-ink">
                   <CheckBadgeIcon className="h-5 w-5 text-status-open" />
                   Independent information. No paid rankings.
                 </p>
+              </div>
+
+              <div className="min-w-0 border-l-2 border-status-pending bg-mist/45 p-4 sm:p-5">
+                <p className="font-display text-xl font-semibold text-ink">What are you looking for?</p>
+                <p className="mt-1 font-body text-sm text-slate">Search Australian universities, courses, visas and scholarships.</p>
+                <SearchBar className="mt-3" variant="pill" placeholder="Search courses, visas and more" />
+                <p className="mt-3 font-body text-xs text-slate">Not sure where to start? Choose your pathway below.</p>
               </div>
 
               <nav aria-label="Quick pathways" className="grid grid-cols-3 gap-2 lg:hidden">
@@ -215,12 +222,6 @@ export default async function Home() {
                 ))}
               </nav>
 
-              <div className="min-w-0 border-l-2 border-status-pending bg-mist/45 p-4 sm:p-5">
-                <p className="font-display text-xl font-semibold text-ink">What are you looking for?</p>
-                <p className="mt-1 font-body text-sm text-slate">Search Australian universities, courses, visas and scholarships.</p>
-                <SearchBar className="mt-3" variant="pill" placeholder="Search courses, visas and more" />
-                <p className="mt-3 font-body text-xs text-slate">Not sure where to start? Choose your pathway below.</p>
-              </div>
             </div>
           </section>
 

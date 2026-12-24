@@ -60,28 +60,27 @@ export function CookieConsentBanner() {
       ref={ref}
       role="region"
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-paper px-6 py-4 shadow-[0_-4px_16px_rgba(27,42,74,0.08)]"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-paper px-3 py-2.5 sm:px-6 sm:py-4 shadow-[0_-4px_16px_rgba(27,42,74,0.08)]"
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 sm:gap-4">
         <p className="font-body text-sm text-slate">
-          We use essential cookies to run this site, and analytics cookies
-          only if you accept them.{" "}
+          Essential cookies keep the site working. Analytics are optional.{" "}
           <Link href="/privacy" className="text-status-open underline underline-offset-2">
             Privacy policy
           </Link>
         </p>
-        <div className="flex flex-shrink-0 items-center gap-2">
+        <div className="grid w-full grid-cols-2 items-center gap-2 sm:flex sm:w-auto sm:shrink-0">
           <button
             type="button"
             onClick={() => setStoredConsent("declined")}
-            className="rounded-lg border border-ink/15 px-4 py-2 font-body text-sm font-medium text-ink transition-colors duration-150 hover:border-ink/30"
+            className="min-h-11 rounded-lg border border-ink/15 px-4 py-1.5 sm:py-2 font-body text-sm font-medium text-ink transition-colors duration-150 hover:border-ink/30"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => setStoredConsent("accepted")}
-            className="rounded-lg bg-ink px-4 py-2 font-body text-sm font-medium text-paper transition-opacity duration-150 hover:opacity-90"
+            className="min-h-11 rounded-lg bg-ink px-4 py-1.5 sm:py-2 font-body text-sm font-medium text-paper transition-opacity duration-150 hover:opacity-90"
           >
             Accept
           </button>

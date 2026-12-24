@@ -39,6 +39,7 @@ export function UniversityDirectory({
   universities: DirectoryUniversity[];
 }) {
   const [q, setQ] = useState("");
+  const [moreFilters, setMoreFilters] = useState(false);
   const [state, setState] = useState("");
   const [type, setType] = useState<"" | "public" | "private">("");
   const [go8, setGo8] = useState(false);
@@ -86,6 +87,8 @@ export function UniversityDirectory({
   const anyFilter =
     q || state || type || go8 || regional || july || ielts60 || band !== "any";
 
+  const advancedCount = [Boolean(type), go8, regional, july, ielts60].filter(Boolean).length;
+
   function reset() {
     setQ("");
     setState("");
@@ -95,20 +98,23 @@ export function UniversityDirectory({
     setJuly(false);
     setIelts60(false);
     setBand("any");
+    setSort("name");
   }
 
   return (
-    <div className="mt-8">
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-mist p-4 sm:p-5">
-        <div className="flex flex-wrap items-center gap-2">
+    <div className="mt-4">
+      <div className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-3 sm:p-4">
+        <div className="grid grid-cols-2 items-center gap-2 sm:grid-cols-[1.5fr_1fr_1fr]">
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            aria-label="Search universities by name"
             placeholder="Search by name"
-            className="min-w-[10rem] flex-1 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
+            className="col-span-2 min-w-0 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50 sm:col-span-1"
           />
           <select
+            aria-label="Filter by state"
             value={state}
             onChange={(e) => setState(e.target.value)}
             className="rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
@@ -120,16 +126,14 @@ export function UniversityDirectory({
               </option>
             ))}
           </select>
-          <select
-            value={type}
-            onChange={(e) => setType(e.target.value as "" | "public" | "private")}
-            className="rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
-          >
-            <option value="">Public &amp; private</option>
-            <option value="public">Public</option>
-            <option value="private">Private</option>
+          <select aria-label="Filter by annual tuition" value={band} onChange={(e) => setBand(e.target.value as TuitionBand)} className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink">
+            <option value="any">Any tuition</option>
+            {TUITION_BANDS.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
           </select>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <select
+            aria-label="Sort universities"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
             className="rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
@@ -138,11 +142,30 @@ export function UniversityDirectory({
             <option value="tuition">Sort: tuition (low to high)</option>
             <option value="ielts">Sort: IELTS (low to high)</option>
           </select>
+          <button
+          type="button"
+          aria-expanded={moreFilters}
+          aria-controls="university-extra-filters"
+          onClick={() => setMoreFilters((value) => !value)}
+          className="rounded-lg border border-line bg-mist px-3 py-2 text-sm font-semibold text-ink"
+        >
+          {moreFilters ? "Fewer filters −" : "More filters +"}{advancedCount > 0 && ` (${advancedCount} active)`}
+        </button>
         </div>
-
-        <div className="flex flex-wrap gap-2">
+        <div id="university-extra-filters" className={`${moreFilters ? "flex" : "hidden"} flex-wrap items-center gap-2 rounded-lg border-t border-line bg-mist/40 p-3`}>
+          <select
+            aria-label="Filter by institution type"
+            value={type}
+            onChange={(e) => setType(e.target.value as "" | "public" | "private")}
+            className="rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
+          >
+            <option value="">Public &amp; private</option>
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+          </select>
           <button
             type="button"
+            aria-pressed={go8}
             onClick={() => setGo8((v) => !v)}
             className={`${chip} ${go8 ? chipOn : chipOff}`}
           >
@@ -150,13 +173,15 @@ export function UniversityDirectory({
           </button>
           <button
             type="button"
+            aria-pressed={regional}
             onClick={() => setRegional((v) => !v)}
             className={`${chip} ${regional ? chipOn : chipOff}`}
           >
-            Regional (migration points)
+            Regional location
           </button>
           <button
             type="button"
+            aria-pressed={july}
             onClick={() => setJuly((v) => !v)}
             className={`${chip} ${july ? chipOn : chipOff}`}
           >
@@ -164,27 +189,18 @@ export function UniversityDirectory({
           </button>
           <button
             type="button"
+            aria-pressed={ielts60}
             onClick={() => setIelts60((v) => !v)}
             className={`${chip} ${ielts60 ? chipOn : chipOff}`}
           >
-            Accepts IELTS 6.0
+            Institutional IELTS ≤ 6.0
           </button>
-          <span className="mx-1 w-px self-stretch bg-line" aria-hidden />
-          {TUITION_BANDS.map((b) => (
-            <button
-              key={b.key}
-              type="button"
-              onClick={() => setBand((v) => (v === b.key ? "any" : b.key))}
-              className={`${chip} ${band === b.key ? chipOn : chipOff}`}
-            >
-              {b.label}
-            </button>
-          ))}
+          <p className="w-full text-xs text-slate">These are institution-level indicators; exact campus, English and intake rules depend on the course.</p>
         </div>
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3 font-body text-sm text-slate">
-        <span>
+        <span aria-live="polite">
           {filtered.length} of {universities.length} universities
         </span>
         {anyFilter && (
@@ -232,7 +248,7 @@ export function UniversityDirectory({
                     </span>
                   )}
                   {u.ielts != null && <span>IELTS {u.ielts.toFixed(1)}</span>}
-                  {u.hasJulyIntake && <span>Feb &amp; Jul intake</span>}
+                  {u.hasJulyIntake && <span>July intake listed</span>}
                 </span>
               </Link>
             </li>

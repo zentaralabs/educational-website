@@ -105,7 +105,14 @@ export default async function UniversitiesIndexPage() {
         Australian universities for international students
       </h1>
 
-      <div className="mt-4 flow-copy flow-lead">
+      <p className="mt-3 font-body text-base text-slate">
+        Explore {universities.length} universities and colleges. Filter by location, cost and entry requirements.
+      </p>
+      <p className="mt-2 text-sm text-slate">Tuition is the lowest listed course fee; English and intake requirements vary by course.</p>
+      <UniversityDirectory universities={universities} />
+      <details className="mt-6 rounded-lg border border-line p-4">
+        <summary className="cursor-pointer font-semibold text-ink">How to compare university options</summary>
+      <div className="mt-3 space-y-3 font-body text-sm leading-relaxed text-slate">
         <p>
           All {universities.length} universities and colleges in Australia that
           enrol international students, with the numbers that actually decide
@@ -143,7 +150,7 @@ export default async function UniversitiesIndexPage() {
         </p>
       </div>
 
-      <UniversityDirectory universities={universities} />
+      </details>
 
       <div className="mt-10 border-t border-ink/10 pt-6">
         <h2 className="mb-3 font-body text-xs font-semibold tracking-wide text-slate uppercase">
