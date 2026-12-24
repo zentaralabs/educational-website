@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { ScorePanel, workspaceClass, fieldClass } from "@/features/visas/calculators/ScorePanel";
 
 type Opt = { label: string; points: number };
 
@@ -22,13 +23,13 @@ const FIELDS: Field[] = [
       { label: "25 to 32", points: 30 },
       { label: "33 to 39", points: 25 },
       { label: "40 to 44", points: 15 },
-      { label: "45 or older", points: 0 },
+      { label: "45 or older (not eligible at invitation)", points: 0 },
     ],
   },
   {
     key: "english",
     label: "English level",
-    help: "Competent = IELTS 6 / PTE 50. Proficient = IELTS 7 / PTE 65. Superior = IELTS 8 / PTE 79.",
+    help: "IELTS minimum in each skill: Competent 6, Proficient 7, Superior 8. For PTE and other tests, confirm the current Home Affairs thresholds for your test date.",
     options: [
       { label: "Competent", points: 0 },
       { label: "Proficient", points: 10 },
@@ -133,51 +134,14 @@ const FIELDS: Field[] = [
   },
 ];
 
-function outcome(total: number, nominationPoints: number) {
-  if (total < 65) {
-    return {
-      tone: "closed" as const,
-      title: `${total} points: below the minimum`,
-      body: "You need at least 65 points to submit an Expression of Interest in SkillSelect. The quickest ways to add points are usually a higher English test result, a skilled partner assessment, more skilled work experience, or state or regional nomination.",
-    };
-  }
-  const visa =
-    nominationPoints === 15
-      ? "subclass 491"
-      : nominationPoints === 5
-        ? "subclass 190"
-        : "subclass 189";
-  return {
-    tone: total >= 80 ? "open" : ("pending" as const),
-    title: `${total} points`,
-    body: `You meet the 65-point minimum to submit an Expression of Interest for the ${visa}. Reaching the minimum is not the same as being invited: recent 189 rounds have invited trades occupations near 65, most professional occupations from about 75, and ICT and accounting from 90 or higher. State nomination for the 190 and 491 usually invites at lower scores.`,
-  };
-}
-
-const TONE_BG: Record<string, string> = {
-  open: "border-status-open/30 bg-status-open/5",
-  pending: "border-status-pending/30 bg-status-pending/5",
-  closed: "border-status-closed/30 bg-status-closed/5",
-};
+const GROUPS = [
+  { title: "Personal details & experience", fields: FIELDS.slice(0, 4) },
+  { title: "Education & additional points", fields: FIELDS.slice(4, 10) },
+  { title: "Partner & visa pathway", fields: FIELDS.slice(10) },
+];
 
 export function PointsCalculator() {
-  // Store the selected option index per field (option point values are not
-  // unique, so a value-keyed <select> would mis-select). Start every field
-  // at its lowest-point option so the score builds up from zero.
-  const [idx, setIdx] = useState<Record<string, number>>(
-    Object.fromEntries(
-      FIELDS.map((f) => {
-        let min = 0;
-        f.options.forEach((o, i) => {
-          if (o.points < f.options[min].points) min = i;
-        });
-        return [f.key, min];
-      }),
-    ),
-  );
-
-  // Report the first interaction only, so the event counts users who actually
-  // engaged with the tool rather than every dropdown change.
+  const [idx, setIdx] = useState<Partial<Record<string, number>>>({});
   const usedRef = useRef(false);
   const markUsed = () => {
     if (usedRef.current) return;
@@ -185,103 +149,66 @@ export function PointsCalculator() {
     trackEvent("calculator_used", { calculator: "points" });
   };
 
-  const pts = (key: string) => {
-    const field = FIELDS.find((f) => f.key === key);
-    return field?.options[idx[key] ?? 0]?.points ?? 0;
-  };
-
-  const { total, nominationPoints } = useMemo(() => {
-    const work = Math.min(pts("expOverseas") + pts("expAustralia"), 20);
-    let sum = work;
-    for (const f of FIELDS) {
-      if (f.key === "expOverseas" || f.key === "expAustralia") continue;
-      sum += pts(f.key);
-    }
-    return { total: sum, nominationPoints: pts("nomination") };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idx]);
-
-  const result = outcome(total, nominationPoints);
+  const points = (field: Field) => field.options[idx[field.key] ?? -1]?.points;
+  const answered = FIELDS.filter(f => points(f) !== undefined).length;
+  const work = Math.min((points(FIELDS[2]) ?? 0) + (points(FIELDS[3]) ?? 0), 20);
+  const selectedTotal = work + FIELDS.filter(f => !["expOverseas", "expAustralia"].includes(f.key))
+    .reduce((sum, f) => sum + (points(f) ?? 0), 0);
+  const ageIneligible = idx.age === 4;
+  const total = answered === FIELDS.length && !ageIneligible ? selectedTotal : null;
+  const note = ageIneligible
+    ? "These points-tested visas require you to be under 45 at invitation."
+    : total === null
+      ? "Complete all 12 fields to see your score. Choose zero-point options when they apply."
+      : total < 65
+        ? "Below the current 65-point minimum. Check your eligible claims."
+        : "Meets the 65-point threshold only. It does not establish eligibility or guarantee an invitation.";
 
   return (
-    <div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {FIELDS.map((f) => (
-          <label key={f.key} className="block">
-            <span className="mb-1 block font-body text-xs font-semibold tracking-wide text-slate uppercase">
-              {f.label}
-            </span>
-            <select
-              value={idx[f.key] ?? 0}
-              onChange={(e) => {
-                markUsed();
-                setIdx((v) => ({ ...v, [f.key]: Number(e.target.value) }));
-              }}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink focus-visible:border-status-open focus-visible:outline-none"
-            >
-              {f.options.map((o, i) => (
-                <option key={i} value={i}>
-                  {o.label} ({o.points} pt{o.points === 1 ? "" : "s"})
-                </option>
-              ))}
-            </select>
-            {f.help && (
-              <span className="mt-1 block font-body text-xs text-slate">{f.help}</span>
-            )}
-          </label>
-        ))}
+    <section aria-labelledby="federal-form-heading" className="mt-5">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="federal-form-heading" className="font-display text-xl font-semibold">Estimate your federal score</h2>
+        <button type="button" onClick={() => setIdx({})} className="min-h-11 shrink-0 px-2 text-xs font-medium text-status-open underline underline-offset-2 sm:text-sm">Reset answers</button>
       </div>
-
-      <div
-        className={`mt-8 rounded-2xl border p-6 ${TONE_BG[result.tone]}`}
-        aria-live="polite"
-      >
-        <p className="font-display text-3xl font-semibold text-ink">
-          {result.title}
-        </p>
-        <p className="mt-2 font-body text-sm leading-relaxed text-ink">
-          {result.body}
-        </p>
-        <p className="mt-3 font-body text-sm text-slate">
-          See the{" "}
-          <Link
-            href="/visas/invitation-rounds"
-            className="text-status-open underline underline-offset-2"
-          >
-            invitation rounds history
-          </Link>{" "}
-          for the scores that have actually been invited, and the{" "}
-          <Link
-            href="/visas/skilled-independent-189"
-            className="text-status-open underline underline-offset-2"
-          >
-            189
-          </Link>
-          ,{" "}
-          <Link
-            href="/visas/skilled-nominated-190"
-            className="text-status-open underline underline-offset-2"
-          >
-            190
-          </Link>
-          , and{" "}
-          <Link
-            href="/visas/skilled-work-regional-491"
-            className="text-status-open underline underline-offset-2"
-          >
-            491
-          </Link>{" "}
-          pages for the full eligibility rules.
-        </p>
+      <div className={workspaceClass}>
+        <div className="lg:col-start-2 lg:row-start-1 lg:sticky lg:top-24">
+          <ScorePanel title="Your federal score" total={total} answered={answered} count={FIELDS.length} note={note} testId="federal-total">
+            <p className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-slate">Current minimum: 65 points. <Link href="/visas/invitation-rounds" className="font-medium text-status-open underline underline-offset-2">View invitation rounds</Link>.</p>
+          </ScorePanel>
+        </div>
+        <div className="min-w-0 space-y-5 lg:col-start-1 lg:row-start-1">
+          {GROUPS.map(group => (
+            <fieldset key={group.title} className="min-w-0 rounded-lg border border-line p-4">
+              <legend className="px-1.5 text-sm font-semibold text-ink">{group.title}</legend>
+              <div className="grid items-start gap-4 sm:grid-cols-2">
+                {group.fields.map(f => (
+                  <div key={f.key} className="min-w-0">
+                    <label htmlFor={`federal-${f.key}`} className="mb-1.5 block text-sm font-semibold text-ink">{f.label}</label>
+                    <select
+                      id={`federal-${f.key}`}
+                      value={idx[f.key] ?? ""}
+                      aria-describedby={f.help ? `federal-help-${f.key}` : undefined}
+                      onChange={e => {
+                        markUsed();
+                        setIdx(v => ({ ...v, [f.key]: e.target.value === "" ? undefined : Number(e.target.value) }));
+                      }}
+                      className={fieldClass}
+                    >
+                      <option value="">Select your answer</option>
+                      {f.options.map((o, i) => (
+                        <option key={i} value={i}>{o.label} ({o.points} pts)</option>
+                      ))}
+                    </select>
+                    {f.help && <p id={`federal-help-${f.key}`} className="mt-1.5 text-xs leading-relaxed text-slate">{f.help}</p>}
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <p className="text-sm text-slate">Check the full visa requirements: <Link href="/visas/skilled-independent-189" className="text-status-open underline">189</Link> · <Link href="/visas/skilled-nominated-190" className="text-status-open underline">190</Link> · <Link href="/visas/skilled-work-regional-491" className="text-status-open underline">491</Link>.</p>
+          <a href="#calculator-score" className="block rounded-md bg-status-open px-4 py-3 text-center text-sm font-semibold text-white lg:hidden">{total === null ? "View score & progress" : `View your score · ${total} points`}</a>
+        </div>
       </div>
-
-      <p className="mt-4 font-body text-xs text-slate">
-        This calculator uses the current published points values and is a guide
-        only. It does not check whether your occupation is on a skilled list,
-        whether your skills assessment is valid, or your age at the exact date of
-        invitation. Confirm with the Department of Home Affairs points tool or a
-        registered migration agent before you rely on a score.
-      </p>
-    </div>
+    </section>
   );
 }

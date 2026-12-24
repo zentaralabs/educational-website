@@ -25,7 +25,8 @@ const NAV: NavItem[] = [
     label: "Work",
     children: [
       { label: "Skilled occupations", href: "/occupations", hint: "Career and qualification pathways" },
-      { label: "Skilled migration points", href: "/visas/points-calculator", hint: "Estimate your points" },
+      { label: "Skilled migration points", href: "/visas/points-calculator", hint: "Estimate federal points" },
+      { label: "Victorian points calculator", href: "/visas/victorian-points-calculator", hint: "Estimate Victoria ROI ranking points" },
       { label: "Invitation rounds", href: "/visas/invitation-rounds", hint: "Published SkillSelect results" },
     ],
   },

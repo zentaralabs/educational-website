@@ -5,6 +5,8 @@ import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { SITE_YEAR } from "@/lib/site-config";
 import { JsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/page-metadata";
+import { CalculatorSwitcher } from "@/features/visas/calculators/CalculatorSwitcher";
+import { FEDERAL_CHANGE } from "@/features/visas/vpt/score";
 
 export const revalidate = 3600;
 
@@ -19,19 +21,19 @@ export const metadata = pageMetadata({
 const FAQ = [
   {
     q: "How many points do I need for the 189 visa?",
-    a: "You need at least 65 points to submit an Expression of Interest, but that is only the minimum. Recent invitation rounds have invited trades occupations near 65, most professional occupations from about 75, and ICT and accounting from 90 or higher. State nomination for the 190 and 491 usually invites at lower scores.",
+    a: "Under the current federal test the minimum is 65 points. Actual invitation scores vary by occupation and invitation round. State and territory nomination has separate selection criteria; the minimum federal score does not guarantee nomination or invitation.",
   },
   {
-    q: "What is the maximum points you can score?",
-    a: "In practice the highest realistic total is around 100 to 110. Age caps at 30 points (ages 25 to 32), English at 20 (Superior), qualifications at 20 (Doctorate), and combined skilled work experience at 20.",
+    q: "How are points awarded under the current test?",
+    a: "The current test awards up to 30 points for age, 20 for English, 20 for qualifications and 20 for combined skilled work experience. Other eligible factors and nomination or sponsorship can add points. Only claim categories you can substantiate.",
   },
   {
     q: "Does the 189, 190, or 491 use the same points test?",
-    a: "Yes, the same points test applies to all three. The difference is nomination: the 190 adds 5 points for state nomination and the 491 adds 15 for regional nomination or eligible family sponsorship. The 189 has no nomination and no bonus.",
+    a: "Yes, the same federal points test applies to all three. The difference is nomination: the 190 adds 5 points for state nomination and the 491 adds 15 for regional nomination or eligible family sponsorship. The 189 has no nomination and no bonus.",
   },
   {
     q: "How can I increase my points?",
-    a: "The fastest single jumps are usually a higher English test result (10 or 20 points), a skilled partner skills assessment (10 points), a Professional Year in Australia (5 points), or NAATI community-language credentialing (5 points). More skilled work experience helps but accrues one five-point band every few years.",
+    a: "Under the current test, qualifying English, partner skills, Professional Year, community-language credentials and further skilled work experience can add points if all relevant conditions are met. The announced July 2027 changes remove Professional Year points, so check the rules that will apply to your intended lodgement.",
   },
   {
     q: "Is this calculator official?",
@@ -60,35 +62,43 @@ export default function PointsCalculatorPage() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 pt-8 pb-16">
+    <main className="mx-auto w-full max-w-5xl px-4 pt-6 pb-16 sm:px-6">
       {jsonLd.map((block, i) => (
         <JsonLd key={i} data={block} />
       ))}
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="page-title">
-        Australia skilled migration points calculator
-      </h1>
-      <p className="mt-3 font-body text-base leading-relaxed text-slate">
-        Add up your score for the points test that decides invitations for the{" "}
-        <Link href="/visas/skilled-independent-189" className="text-status-open underline underline-offset-2">
-          Skilled Independent (189)
-        </Link>
-        ,{" "}
-        <Link href="/visas/skilled-nominated-190" className="text-status-open underline underline-offset-2">
-          Skilled Nominated (190)
-        </Link>
-        , and{" "}
-        <Link href="/visas/skilled-work-regional-491" className="text-status-open underline underline-offset-2">
-          Skilled Work Regional (491)
-        </Link>{" "}
-        visas. The total updates as you change each answer.
-      </p>
+      <header className="mt-4">
+        <p className="page-eyebrow">Australia · Skilled migration tools</p>
+        <h1 className="mt-1 font-display text-2xl leading-tight font-semibold text-ink sm:text-4xl">Australian PR points calculator</h1>
+        <p className="mt-2 text-sm text-slate sm:text-base">Choose a test and estimate your points.</p>
+      </header>
+      <CalculatorSwitcher active="federal" />
 
-      <div className="mt-8">
-        <PointsCalculator />
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-status-pending bg-mist/60 px-3 py-2 text-xs leading-relaxed sm:text-sm">
+        <strong className="text-ink">Current federal rules</strong>
+        <span className="text-slate">New points test starts 1 July 2027.</span>
+        <a href="#federal-changes" className="font-semibold text-status-open underline underline-offset-2">What changes?</a>
       </div>
+      <PointsCalculator />
+
+      <section id="federal-changes" className="mt-9 scroll-mt-28 border-y border-line py-5">
+        <h2 className="font-display text-xl font-semibold text-ink">Federal points test changes: 1 July 2027</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate">This tool uses the current pre-July 2027 rules. The future scoring table was not published in the December announcement. Do not use this calculation to forecast your new-test score.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[["2 Apr 2027", "EOIs can be updated for the new test."], ["30 Jun 2027", "Last day to lodge under the current test; also meet your individual 60-day invitation deadline."], ["1 Jul 2027", "New federal points test begins."]].map(([date, detail]) => (
+            <div key={date} className="border-t-2 border-status-pending bg-mist/50 p-3">
+              <p className="font-semibold text-ink">{date}</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate">{detail}</p>
+            </div>
+          ))}
+        </div>
+        <details className="mt-4 text-sm text-slate">
+          <summary className="cursor-pointer font-semibold text-status-open">Read the announced changes</summary>
+          <p className="mt-2 leading-relaxed">Home Affairs announced changes to age, qualifications, priority housing-construction occupations, English and partner points, and removal of Professional Year points. <a href={FEDERAL_CHANGE} className="text-status-open underline underline-offset-2">Official announcement and transition dates</a>.</p>
+        </details>
+      </section>
 
       <section className="mt-12">
         <h2 className="mb-4 font-display text-xl font-semibold text-ink">
@@ -96,12 +106,12 @@ export default function PointsCalculatorPage() {
         </h2>
         <div className="flex flex-col gap-4">
           {FAQ.map((f) => (
-            <div key={f.q}>
-              <h3 className="font-body text-base font-semibold text-ink">{f.q}</h3>
+            <details key={f.q} className="border-b border-line pb-3">
+              <summary className="cursor-pointer font-body text-base font-semibold text-ink">{f.q}</summary>
               <p className="mt-1 font-body text-base leading-relaxed text-slate">
                 {f.a}
               </p>
-            </div>
+            </details>
           ))}
         </div>
       </section>
