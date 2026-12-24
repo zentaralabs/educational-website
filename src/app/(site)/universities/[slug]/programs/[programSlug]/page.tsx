@@ -226,13 +226,6 @@ export default async function ProgramDetailPage({
         }
       : {}),
     ...(isoDuration ? { timeToComplete: isoDuration } : {}),
-    ...(occupations.length
-      ? {
-          occupationalCategory: occupations
-            .map((o) => o.occupation && `${o.occupation.anzsco_code} ${o.occupation.name}`)
-            .filter(Boolean),
-        }
-      : {}),
     ...(intlTuition
       ? {
           offers: {
@@ -508,10 +501,10 @@ export default async function ProgramDetailPage({
             <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 text-status-open">
               <PassportIcon className="h-3.5 w-3.5" />
             </span>
-            Occupations this degree typically leads to, and their skilled-migration list status
+            Potentially related occupations matched by course title, and their skilled-migration list status. A match is not confirmation of accreditation, registration or visa eligibility.
           </p>
           <div className="flex flex-col gap-3">
-            {occupations.map(({ occupation, relevance, pathway_note }) => {
+            {occupations.map(({ occupation, pathway_note }) => {
               if (!occupation) return null;
               const lists = [
                 occupation.mltssl && "MLTSSL",
@@ -539,11 +532,6 @@ export default async function ProgramDetailPage({
                       </span>
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {relevance === "primary" && (
-                        <span className="rounded-full bg-status-open/10 px-2 py-0.5 font-utility text-[10px] font-semibold text-status-open">
-                          Primary outcome
-                        </span>
-                      )}
                       {lists.map((list) => (
                         <span
                           key={list}
