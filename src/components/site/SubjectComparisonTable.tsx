@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { formatCurrency, formatTuitionRange, tuitionFitsBudget } from "@/lib/format";
+import { standaloneUnconfirmed, STANDALONE_UNCONFIRMED_LABEL } from "@/lib/course-registration";
 import type { SubjectProgram } from "@/lib/queries/public-subjects";
 
 function formatDuration(years: number | null): string {
@@ -138,6 +139,7 @@ export function SubjectComparisonTable({
                   ) : (
                     <Link href={`/universities/${p.universitySlug}#programs`} className="text-ink hover:text-brand hover:underline">{p.name}<span className="block text-xs text-slate">University catalogue</span></Link>
                   )}
+                  {standaloneUnconfirmed(p.id) && <span className="mt-1 block text-xs text-slate">{STANDALONE_UNCONFIRMED_LABEL}</span>}
                 </td>
                 <td className="px-3 py-3 text-slate">{p.degreeLevel ?? "—"}</td>
                 <td className="px-3 py-3 whitespace-nowrap text-slate">

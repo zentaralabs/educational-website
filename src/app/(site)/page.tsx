@@ -287,14 +287,14 @@ export default async function Home() {
                 <h2 className="font-utility text-[0.8rem] font-semibold tracking-wide text-brand uppercase">
                   Plan your next step
                 </h2>
-                <Link href="/best" className={moreLinkClass}>
+                <Link prefetch={false} href="/best" className={moreLinkClass}>
                   Browse all shortlists &rarr;
                 </Link>
               </div>
               <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                 {POPULAR.slice(0, 6).map((p) => (
                   <li key={p.href} className="border-t border-line/70 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 lg:[&:nth-child(3)]:border-t-0">
-                    <Link
+                    <Link prefetch={false}
                       href={p.href}
                       className="block py-2.5 font-body text-[0.95rem] font-medium text-ink transition-colors hover:text-brand"
                     >
@@ -311,7 +311,7 @@ export default async function Home() {
             <section className="mt-12">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className={sectionTitleClass}>Next application deadlines</h2>
-                <Link href="/deadlines" className={moreLinkClass}>
+                <Link prefetch={false} href="/deadlines" className={moreLinkClass}>
                   Full calendar &rarr;
                 </Link>
               </div>
@@ -337,7 +337,7 @@ export default async function Home() {
                       return (
                         <tr key={d.id} className="border-t border-line">
                           <td className="px-4 py-3">
-                            <Link
+                            <Link prefetch={false}
                               href={`/universities/${d.university?.slug}`}
                               className="font-body text-sm font-semibold text-ink hover:underline"
                             >
@@ -398,7 +398,7 @@ export default async function Home() {
               <ul className="task-list mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
                 {PRIMARY_TASKS.map(({ label, href, desc, Icon }) => (
                   <li key={href}>
-                    <Link
+                    <Link prefetch={false}
                       href={href}
                       className="task-card group flex h-full flex-col gap-1 border-b border-line py-4 transition-colors"
                     >
@@ -415,7 +415,7 @@ export default async function Home() {
               </ul>
               <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                 {SECONDARY_TASKS.map(({ label, href, Icon }) => (
-                  <Link
+                  <Link prefetch={false}
                     key={href}
                     href={href}
                     className="inline-flex items-center gap-2 font-body text-sm font-semibold text-status-open"
@@ -433,14 +433,14 @@ export default async function Home() {
             <section className="mt-12">
               <div className="mb-4 flex items-baseline justify-between gap-3">
                 <h2 className={sectionTitleClass}>Explore universities</h2>
-                <Link href="/compare/universities" className={moreLinkClass}>
+                <Link prefetch={false} href="/compare/universities" className={moreLinkClass}>
                   Compare all
                 </Link>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {featured.map((u) => (
                   <li key={u.slug}>
-                    <Link
+                    <Link prefetch={false}
                       href={`/universities/${u.slug}`}
                       className="group flex h-full flex-col gap-1.5 border-b border-line px-1 py-3 hover:bg-mist/35"
                     >
@@ -474,13 +474,13 @@ export default async function Home() {
                 <div className="min-w-0">
                   <div className="mb-4 flex items-baseline justify-between gap-3">
                     <h2 className={sectionTitleClass}>From the guides</h2>
-                    <Link href="/guides" className={moreLinkClass}>
+                    <Link prefetch={false} href="/guides" className={moreLinkClass}>
                       All guides
                     </Link>
                   </div>
                   <div className="flex flex-col gap-3">
                     {recentGuides.map((g) => (
-                      <PostCard
+                      <PostCard prefetch={false}
                         key={g.slug}
                         href={`/guides/${g.slug}`}
                         eyebrow={g.country ? g.country.name : undefined}
@@ -496,13 +496,13 @@ export default async function Home() {
                 <div className="min-w-0">
                   <div className="mb-4 flex items-baseline justify-between gap-3">
                     <h2 className={sectionTitleClass}>Latest updates</h2>
-                    <Link href="/blog" className={moreLinkClass}>
+                    <Link prefetch={false} href="/blog" className={moreLinkClass}>
                       All posts
                     </Link>
                   </div>
                   <div className="flex flex-col gap-3">
                     {recentPosts.map((p) => (
-                      <PostCard
+                      <PostCard prefetch={false}
                         key={p.slug}
                         href={`/blog/${p.slug}`}
                         eyebrow={
@@ -533,7 +533,7 @@ export default async function Home() {
                 Browse by country:{" "}
                 {countries.map((c, i) => (
                   <span key={c.code}>
-                    <Link
+                    <Link prefetch={false}
                       href={countries.length > 1 ? `/deadlines?country=${c.code}` : "/deadlines"}
                       className="underline underline-offset-2 hover:text-ink"
                     >

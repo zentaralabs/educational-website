@@ -11,7 +11,7 @@ export function SiteHeader() {
   return (
     <header className="relative z-30 border-b border-ink/10 bg-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-x-2 px-4 py-2 sm:gap-x-4 sm:px-6 lg:py-3">
-        <Link
+        <Link prefetch={false}
           href="/"
           className="flex min-h-11 items-center gap-2 whitespace-nowrap font-display text-lg font-semibold tracking-tight text-ink"
         >

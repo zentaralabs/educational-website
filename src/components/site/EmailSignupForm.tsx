@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { subscribeEmail } from "@/lib/queries/email-subscribers";
 import { trackEvent } from "@/lib/analytics";
 
@@ -16,6 +15,9 @@ export function EmailSignupForm({ source = "homepage" }: { source?: string }) {
     setSaving(true);
     setErrorMsg(null);
     try {
+      // The shared site layout includes this form in its optional resource
+      // rail. Load the browser SDK only for a visitor who actually submits.
+      const { createClient } = await import("@/lib/supabase/client");
       const supabase = createClient();
       await subscribeEmail(supabase, { email, source });
       trackEvent("email_signup", { source });

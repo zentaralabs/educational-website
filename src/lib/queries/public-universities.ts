@@ -1,4 +1,5 @@
 import type { DeadlineDateKind } from "@/lib/deadline-status";
+import { STANDALONE_UNCONFIRMED_IDS } from "@/lib/course-registration";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Database } from "@/lib/supabase/types";
 
@@ -156,6 +157,7 @@ async function fillProgramFallbacks(
       needsFallback.map((r) => r.id),
     )
     .eq("status", "published")
+    .not("id", "in", `(${STANDALONE_UNCONFIRMED_IDS.join(",")})`)
     // Excludes diploma/pathway rows from the tuition-fallback minimum — see
     // memory: data-quality-findings-2026-09-13, Finding 1. Without this, a
     // university's headline tuition figure could be silently backfilled from

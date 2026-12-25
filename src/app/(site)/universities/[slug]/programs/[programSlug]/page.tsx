@@ -26,7 +26,7 @@ import { filterOccupationsForProgram } from "@/lib/program-occupation-evidence";
 import { JsonLd } from "@/lib/json-ld";
 import { composeProgramTitle, pageMetadata } from "@/lib/page-metadata";
 import { parseCurriculum } from "@/lib/curriculum-parser";
-import { needsInternationalConfirmation, recognizableCricosCode } from "@/lib/course-registration";
+import { needsInternationalConfirmation, recognizableCricosCode, standaloneUnconfirmed, STANDALONE_UNCONFIRMED_LABEL } from "@/lib/course-registration";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -97,7 +97,10 @@ export async function generateMetadata({
 
   const title = composeProgramTitle(program.name, program.university!.name, { year: SITE_YEAR });
   const internationalUnverified = needsInternationalConfirmation(program.university!.country?.code, program.tuition_international, program.cricos_code);
-  const description = internationalUnverified
+  const standalone = standaloneUnconfirmed(program.id);
+  const description = standalone
+    ? `${STANDALONE_UNCONFIRMED_LABEL}. ${program.name} at ${program.university!.name}: confirm current registration and direct entry with the provider.`
+    : internationalUnverified
     ? `International entry and fees not confirmed. ${program.name} at ${program.university!.name}: check current course details and availability.`
     : `${program.name} at ${program.university!.name}${program.university!.city ? ` in ${program.university!.city}` : ""}${program.subject?.name ? `, a ${program.subject.name} degree` : ""} for international students: tuition fees, entry requirements, English score and duration.`;
 
@@ -113,6 +116,53 @@ export async function generateMetadata({
     // verification wave. See PROJECT_STATUS "Description pass".
     robots: { index: isProgramIndexable(program), follow: true },
   });
+}
+
+/** Keep the published URL and accurate identity while withholding outdated
+ * bachelor-derived fees, entry scores, curriculum and application pathways. */
+function UnconfirmedCatalogueAward({
+  program,
+  evidence,
+}: {
+  program: NonNullable<Awaited<ReturnType<typeof loadProgram>>>;
+  evidence: NonNullable<ReturnType<typeof standaloneUnconfirmed>>;
+}) {
+  const university = program.university!;
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: university.name, href: `/universities/${university.slug}` },
+    { label: program.name },
+  ];
+  return (
+    <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16">
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: program.name,
+        url: `${SITE_URL}/universities/${university.slug}/programs/${program.slug}`,
+        description: STANDALONE_UNCONFIRMED_LABEL,
+      }} />
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 className="page-title">{program.name}</h1>
+      <p className="mt-2 font-body text-base text-slate">
+        <Link href={`/universities/${university.slug}`} className="underline underline-offset-2">{university.name}</Link>
+      </p>
+      <section className="mt-6 rounded-xl border border-line bg-mist/30 p-5 font-body text-ink">
+        <h2 className="font-display text-xl font-semibold">{STANDALONE_UNCONFIRMED_LABEL}</h2>
+        <p className="mt-3">Our catalogue retains historical CRICOS identifier <strong>{evidence.cricos}</strong>. We have not confirmed current registration or a separate international student intake for 2027. This does not mean the award has closed.</p>
+        <p className="mt-3">{evidence.note}</p>
+        <p className="mt-3">Before planning study or paying fees, ask Adelaide University whether this exact award accepts direct applicants or is awarded through another degree. Confirm the course registration, study mode, duration, entry and English requirements, available intakes, curriculum and tuition.</p>
+        <p className="mt-3">Check the <a className="text-status-open underline underline-offset-2" href="https://cricos.education.gov.au/">official CRICOS register</a> when available and the <a className="text-status-open underline underline-offset-2" href="https://adelaide.edu.au/study/international-students/">university’s international student information</a>.</p>
+      </section>
+      <section className="mt-8 border-t border-line pt-6">
+        <h2 className="font-display text-xl font-semibold text-ink">Related bachelor information</h2>
+        <p className="mt-2 text-sm text-slate">For context only. The related bachelor is a distinct program; its fee, admissions and curriculum are not verified for this associate award.</p>
+        <a href={evidence.relatedUrl} className="mt-3 inline-block text-status-open underline underline-offset-2">{evidence.relatedName} at Adelaide University ↗</a>
+        <p className="mt-4"><Link href={`/universities/${university.slug}#programs`} className="text-status-open underline underline-offset-2">Browse Adelaide University’s catalogue</Link></p>
+      </section>
+    </main>
+  );
 }
 
 export default async function ProgramDetailPage({
@@ -132,6 +182,9 @@ export default async function ProgramDetailPage({
   // Thin rows merged into the university's course list (migration 0040) have
   // no page of their own; send the old URL to that list.
   if (!program.has_own_page) permanentRedirect(`/universities/${slug}#programs`);
+
+  const standalone = standaloneUnconfirmed(program.id);
+  if (standalone) return <UnconfirmedCatalogueAward program={program} evidence={standalone} />;
 
   // Occupations are linked by subject, so the raw list is the same on every
   // program in that subject. Keep only those the program's name evidences.

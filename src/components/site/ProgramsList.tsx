@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { PublicProgramRow } from "@/lib/queries/public-programs";
+import type { PublicProgramListRow } from "@/lib/queries/public-programs";
 import { formatTuitionRange } from "@/lib/format";
-import { needsInternationalConfirmation } from "@/lib/course-registration";
+import { needsInternationalConfirmation, standaloneUnconfirmed, STANDALONE_UNCONFIRMED_LABEL } from "@/lib/course-registration";
 
 function formatDuration(years: number | null): string | null {
   if (years == null || years <= 0) return null;
@@ -39,7 +39,7 @@ export function ProgramsList({
   providerWebsite,
   countryCode,
 }: {
-  programs: PublicProgramRow[];
+  programs: PublicProgramListRow[];
   universitySlug: string;
   providerWebsite?: string | null;
   countryCode?: string | null;
@@ -100,16 +100,17 @@ export function ProgramsList({
       <div className="flex flex-col gap-2" hidden={filtered.length === 0}>
         {programs.map((p) => {
           const hidden = !(filteredIds.has(p.id) && pageIds.has(p.id));
+          const unconfirmed = standaloneUnconfirmed(p.id);
           const label = (
             <div className="min-w-0">
               <p className="truncate text-ink">{p.name}</p>
               <p className="mt-0.5 truncate font-utility text-xs text-slate">
                 {[p.degree_level?.name, p.subject?.name].filter(Boolean).join(" · ")}
               </p>
-              {needsInternationalConfirmation(countryCode, p.tuition_international, p.cricos_code) && <p className="mt-1 text-xs text-slate">International entry not confirmed</p>}
+              {unconfirmed ? <p className="mt-1 text-xs text-slate">{STANDALONE_UNCONFIRMED_LABEL}</p> : needsInternationalConfirmation(countryCode, p.tuition_international, p.cricos_code) && <p className="mt-1 text-xs text-slate">International entry not confirmed</p>}
             </div>
           );
-          const facts = [
+          const facts = unconfirmed ? "" : [
             formatDuration(p.duration_years),
             p.tuition_international != null
               ? `Tuition ${formatTuitionRange(p.tuition_international, p.tuition_international_max, p.currency ?? "AUD")} (international)`

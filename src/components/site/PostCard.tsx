@@ -13,6 +13,7 @@ export function PostCard({
   excerpt,
   featured = false,
   isNew = false,
+  prefetch,
 }: {
   href: string;
   eyebrow?: string;
@@ -20,10 +21,13 @@ export function PostCard({
   excerpt?: string | null;
   featured?: boolean;
   isNew?: boolean;
+  /** Home chooses on-demand navigation for below-fold cards. */
+  prefetch?: boolean;
 }) {
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       className={`group flex flex-col gap-2 rounded-2xl border transition-all duration-150 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_36px_-18px_rgba(46,91,234,0.35)] ${
         featured
           ? "border-brand/25 bg-gradient-to-br from-brand/[0.08] to-teal/[0.08] p-6 sm:p-8"

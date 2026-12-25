@@ -65,7 +65,7 @@ export function CookieConsentBanner() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 sm:gap-4">
         <p className="font-body text-sm text-slate">
           Essential cookies keep the site working. Analytics are optional.{" "}
-          <Link href="/privacy" className="text-status-open underline underline-offset-2">
+          <Link prefetch={false} href="/privacy" className="text-status-open underline underline-offset-2">
             Privacy policy
           </Link>
         </p>

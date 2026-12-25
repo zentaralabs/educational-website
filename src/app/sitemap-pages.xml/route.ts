@@ -1,3 +1,4 @@
+import { CHINA_GUIDE_PATHS, CHINA_GUIDE_LAST_VERIFIED } from "@/features/international/china-planning-guide-data";
 import { COLLECTIONS } from "@/lib/collections";
 import { SUBJECT_CONTENT } from "@/lib/subjects";
 import { CITY_COSTS } from "@/lib/cities";
@@ -95,12 +96,20 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: st
   { path: "/disclaimer", priority: 0.2, changeFrequency: "yearly" },
 ];
 
-const staticEntries: Entry[] = STATIC_ROUTES.map((route) => ({
-  loc: `${SITE_URL}${route.path}`,
-  lastmod: CONFIG_LAST_MODIFIED,
-  changefreq: route.changeFrequency,
-  priority: route.priority,
-}));
+const staticEntries: Entry[] = [
+  ...STATIC_ROUTES.map((route) => ({
+    loc: `${SITE_URL}${route.path}`,
+    lastmod: CONFIG_LAST_MODIFIED,
+    changefreq: route.changeFrequency,
+    priority: route.priority,
+  })),
+  ...Object.values(CHINA_GUIDE_PATHS).map((path) => ({
+    loc: `${SITE_URL}${path}`,
+    lastmod: new Date(`${CHINA_GUIDE_LAST_VERIFIED}T00:00:00Z`),
+    changefreq: "monthly",
+    priority: 0.7,
+  })),
+];
 
 async function buildDynamicEntries(): Promise<Entry[]> {
   const [

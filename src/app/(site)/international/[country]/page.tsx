@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CHINA_GUIDE_PATHS } from "@/features/international/china-planning-guide-data";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Fact, FactBox, ProfileSection } from "@/components/site/ProfileSection";
@@ -130,6 +131,17 @@ export default async function OriginCountryPage({
           <span>Study in Australia from {c.name}</span>
         </h1>
       </div>
+
+      {country === "china" && (
+        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-mist/40 p-4 text-sm">
+          <Link href={CHINA_GUIDE_PATHS["zh-CN"]} hrefLang="zh-CN" lang="zh-CN" className="font-semibold text-status-open underline underline-offset-2">
+            澳大利亚留学申请规划指南（简体中文）
+          </Link>
+          <Link href={CHINA_GUIDE_PATHS.en} className="text-status-open underline underline-offset-2">
+            Read the same planning guide in English
+          </Link>
+        </div>
+      )}
 
       <div className="mt-6 flow-copy flow-lead">
         {c.intro.map((p) => (

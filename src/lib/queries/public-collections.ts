@@ -1,3 +1,4 @@
+import { STANDALONE_UNCONFIRMED_IDS } from "@/lib/course-registration";
 import { createPublicClient } from "@/lib/supabase/public";
 
 const NATIONAL_LIVING_COST_AUD = 29_710;
@@ -67,6 +68,7 @@ async function fetchProgramTuitionRows(
         "tuition_international, intake_dates, university:universities!inner(slug, status, country:countries!inner(is_launched)), degree_level:degree_levels!inner(name)",
       )
       .eq("status", "published")
+    .not("id", "in", `(${STANDALONE_UNCONFIRMED_IDS.join(",")})`)
       .eq("university.status", "published")
       .eq("university.country.is_launched", true)
       .neq("degree_level.name", "Foundation/Pathway")
