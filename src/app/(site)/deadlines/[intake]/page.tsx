@@ -110,7 +110,7 @@ export default async function IntakeDeadlinePage({
       headline: hub.metaTitle,
       description: hub.metaDescription,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-      datePublished: `${hub.lastVerified}T00:00:00Z`,
+      datePublished: `${hub.publishedAt}T00:00:00Z`,
       dateModified: `${hub.lastVerified}T00:00:00Z`,
       author: FOUNDER_JSON_LD,
       publisher: { "@id": ORGANIZATION_ID },
@@ -159,11 +159,10 @@ export default async function IntakeDeadlinePage({
         <p className="mt-3 max-w-2xl font-body text-base text-ink/80">
           {rows.length} sourced application dates across {groups.length}{" "}
           Australian universities, undergraduate and postgraduate. Courses in
-          this intake start in {hub.startWindow}.
+          this intake typically start in {hub.startWindow}.
         </p>
         <p className="mt-4 font-utility text-xs text-slate">
-          All dates last checked against the university&rsquo;s own admissions
-          page on the date shown in each row. Guidance around the table last
+          Published and recommended dates are distinguished below; each row shows its verification date and source when available. Guidance around the table last
           reviewed{" "}
           <time dateTime={hub.lastVerified}>{shortDate(hub.lastVerified)}</time>.
         </p>

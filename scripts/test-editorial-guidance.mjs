@@ -33,3 +33,22 @@ assert.match(it.faq.find(x => x.q.includes("city")).a, /only if/);
 assert.match(SUBJECT_CONTENT.psychology.requirements.join(" "), /Australian Psychological Society/);
 assert.match(SUBJECT_CONTENT.psychology.faq[0].a, /National Psychology Exam/);
 console.log("Country application sequence, cross-page NOC, TCS, OSHC and subject pathways are consistent.");
+
+const { INTAKE_HUBS } = load("src/lib/intakes.ts");
+for (const hub of INTAKE_HUBS) {
+  const healthCover = hub.timeline.findIndex(x => /arrange OSHC/.test(x.step));
+  const lodge = hub.timeline.findIndex(x => /Lodge your student visa/.test(x.step));
+  assert.ok(healthCover >= 0 && healthCover < lodge);
+  assert.match(hub.timeline[healthCover].detail, /proposed visa period/);
+  assert.match(hub.timeline[lodge].detail, /OSHC evidence/);
+  assert.doesNotMatch(hub.timeline.slice(lodge + 1).map(x => x.detail).join(" "), /Buy Overseas Student Health Cover/);
+  assert.match(hub.faq.find(x => x.q.startsWith("When should I lodge")).a, /OSHC evidence/);
+  assert.ok(hub.publishedAt < hub.lastVerified);
+  assert.doesNotMatch(JSON.stringify(hub), /every Australian university|32\.5 percent|weeks or months/);
+  assert.ok(hub.sources.includes("https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool"));
+}
+const july = INTAKE_HUBS.find(x => x.slug === "july-2027-intake");
+assert.match(july.startWindow, /August/);
+assert.match(july.intro.join(" "), /15 May 2027.*29 May 2027.*2 August/);
+assert.match(readFileSync("src/app/(site)/deadlines/[intake]/page.tsx", "utf8"), /datePublished: `\$\{hub.publishedAt\}/);
+console.log("Both intake guides retain accurate deadlines, visa sequence and publication dates.");

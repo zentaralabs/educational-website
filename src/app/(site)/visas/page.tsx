@@ -9,6 +9,7 @@ import { VisasBrowser } from "@/components/site/VisasBrowser";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { faqJsonLd, terminated, type FaqItem } from "@/lib/faq";
 import { itemListJsonLd } from "@/lib/itemlist-jsonld";
+import { listAllBlogPostSlugs } from "@/lib/queries/public-blog-posts";
 import { listPublishedVisas, type PublicVisaListRow } from "@/lib/queries/public-visas";
 import { VISA_CATEGORY_LABELS, VISA_CATEGORY_ORDER } from "@/lib/visa-categories";
 import { JsonLd } from "@/lib/json-ld";
@@ -35,6 +36,9 @@ const PATHWAY_STEPS: { code: string; role: string }[] = [
 
 // The core visas an international student compares when planning ahead.
 const COMPARISON_CODES = ["500", "485", "189", "190", "491"];
+const STUDENT_RULES_POST_SLUG = "student-visa-rules-changed-2-october-2026-whats-in-force";
+const STUDENT_VISA_SOURCE = "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500";
+const SKILLSELECT_ROUNDS_SOURCE = "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/rounds";
 
 function byCode(visas: PublicVisaListRow[], code: string) {
   return visas.find((v) => v.code === code) ?? null;
@@ -44,7 +48,7 @@ function hubFaq(student500: PublicVisaListRow | null): FaqItem[] {
   const items: FaqItem[] = [
     {
       q: "What visa do I need to study in Australia?",
-      a: "The student visa, subclass 500. One student visa covers your whole course, including a packaged pathway such as an ELICOS or foundation program feeding into a degree. You apply from outside or inside Australia and must hold Overseas Student Health Cover for the full visa period.",
+      a: "The Student visa (subclass 500) allows eligible international students to study in Australia. Since 2 October 2026, applicants normally need to be overseas both when applying and when the visa is granted. Only holders of eligible visas who qualify for an onshore exemption can apply in Australia. Course packaging is subject to eligibility rules, and Overseas Student Health Cover is generally required for the visa period. Confirm your circumstances with the Department of Home Affairs.",
     },
     {
       q: "How much does the Australian student visa cost?",
@@ -66,14 +70,21 @@ function hubFaq(student500: PublicVisaListRow | null): FaqItem[] {
     },
     {
       q: "How often does Australia issue skilled visa invitations?",
-      a: "The Department of Home Affairs runs SkillSelect invitation rounds, usually monthly, issuing invitations to apply for the 189, 190, and 491 visas above a points cut-off that varies by round and occupation. Our invitation-rounds tracker has the round-by-round history.",
+      a: "Federal SkillSelect rounds cover the subclass 189 points-tested visa and subclass 491 family-sponsored stream. Their timing, invitation numbers and points cut-offs vary; there is no guaranteed monthly schedule. States and territories separately select candidates for subclass 190 and state-nominated subclass 491 visas. Our invitation-rounds tracker records published federal results.",
     },
   ];
   return items;
 }
 
 export default async function VisasIndexPage() {
-  const visas = await listPublishedVisas();
+  // A cached, slug-only publication check keeps the curated link from pointing
+  // to a withdrawn article. Failure of this optional read must not hide the
+  // visa guidance or official sources.
+  const [visas, blogSlugs] = await Promise.all([
+    listPublishedVisas(),
+    listAllBlogPostSlugs().catch(() => [] as string[]),
+  ]);
+  const hasStudentRulesPost = blogSlugs.includes(STUDENT_RULES_POST_SLUG);
 
   const presentCategories = new Set(visas.map((v) => v.category));
   const groups = [
@@ -124,6 +135,19 @@ export default async function VisasIndexPage() {
           subclass to a full breakdown of its eligibility, cost, and processing
           time.
         </p>
+        {hasStudentRulesPost && (
+          <p className="text-[0.95rem]">
+            Planning a student visa application? Read our{" "}
+            <Link
+              href={`/blog/${STUDENT_RULES_POST_SLUG}`}
+              prefetch={false}
+              className="text-status-open underline underline-offset-2"
+            >
+              guide to the student visa rules in force since 2 October 2026
+            </Link>
+            , including who can still apply from within Australia.
+          </p>
+        )}
         <p className="text-[0.95rem]">
           Immigration rules change often. Treat this page as orientation and
           confirm current detail on each subclass page and its cited sources.
@@ -313,6 +337,17 @@ export default async function VisasIndexPage() {
       )}
 
       <FaqSection heading="Australian visas: common questions" items={faqItems} />
+      <p className="mt-3 font-body text-sm text-slate">
+        Official sources:{" "}
+        <a href={STUDENT_VISA_SOURCE} className="text-status-open underline underline-offset-2">
+          Student visa eligibility and application location
+        </a>
+        {" · "}
+        <a href={SKILLSELECT_ROUNDS_SOURCE} className="text-status-open underline underline-offset-2">
+          SkillSelect invitation rounds
+        </a>
+        .
+      </p>
 
       <RelatedLinks
         className="mt-12"

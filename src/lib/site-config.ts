@@ -12,6 +12,8 @@ export const SITE_NAME = "Where To Apply";
  * known entity. Add new ones only once the profile is actually live.
  */
 export const SITE_SAME_AS = [
+  "https://www.facebook.com/61594062508044",
+  "https://www.instagram.com/where_to_apply/",
   "https://www.linkedin.com/company/wheretoapply",
   "https://www.f6s.com/where-to-apply",
   "https://www.indiehackers.com/product/where-to-apply",

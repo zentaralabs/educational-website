@@ -568,7 +568,7 @@ async function DiscontinuedProgram({
   const relatedPrograms = archived.subject
     ? await getRelatedProgramsBySubject(
         archived.subject.slug,
-        // no id to exclude — pass a sentinel the `neq` can't match
+        // no id to exclude — pass a sentinel absent from published rows
         "00000000-0000-0000-0000-000000000000",
         archived.degree_level_id,
         archived.name,
