@@ -1,3 +1,4 @@
+import { CookiePreferenceControls } from "@/components/site/CookiePreferenceControls";
 import { LegalPage } from "@/components/site/LegalPage";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -10,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="September 3, 2026">
+    <LegalPage title="Privacy Policy" updated="December 25, 2026">
       <p>
         This policy explains what data Where To Apply (&ldquo;we&rdquo;,
         &ldquo;us&rdquo;) collects when you visit this site, and how it&rsquo;s
@@ -33,10 +34,9 @@ export default function PrivacyPage() {
         arrive at the site. This data is used only in aggregate to improve
         content and site structure; we don&rsquo;t attempt to identify
         individual visitors from it. Until you accept the cookie consent
-        banner shown on your first visit, Google Analytics runs in a
-        cookieless mode: no analytics cookie is set and only anonymous,
-        aggregate page-view signals are sent. Accepting enables full
-        analytics cookies.
+        banner shown on your first visit, Google Analytics is not loaded
+        and no measurements are sent to it. Accepting enables analytics.
+        Browser privacy controls may still block analytics.
       </p>
 
       <h2>Cookies</h2>
@@ -44,14 +44,15 @@ export default function PrivacyPage() {
         Your consent choice itself is stored in your browser&rsquo;s local
         storage, not in a cookie, and never leaves your device. Analytics
         cookies (Google Analytics 4) are set only if you accept them via the
-        consent banner. You can withdraw consent at any time by clearing this
-        site&rsquo;s data in your browser, which brings the banner back on
-        your next visit.
+        consent banner or the preferences below. You can change your preference
+        at any time. Declining stops further analytics collection; previously
+        stored cookies can be removed through your browser settings.
       </p>
+      <CookiePreferenceControls />
       <p>
         If advertising is introduced, advertising cookies will be treated the
         same way: not set until you have accepted them, and, for visitors in
-        the UK and EEA, gathered through a consent tool that meets the
+        the UK, EEA and Switzerland, gathered through a consent tool that meets the
         applicable consent requirements.
       </p>
 

@@ -55,10 +55,10 @@ export const SUBJECT_BEST_PAGES = [
 export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
   "computer-science": {
     intro: [
-      "Computer science and computing degrees are among the most popular choices for international students in Australia, partly because the field maps cleanly onto the skilled-migration occupation lists. Most universities offer a two-year Master of Computer Science or Master of Information Technology that accepts graduates from any discipline, alongside three-year bachelor degrees.",
-      "Tuition for a master's runs from the low AUD 30,000s at regional and newer universities to the high AUD 40,000s at the Group of Eight. Entry usually needs a credit average (around 65 percent) in your previous degree and IELTS 6.5, though conversion master's for non-computing graduates have gentler academic bars.",
+      "Computer science and computing degrees are among the most popular choices for international students in Australia, with pathways ranging from undergraduate computing to specialist and conversion master's degrees. Some conversion courses admit graduates from other fields; others require relevant previous studies or offer a preparatory pathway.",
+      "Compare current course-level tuition, duration, prerequisites and English scores. For example, admission to a conversion course is not necessarily the same as admission to an advanced computer science degree.",
     ],
-    careers: "Software engineer, data engineer, and cybersecurity roles are on the skilled occupation lists, so a computing degree plus a year of work on a 485 graduate visa is a common route toward the 189, 190, or 491.",
+    careers: "Computing graduates can pursue roles in software, data and cybersecurity. Skilled visa eligibility is assessed separately according to the eligible occupation, skills assessment, visa criteria and any nomination or invitation.",
     strongAt: [
       { slug: "unsw-sydney", why: "Australia's largest computer science and engineering faculty, with co-op programs and a big research output." },
       { slug: "university-of-melbourne", why: "Strong across AI, machine learning, and distributed systems; the Melbourne Model routes CS through a Science or Design bachelor." },
@@ -74,7 +74,7 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
       },
       {
         q: "Do Australian universities require GRE or GMAT for computer science?",
-        a: "No. No Australian university requires the GRE or GMAT for a computer science or IT master's. Admission is based on your prior academic record and an English test.",
+        a: "GRE and GMAT are not typical requirements for coursework computing degrees, but check the entry requirements for the specific course. Academic prerequisites and English requirements vary.",
       },
       {
         q: "Which is cheaper, Computer Science or Information Technology?",
@@ -92,19 +92,19 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
   },
   "information-technology": {
     intro: [
-      "Information technology degrees in Australia are practical and broad, covering software development, networking, cybersecurity, data, and IT project management. The Master of Information Technology is the flagship postgraduate qualification, usually 1.5 to 2 years, and is open to graduates of any discipline at most universities. The first block brings non-IT graduates up to a common baseline in programming, systems, and data before they pick a specialisation.",
-      "Fees sit a little below straight computer science at many universities, from the low AUD 30,000s at regional and newer universities to the high AUD 40,000s at the Group of Eight. Several universities of technology (UTS, RMIT, QUT, Curtin, Swinburne) build a mandatory industry placement into the degree, which matters for both employability and later migration points.",
+      "Information technology degrees in Australia are practical and broad, covering software development, networking, cybersecurity, data, and IT project management. Master of Information Technology pathways often last 1.5 to 2 years. Some accept graduates of other disciplines or offer a preparatory pathway, while others require relevant prior study. Compare the entry pathway and course structure before applying.",
+      "Compare the published international fee for your exact degree and year. Industry projects and placements may build practical skills, but their availability and requirements vary by course and they do not automatically earn migration points.",
     ],
     fromCountry:
-      "IT is the single most chosen field for Indian and Nepali students in Australia, largely because it maps so cleanly onto the skilled occupation lists. If you are applying from South Asia, check the /international pages for what is different on evidence level, agent rules, and deadlines.",
+      "Applicants from overseas should check the course-specific entry rules, English evidence, and any country-specific application or agent requirements.",
     costNote:
-      "Regional and newer universities sit well below the Group of Eight for the same Master of Information Technology, and studying in a regional-classified city (Adelaide, Perth, Canberra) also adds 5 points on the skilled points test later.",
+      "Compare total tuition and living costs across cities rather than assuming a regional university is cheaper. Under the current points test, qualifying study and residence in a designated regional area may earn five points; studying in a regional city alone is not enough.",
     requirements: [
-      "Entry to a Master of IT is a completed bachelor's in any field, usually with a credit average of around 65 percent, and IELTS 6.5 overall (PTE Academic 58). Conversion programs for non-IT graduates have the gentler academic bar.",
-      "No Australian university requires the GRE or GMAT for an IT or computer science master's.",
+      "A completed bachelor's degree is generally needed. Some courses accept unrelated degrees, while others require computing subjects or a preparatory qualification. Check each course's academic and English thresholds.",
+      "GRE and GMAT are not typical requirements for coursework IT degrees; confirm the specific program's requirements.",
       "Bachelor of IT entry is a completed senior secondary qualification meeting the university's minimum, plus IELTS 6.0 to 6.5.",
     ],
-    careers: "ICT business analyst, systems analyst, software engineer, developer programmer, and ICT security specialist are all skilled occupations. The Australian Computer Society is the assessing authority, and it generally wants the degree plus one to two years of relevant work, or the degree plus a Professional Year in IT in place of some of that experience. A year of work on a 485 graduate visa is the usual way to build it.",
+    careers: "ICT career options include business analysis, systems analysis, software development and security. ACS assesses relevant qualifications and experience for skilled migration. Its Post Australian Study pathway has specific study and experience requirements; the General Skills pathway has different criteria. Graduation alone does not establish visa eligibility.",
     strongAt: [
       { slug: "university-of-technology-sydney", why: "Practice-based studios and one of the strongest industry-placement models for IT in the country." },
       { slug: "rmit-university", why: "Applied, industry-linked IT with a central Melbourne campus and strong employer connections." },
@@ -120,18 +120,21 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
       },
       {
         q: "Is a Professional Year worth it after an IT degree?",
-        a: "It adds 5 points to the skilled points test and includes a 12-week work placement, which helps with your first Australian job. It costs roughly AUD 10,000 to 12,000 and takes about a year. It also counts in place of some of the work experience the Australian Computer Society wants for a skills assessment.",
+        a: "Under the current test, a qualifying Professional Year can earn five points. Home Affairs has announced that Professional Year points will end with the new test on 1 July 2027. ACS skills assessment criteria are separate: check the current pathway before committing to a Professional Year.",
       },
       {
         q: "Can I study a Master of IT in Australia without a computing background?",
-        a: "Yes. Most universities design the Master of Information Technology as an open-door degree for graduates of any field, with the first block covering programming, systems, and data fundamentals before specialisation. About half of a typical intake enters without an IT background.",
+        a: "Some Master of IT programs accept graduates from other disciplines, while others require previous computing studies or a preparatory qualification. Check the specific admission pathway and any programming or mathematics prerequisites.",
       },
       {
         q: "Which Australian city is best for studying IT for migration?",
-        a: "Adelaide, Perth, Canberra, and the smaller cities are classified regional for skilled migration, so studying IT there earns 5 extra points on the points test and opens the Skilled Work Regional (491) visa. Sydney and Melbourne have the largest job markets but no regional points.",
+        a: "Adelaide, Perth and Canberra include designated regional areas. Under the current test, setting up your studies and residence in an eligible area can earn five points only if you meet the Australian study and regional study conditions. A 491 visa also has independent nomination or sponsorship and other requirements.",
       },
     ],
     related: [
+      { href: "https://immi.homeaffairs.gov.au/news-media/archive/article?itemId=1470", label: "Home Affairs: points test changes from July 2027" },
+      { href: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table", label: "Current skilled visa points table" },
+      { href: "https://www.acs.org.au/msa/assessment-pathway/post-australian-study.html", label: "ACS Post Australian Study pathway" },
       { href: "/guides/how-the-australian-points-test-works", label: "How the skilled points test works" },
       { href: "/guides/study-to-permanent-residence-pathway-australia", label: "The study-to-PR pathway" },
       { href: "/guides/getting-a-skills-assessment-in-australia", label: "Getting a skills assessment" },
@@ -338,16 +341,20 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
       "Becoming a registered psychologist requires accreditation from the Australian Psychology Accreditation Council at each stage and registration with the Psychology Board of Australia. Standard entry to a bachelor's is a strong secondary record and IELTS 6.5; postgraduate places are competitive.",
     ],
     requirements: [
-      "International students most commonly enter partway through the sequence, typically at the postgraduate stage after an accredited bachelor's and honours year done overseas or in Australia. APAC assesses whether a prior qualification meets the standard for entry into its accredited fourth- and fifth-year programs.",
-      "Entry to the bachelor's itself needs a strong secondary result and IELTS 6.5 or the equivalent, the same as most other bachelor degrees. Registration is the stage with the real English bar: the Psychology Board of Australia applies the same standard as nursing, IELTS Academic 7.0 overall with 7.0 in listening, reading, and speaking and at least 6.5 in writing, or an equivalent OET or PTE Academic score.",
+      "International students most commonly enter partway through the sequence, typically at the postgraduate stage after an accredited bachelor's and honours year done overseas or in Australia. For entry to an APAC-accredited postgraduate psychology course, overseas psychology qualifications require comparability assessment by the Australian Psychological Society (APS). This is distinct from assessment by the Psychology Board of Australia for registration.",
+      "Entry to the bachelor's itself needs a strong secondary result and IELTS 6.5 or the equivalent, the same as most other bachelor degrees. Registration is the stage with the real English bar: the Psychology Board of Australia applies its own English language skills registration standard. Check the current approved tests, scores and alternative evidence pathways with the Board.",
       "Postgraduate places in the accredited master's or doctorate are genuinely competitive and capped, more so than most coursework master's, because they include supervised placement hours the university has to source and staff.",
     ],
     careers: "Registered psychologist and clinical psychologist appear on skilled lists but the training pathway is long. Many graduates work in research, HR, or counselling-adjacent roles that do not require full registration.",
     faq: [
       {
         q: "How long does it take to become a psychologist in Australia?",
-        a: "At least six years: a three-year accredited bachelor's, a fourth honours year, and then a two-year master's or equivalent supervised practice. Clinical psychology adds further training.",
+        a: "General registration normally requires six years of approved study and training: an accredited four-year sequence followed by an approved higher degree, or a fifth year plus approved internship and the National Psychology Exam. The former 4+2 internship pathway is closed to new entrants. Clinical endorsement has additional requirements.",
       },
+    ],
+    related: [
+      { href: "https://psychology.org.au/study-careers/assessment-of-overseas-qualifications/australian-university-postgraduate-course-entry", label: "APS overseas qualification assessment" },
+      { href: "https://www.psychologyboard.gov.au/Registration/General.aspx", label: "Psychology Board registration pathways" },
     ],
   },
   education: {
