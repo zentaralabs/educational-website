@@ -34,6 +34,7 @@ const SITE = [
   { label: "Editorial policy", href: "/editorial-policy" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },
+  { label: "Cookie preferences", href: "/privacy#cookie-preferences" },
   { label: "Terms of Service", href: "/terms" },
   { label: "Disclaimer", href: "/disclaimer" },
 ];

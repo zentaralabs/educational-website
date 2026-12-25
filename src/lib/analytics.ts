@@ -1,3 +1,5 @@
+import { cookieConsentStore } from "@/lib/cookie-consent";
+
 type EventParams = Record<string, string | number | boolean | undefined>;
 
 type Gtag = (...args: unknown[]) => void;
@@ -9,7 +11,7 @@ type Gtag = (...args: unknown[]) => void;
  * guard for either case.
  */
 export function trackEvent(name: string, params?: EventParams) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || cookieConsentStore.getSnapshot() !== "accepted") return;
   const gtag = (window as unknown as { gtag?: Gtag }).gtag;
   if (typeof gtag !== "function") return;
   gtag("event", name, params);

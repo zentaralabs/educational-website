@@ -48,7 +48,7 @@ export type ApplyGuide = {
 const COMMON_LAST_STEP: ApplyStep = {
   title: "After the visa is granted",
   body: [
-    "Buy Overseas Student Health Cover for the full length of the visa if you have not already, book your flights, and arrange temporary accommodation for your first week or two rather than signing a lease you have not seen.",
+    "Check that the Overseas Student Health Cover arranged before lodging your visa covers your actual arrival and intended stay. Once your visa is granted, book your flights and arrange temporary accommodation for your first week or two rather than signing a lease you have not seen.",
     "Within seven days of arriving you must give your university your Australian residential address. This is student visa condition 8533, done through the student portal, and missing it is a visa breach. Then attend orientation, complete enrolment, apply for a Tax File Number if you plan to work, and open or activate an Australian bank account.",
   ],
 };
@@ -59,7 +59,7 @@ const NEPAL: ApplyGuide = {
   metaDescription:
     "The full step-by-step process for Nepali students: shortlisting a course, the No Objection Certificate, applying directly or through an agent, the subclass 500 visa, and a working timeline for a February intake.",
   intro: [
-    "The process is the same one every international student follows, with three things that are specific to Nepal: you need a No Objection Certificate from the Ministry of Education before you can send tuition abroad or lodge the visa, several universities only accept applications from Nepali citizens through an authorised agent, and since January 2026 Nepal has been at the highest student-visa evidence level, so the financial checks are thorough.",
+    "Before transferring tuition from Nepal, obtain the Ministry of Education No Objection Certificate (NOC). Some universities require Nepali applicants to use an authorised agent. For the Australian visa, use the Home Affairs Document Checklist Tool for your passport and chosen provider; the NOC is a Nepal-side remittance requirement, not a general subclass 500 visa requirement.",
     "This page walks through the whole sequence in order.",
   ],
   steps: [
@@ -93,6 +93,13 @@ const NEPAL: ApplyGuide = {
       ],
     },
     {
+      title: "Apply for your No Objection Certificate",
+      body: [
+        "Once you hold an offer, apply for the No Objection Certificate (NOC) online at noc.moest.gov.np. It is issued by Nepal's Ministry of Education, Science and Technology. Check its portal for current fees, documents and processing arrangements.",
+        "Nepal Rastra Bank lists the NOC and supporting education documents among the requirements for remitting tuition and living expenses abroad. Confirm the current paperwork and applicable limits with your bank before arranging payment.",
+      ],
+    },
+    {
       title: "Accept your offer and pay the tuition deposit",
       body: [
         "Read the offer conditions, the fees, the start date, and any scholarship before you accept. An offer can be conditional (for example on final results or an English score) or unconditional.",
@@ -100,25 +107,18 @@ const NEPAL: ApplyGuide = {
       ],
     },
     {
-      title: "Apply for your No Objection Certificate",
-      body: [
-        "Once you hold an offer, apply for the No Objection Certificate (NOC) online at noc.moest.gov.np. It is issued by Nepal's Ministry of Education, Science and Technology for a small fee, usually within about a week.",
-        "Nepali banks will not remit your tuition or living expenses abroad without the NOC, and it is part of the student visa application. Nepal Rastra Bank sets limits on how much foreign currency you can buy for study and revises them periodically, so confirm the current figures with your remitting bank.",
-      ],
-    },
-    {
       title: "Arrange and evidence your finances",
       body: [
         "You must show funds for first-year tuition (or the balance after the deposit), twelve months of living costs (AUD 29,710, set by the Australian Government), and travel of roughly AUD 2,000 to 2,500. Show a margin above the minimum.",
         "The money has to look genuine. A savings history that predates your decision to study abroad is far stronger than a large deposit that lands just before you apply. If you are using an education loan it must be sanctioned and disbursed or ready to disburse, not approved in principle. A parent or close relative can be a sponsor if you document the relationship and their income.",
-        "Route your payments through one bank and keep every exchange voucher and remittance form. Later visa steps generally require payments through the same bank with the original NOC attached.",
+        "Keep every exchange voucher and remittance form. Ask your bank about any requirements for subsequent education-related transfers.",
       ],
     },
     {
       title: "Lodge the subclass 500 student visa",
       body: [
         "Lodge in ImmiAccount yourself, or through a registered migration agent, using your Confirmation of Enrolment. An unregistered education agent cannot legally charge you for visa advice.",
-        "The base charge is AUD 2,500 for the main applicant. You answer the Genuine Student questions, which replaced the Genuine Temporary Entrant test in March 2024, and your answers must match your financial evidence exactly. Lodge as early as you can: Nepal is at Evidence Level 3, processing is slower, and offshore refusal rates are elevated.",
+        "The ordinary offshore base charge is AUD 2,500 for the main applicant; concessions and other charges can apply. Arrange paid OSHC before lodgement unless exempt. Answer the Genuine Student questions honestly and attach the required documents from your current passport-and-provider checklist. Check the latest application-location rules if you are already in Australia.",
       ],
     },
     COMMON_LAST_STEP,
@@ -166,7 +166,7 @@ const NEPAL: ApplyGuide = {
   timeline: [
     { when: "10 to 12 months before", task: "Shortlist courses, book and sit IELTS or PTE, gather academic documents" },
     { when: "8 to 9 months before", task: "Submit applications, directly or through an authorised agent" },
-    { when: "5 to 7 months before", task: "Receive offers, compare, accept, pay the tuition deposit, apply for the NOC" },
+    { when: "5 to 7 months before", task: "Receive and compare offers, obtain the NOC before remitting tuition, then accept and pay the required deposit" },
     { when: "4 to 6 months before", task: "Receive the Confirmation of Enrolment, buy OSHC, assemble financial evidence" },
     { when: "3 to 5 months before", task: "Lodge the subclass 500 visa in ImmiAccount" },
     { when: "1 to 2 months before", task: "Visa decision, book flights, arrange first-week accommodation" },
@@ -176,12 +176,12 @@ const NEPAL: ApplyGuide = {
     "An education loan that is approved in principle rather than actually disbursed.",
     "Money held in a distant relative's or a family friend's account rather than a parent's.",
     "A course that does not build on your previous study, with no explanation in the Genuine Student answers.",
-    "Leaving the NOC to the last minute, which stalls both the tuition transfer and the visa.",
+    "Leaving the NOC to the last minute, which can delay tuition payment and consequently the enrolment and visa process.",
   ],
   faq: [
     {
       q: "Do Nepali students need a No Objection Certificate to study in Australia?",
-      a: "Yes. Nepal's Ministry of Education issues the NOC online at noc.moest.gov.np. You need it before a Nepali bank will send your tuition abroad and as part of the student visa application. Apply for it after you receive your university offer.",
+      a: "Yes. Nepal's Ministry of Education issues the NOC online at noc.moest.gov.np. You need it for education-related remittances from Nepal; it is not a general Australian student visa requirement. Apply for it after you receive your university offer.",
     },
     {
       q: "Can I apply to an Australian university from Nepal without an agent?",
@@ -189,7 +189,7 @@ const NEPAL: ApplyGuide = {
     },
     {
       q: "How long does the whole process take from Nepal?",
-      a: "Plan for about 10 to 12 months from starting your research to landing in Australia. The application itself can be quick, but the English test, document verification, the NOC, assembling genuine financial evidence, and Evidence Level 3 visa processing are what take time.",
+      a: "Plan for about 10 to 12 months from starting your research to landing in Australia. The application itself can be quick, but the English test, document verification, the NOC, assembling genuine financial evidence, and visa assessment can all take time.",
     },
     {
       q: "Is a 3-year bachelor's degree from Nepal enough for a master's in Australia?",
@@ -197,12 +197,14 @@ const NEPAL: ApplyGuide = {
     },
     {
       q: "When should I lodge my student visa for a February intake?",
-      a: "As soon as you hold the Confirmation of Enrolment, which usually means November to January for a February start. Nepal is at Evidence Level 3, so processing runs longer and an early, fully evidenced application matters.",
+      a: "As soon as you hold the Confirmation of Enrolment, which usually means November to January for a February start. Arrange OSHC and use the current document checklist before lodgement; processing time varies by application.",
     },
   ],
   sources: [
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
     "https://noc.moest.gov.np/",
+    "https://www.nrb.org.np/category/faqs/faq_fxm/faq_fxm-exchange/",
+    "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement",
     "https://www.studyaustralia.gov.au/en/plan-your-studies/how-to-apply-to-study-in-australia",
   ],
@@ -215,7 +217,7 @@ const INDIA: ApplyGuide = {
   metaDescription:
     "The full step-by-step process for Indian students: shortlisting a course, applying directly or through an agent, moving money under the LRS, the subclass 500 visa, and a working timeline for a February intake.",
   intro: [
-    "The sequence is the standard international-student one. What is specific to India: since January 2026 India has been at the highest student-visa evidence level, several universities only accept applications from Indian citizens through an authorised agent, a few set earlier deadlines for higher-scrutiny countries, and moving money abroad runs through the Liberalised Remittance Scheme with tax collected at source.",
+    "Some universities require Indian applicants to use authorised agents or meet earlier application deadlines. Education remittances are subject to India's Liberalised Remittance Scheme and applicable tax collected at source. For visa evidence, consult the current Home Affairs checklist for your passport and education provider.",
     "This page is the walkthrough in order.",
   ],
   steps: [
@@ -266,15 +268,15 @@ const INDIA: ApplyGuide = {
       title: "Move the money under the LRS",
       body: [
         "The Reserve Bank of India's Liberalised Remittance Scheme lets a resident individual send up to USD 250,000 per financial year, and a parent can remit under a separate limit.",
-        "Tax collected at source applies to money sent abroad for education. As of the 2025-26 financial year, remittances funded by an education loan from a specified institution attract no TCS, and remittances from your own funds attract 5 percent on the amount above 10 lakh rupees in a year. TCS is credited against your income tax, not a permanent cost, but it ties up cash, and these rules change often, so confirm the current position with your bank.",
+        "Tax collected at source applies to money sent abroad for education. For the 2026-27 financial year, qualifying institutional education-loan remittances are exempt from TCS; self-funded education remittances under the LRS attract 2 percent on the portion exceeding INR 10 lakh in the year. TCS is credited against your income tax, not a permanent cost, but it ties up cash, and these rules change often, so confirm the current position with your bank.",
         "Pay tuition through the provider your university nominates, usually Convera, Flywire or PayMyTuition, which give a matchable reference and a receipt built for a visa file. Keep every transfer receipt.",
       ],
     },
     {
       title: "Lodge the subclass 500 student visa",
       body: [
-        "Lodge in ImmiAccount yourself, or through a registered migration agent, using your Confirmation of Enrolment. The base charge is AUD 2,500 for the main applicant.",
-        "Answer the Genuine Student questions, which replaced the Genuine Temporary Entrant test in March 2024, and keep them consistent with your financial evidence. Lodge early: India is at Evidence Level 3, processing is slower, and offshore refusal rates are elevated.",
+        "Lodge in ImmiAccount yourself, or through a registered migration agent, using your Confirmation of Enrolment. The ordinary offshore base charge is AUD 2,500 for the main applicant; concessions and additional charges can apply. Arrange paid OSHC before lodgement unless exempt.",
+        "Answer the Genuine Student questions, which replaced the Genuine Temporary Entrant test in March 2024, and keep them consistent with your financial evidence. Lodge early with the evidence required by your current passport-and-provider checklist, and check the current application-location rules.",
       ],
     },
     COMMON_LAST_STEP,
@@ -334,11 +336,11 @@ const INDIA: ApplyGuide = {
     },
     {
       q: "How does tax collected at source work on money sent for study in Australia?",
-      a: "As of the 2025-26 financial year, remittances funded by an education loan from a specified institution attract no TCS. Remittances from your own funds attract 5 percent on the amount above 10 lakh rupees in a financial year. TCS is credited against your income tax rather than lost, but it ties up cash, and the rules change often, so confirm with your bank.",
+      a: "For the 2026-27 financial year, qualifying institutional education-loan remittances are exempt. Self-funded education remittances under the LRS attract 2 percent on the portion exceeding INR 10 lakh in the year. TCS is credited against your income tax rather than lost, but it ties up cash, and the rules change often, so confirm with your bank.",
     },
     {
       q: "How long does the whole process take from India?",
-      a: "Plan for about 10 to 12 months from research to arrival. The English test, document preparation, assembling a genuine savings history, LRS transfers, and Evidence Level 3 visa processing are the parts that take time.",
+      a: "Plan for about 10 to 12 months from research to arrival. The English test, document preparation, assembling a genuine savings history, LRS transfers, and visa assessment may take time.",
     },
     {
       q: "Is a 3-year bachelor's degree from India enough for a master's in Australia?",
@@ -346,13 +348,15 @@ const INDIA: ApplyGuide = {
     },
     {
       q: "When should I lodge my student visa for a February intake?",
-      a: "As soon as you hold the Confirmation of Enrolment, usually November to January for a February start. India is at Evidence Level 3, so processing runs longer and an early, fully evidenced application matters.",
+      a: "As soon as you hold the Confirmation of Enrolment, usually November to January for a February start. Arrange OSHC and use the current document checklist before lodgement; processing time varies by application.",
     },
   ],
   sources: [
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement",
     "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115",
+    "https://www.incometaxindia.gov.in/documents/d/guest/tds-tcs-recent-reforms-provisions-pdf#page=10",
+    "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
     "https://www.studyaustralia.gov.au/en/plan-your-studies/how-to-apply-to-study-in-australia",
   ],
   lastVerified: "2026-09-03",
