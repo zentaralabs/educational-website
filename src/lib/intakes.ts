@@ -45,6 +45,7 @@ export type IntakeHub = {
   whatChanged: IntakeChangeLogEntry[];
   faq: FaqItem[];
   sources: string[];
+  publishedAt: string;
   lastVerified: string;
 };
 
@@ -56,10 +57,10 @@ const FEBRUARY_2027: IntakeHub = {
   altIntake: { slug: "july-2027-intake", name: "July 2027" },
   metaTitle: "February 2027 Intake Deadlines for Australian Universities",
   metaDescription:
-    "Application dates for every Australian university's February 2027 intake, undergraduate and postgraduate, with the date each figure was last checked against the university's own admissions page.",
+    "Compare published and recommended February 2027 application dates for Australian universities, with course-specific caveats, planning steps and source links.",
   intro: [
-    "Australian universities do not all publish a single application deadline the way universities in the United States or United Kingdom do. Semester 1 courses start in late February or early March 2027. A few universities, including the University of Sydney and the Australian National University, set a firm international closing date in December 2026. Most others assess applications as they arrive and simply close a course once it is full, so the useful date is the point past which a place, a scholarship, or a visa processed in time all become unlikely.",
-    "The table below is built from our deadline dataset and shows, per university and study level, either the firm date or the recommended apply-by date, with the day each row was last checked against the university's own key-dates page. For a February start, aim to have applications in by the end of 2026 at the latest, and earlier for postgraduate coursework, medicine, law, and portfolio-based courses, which all close sooner.",
+    "Semester 1 usually starts in February or March. The University of Sydney lists 1 December 2026 as its standard international coursework closing date; ANU central admissions lists 31 December 2026, although some ANU colleges publish earlier dates. Check your specific course and any exceptions. For rolling admissions, apply early because places can fill.",
+    "Use the table for published closing dates or approximate recommended apply-by months. Check the row’s source and your course page: earlier course and scholarship deadlines may apply. If you have not secured a place and prepared your visa documents, consider the mid-year intake instead.",
   ],
   decision: [
     "February (Semester 1) is the larger of the two intakes. Almost every course runs in it, scholarship rounds are fuller, and the academic year runs in step with the standard progression, so you are not joining a course mid-sequence. The trade-off is timing: to start in February 2027 you are applying, accepting, and lodging a student visa across the last quarter of 2026 and into January 2027, which is tight if you still need to sit an English test or assemble financial evidence.",
@@ -80,21 +81,21 @@ const FEBRUARY_2027: IntakeHub = {
     },
     {
       when: "October 2026 to January 2027",
-      step: "Compare offers, accept, pay the deposit",
+      step: "Compare offers, accept and arrange OSHC",
       detail:
-        "Offers arrive on a rolling basis. Read the conditions, fees, and any scholarship before you accept. Accepting and paying the tuition deposit is what triggers your Confirmation of Enrolment.",
+        "Read the offer conditions, fees and scholarship terms. Accept, pay any required deposit, obtain your Confirmation of Enrolment (CoE), and arrange paid Overseas Student Health Cover (OSHC) for the proposed visa period unless exempt.",
     },
     {
       when: "November 2026 to January 2027",
       step: "Lodge your student visa (subclass 500)",
       detail:
-        "Lodge as soon as you hold the Confirmation of Enrolment. Which university you apply to now sets how fast processing starts, and offshore refusal rates are elevated, so an early, well-evidenced application matters more than usual.",
+        "Lodge as soon as you have your CoE, OSHC evidence (unless exempt), and required documents. Check offshore/onshore eligibility and the current Home Affairs checklist. Offshore processing priority is set at lodgement and is not a guarantee of the decision or its timing.",
     },
     {
       when: "December 2026 to February 2027",
-      step: "Arrange OSHC, money, flights and housing",
+      step: "Plan travel, funds and housing",
       detail:
-        "Buy Overseas Student Health Cover for the full visa period, plan the transfer of tuition and living funds, and book temporary accommodation for your first week or two rather than committing to a lease unseen.",
+        "Plan funds and temporary accommodation. Wait for your visa outcome before committing to non-refundable travel; confirm your accommodation and orientation dates with the provider.",
     },
     {
       when: "Late February 2027",
@@ -105,26 +106,22 @@ const FEBRUARY_2027: IntakeHub = {
   ],
   whatChanged: [
     {
+      date: "25 December 2026",
+      note: "Updated the application timeline: arrange OSHC and required evidence before lodging, distinguish processing priority from approval, and check course-specific dates before relying on the table.",
+    },
+    {
       date: "3 September 2026",
       note: "Page published. Deadline rows in the table below carry their own last-checked date; this log tracks changes to the guidance around them.",
     },
     {
-      date: "February 2026",
-      note: "The offshore refusal rate for higher education student visa applications reached about 32.5 percent, the highest monthly level in roughly two decades. Build in more time and a stronger evidence file for a February 2027 lodgement.",
-    },
-    {
-      date: "January 2026",
-      note: "India, Nepal, Bangladesh, and Bhutan were moved to student-visa Evidence Level 3, the highest tier, meaning more documentation upfront and generally slower processing.",
-    },
-    {
       date: "14 November 2025",
-      note: "Ministerial Direction 115 replaced MD 111 and added a third processing tier for offshore student visas. The university you apply to now decides whether processing starts in weeks or months.",
+      note: "Ministerial Direction 115 introduced three offshore student visa processing priorities. Check your provider and applicable category at lodgement; priority is not an approval criterion.",
     },
   ],
   faq: [
     {
       q: "Can I still apply for the February 2027 intake?",
-      a: "Usually yes, if you are reading this in 2026. Universities that assess applications on a rolling basis keep taking them until a course fills, and some hold late offer rounds into January. What you cannot recover is time: a February start needs the offer, the deposit, the Confirmation of Enrolment, and the student visa all done by late January or early February 2027. If that looks unrealistic, target July 2027 instead.",
+      a: "Some courses may still accept applications, but others have already closed. Confirm availability and the exact deadline directly with the provider. Allow time for an offer, CoE, health cover and visa decision. If the remaining time is unrealistic, target the mid-year intake.",
     },
     {
       q: "Is the February or July intake better for international students?",
@@ -132,11 +129,11 @@ const FEBRUARY_2027: IntakeHub = {
     },
     {
       q: "When should I lodge my student visa for a February 2027 start?",
-      a: "As soon as you have your Confirmation of Enrolment, which usually means November 2026 to January 2027. Processing times vary with your country's evidence level and the university's processing tier under Ministerial Direction 115, and offshore refusal rates are high, so lodging early with complete financial and Genuine Student evidence gives you the best chance of a decision before the semester starts.",
+      a: "Apply as early as eligible once you have your CoE, OSHC evidence unless exempt, and required documents. Check the current document checklist and processing priorities. A decision before your course starts is not guaranteed.",
     },
     {
       q: "Do all Australian universities have a fixed application deadline?",
-      a: "No. A minority, such as the University of Sydney, ANU, and the University of Melbourne for undergraduate entry, publish a firm international closing date. Most others assess applications as they come in and close individual courses once they are full. For those, the date shown is a recommended apply-by point, typically three to four months before the intake.",
+      a: "No. Some universities publish firm coursework closing dates; other providers use rolling or course-specific deadlines. Our recommended dates are approximate planning guidance, not confirmed closing dates.",
     },
     {
       q: "What is a Confirmation of Enrolment and when do I get one?",
@@ -154,23 +151,27 @@ const FEBRUARY_2027: IntakeHub = {
   sources: [
     "https://www.studyaustralia.gov.au/en/plan-your-studies/how-to-apply-to-study-in-australia",
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
-    "https://immi.homeaffairs.gov.au/what-we-do/migration-program-planning-levels/student-visa-processing",
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/visa-processing-priorities/student-visa",
+    "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+    "https://www.sydney.edu.au/study/applying/application-dates.html",
+    "https://study.anu.edu.au/apply/international-applications",
   ],
-  lastVerified: "2026-09-03",
+  publishedAt: "2026-09-03",
+  lastVerified: "2026-12-25",
 };
 
 const JULY_2027: IntakeHub = {
   slug: "july-2027-intake",
   intakeName: "July 2027",
   deadlineTypes: ["Semester 2"],
-  startWindow: "July 2027",
+  startWindow: "July or August 2027",
   altIntake: { slug: "february-2027-intake", name: "February 2027" },
   metaTitle: "July 2027 Intake Deadlines for Australian Universities",
   metaDescription:
-    "Application dates for every Australian university's July 2027 (Semester 2) intake, undergraduate and postgraduate, with the date each figure was last checked against the university's own admissions page.",
+    "Compare Australian university July–August 2027 intake deadlines, with published and recommended dates, source links and an international application timeline.",
   intro: [
-    "July is the smaller of the two Australian intakes. Semester 2 courses start in July 2027, and not every course takes a mid-year entry, so the first thing to confirm is that your course actually runs in Semester 2. A few universities, including the University of Sydney and the Australian National University, publish a firm international closing date in May 2027. Most others assess applications as they arrive and close a course once it is full.",
-    "The table below is built from our deadline dataset and shows, per university and study level, either the firm date or the recommended apply-by date, with the day each row was last checked against the university's own key-dates page. For a July start, aim to have applications in by around March 2027, and earlier for postgraduate coursework and competitive courses.",
+    "The mid-year intake usually starts in July or August, depending on the university. ANU publishes 15 May 2027 for standard international Semester 2 coursework applications; the University of Sydney publishes 29 May 2027, with standard classes starting 2 August. Course-specific deadlines and availability vary.",
+    "Use the table to compare published closing dates and recommended apply-by months. Aim to submit by March where feasible, or earlier if the course or scholarship requires it. A recommended date is planning guidance, not a university deadline or a guarantee that places remain.",
   ],
   decision: [
     "July (Semester 2) suits you if a February start would mean a rushed application or thin financial evidence, if you are finishing a qualification in late 2026 or early 2027, or if you missed the Semester 1 cut-off. The extra months are often the difference between a weak application and a strong one.",
@@ -191,24 +192,24 @@ const JULY_2027: IntakeHub = {
     },
     {
       when: "February to May 2027",
-      step: "Compare offers, accept, pay the deposit",
+      step: "Compare offers, accept and arrange OSHC",
       detail:
-        "Offers arrive on a rolling basis. Accepting and paying the tuition deposit triggers your Confirmation of Enrolment.",
+        "Read the offer conditions, pay any required deposit, obtain your CoE and arrange paid overseas student health cover (OSHC) for the proposed visa period before lodgement, unless exempt.",
     },
     {
       when: "March to May 2027",
       step: "Lodge your student visa (subclass 500)",
       detail:
-        "Lodge as soon as you hold the Confirmation of Enrolment. Which university you apply to sets how fast processing starts, and offshore refusal rates are elevated, so lodge early with complete evidence.",
+        "Lodge once you have your CoE, OSHC evidence (unless exempt), and required documents. Check offshore/onshore eligibility before applying. Under MD115, offshore processing priority depends on the provider and applicable category at lodgement, not simply the intake date.",
     },
     {
       when: "May to July 2027",
-      step: "Arrange OSHC, money, flights and housing",
+      step: "Plan travel, funds and housing",
       detail:
-        "Buy Overseas Student Health Cover for the full visa period, plan the transfer of funds, and book temporary accommodation for your first week or two.",
+        "Plan funds and temporary accommodation. Avoid non-refundable travel commitments until your visa is granted; confirm orientation dates with the provider.",
     },
     {
-      when: "July 2027",
+      when: "July to August 2027",
       step: "Semester 2 starts",
       detail:
         "Attend orientation, complete enrolment, and give your university a residential address within seven days of arriving, which is a student visa condition.",
@@ -216,26 +217,22 @@ const JULY_2027: IntakeHub = {
   ],
   whatChanged: [
     {
+      date: "25 December 2026",
+      note: "Updated the application timeline: arrange OSHC and required evidence before lodging, distinguish processing priority from approval, and check course-specific dates before relying on the table.",
+    },
+    {
       date: "3 September 2026",
       note: "Page published. Deadline rows in the table below carry their own last-checked date; this log tracks changes to the guidance around them.",
     },
     {
-      date: "February 2026",
-      note: "The offshore refusal rate for higher education student visa applications reached about 32.5 percent, the highest monthly level in roughly two decades. Build in more time and a stronger evidence file for a July 2027 lodgement.",
-    },
-    {
-      date: "January 2026",
-      note: "India, Nepal, Bangladesh, and Bhutan were moved to student-visa Evidence Level 3, the highest tier, meaning more documentation upfront and generally slower processing.",
-    },
-    {
       date: "14 November 2025",
-      note: "Ministerial Direction 115 replaced MD 111 and added a third processing tier for offshore student visas. The university you apply to now decides whether processing starts in weeks or months.",
+      note: "Ministerial Direction 115 introduced three offshore student visa processing priorities. Check your provider and applicable category at lodgement; priority is not an approval criterion.",
     },
   ],
   faq: [
     {
       q: "Can I still apply for the July 2027 intake?",
-      a: "Usually yes, if you are reading this before around March 2027. Universities that assess applications on a rolling basis keep taking them until a course fills. What you cannot recover is time: a July start needs the offer, the deposit, the Confirmation of Enrolment, and the student visa all done by around May or June 2027.",
+      a: "Many courses accept mid-year applications, but availability and deadlines vary. Check the specific course and apply well before its closing date to allow time for your offer, CoE, health cover and visa decision.",
     },
     {
       q: "Do all Australian courses have a July intake?",
@@ -247,19 +244,23 @@ const JULY_2027: IntakeHub = {
     },
     {
       q: "When should I lodge my student visa for a July 2027 start?",
-      a: "As soon as you hold the Confirmation of Enrolment, which usually means March to May 2027. Processing times vary with your country's evidence level and the university's processing tier under Ministerial Direction 115, so lodging early with complete evidence gives you the best chance of a decision before the semester starts.",
+      a: "Aim for March to May if your course, offer and documents allow. Lodge once you have your CoE, OSHC evidence unless exempt, and required documents. The timing of a decision is not guaranteed.",
     },
     {
       q: "Do Australian universities publish a firm July deadline?",
-      a: "A minority do. The University of Sydney and ANU, for example, publish a firm Semester 2 international closing date in May 2027. Most universities assess applications as they arrive and close individual courses once full, so the date shown for them is a recommended apply-by point.",
+      a: "Yes. ANU publishes 15 May 2027 and the University of Sydney 29 May 2027 for standard international coursework, subject to course-specific exceptions. A recommended apply-by month in our table is planning guidance only.",
     },
   ],
   sources: [
     "https://www.studyaustralia.gov.au/en/plan-your-studies/how-to-apply-to-study-in-australia",
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
-    "https://immi.homeaffairs.gov.au/what-we-do/migration-program-planning-levels/student-visa-processing",
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/visa-processing-priorities/student-visa",
+    "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+    "https://www.sydney.edu.au/study/applying/application-dates.html",
+    "https://study.anu.edu.au/apply/international-applications",
   ],
-  lastVerified: "2026-09-03",
+  publishedAt: "2026-09-03",
+  lastVerified: "2026-12-25",
 };
 
 export const INTAKE_HUBS: IntakeHub[] = [FEBRUARY_2027, JULY_2027];

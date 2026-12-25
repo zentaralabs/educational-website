@@ -278,17 +278,19 @@ export async function getRelatedProgramsBySubject(
 ): Promise<RelatedProgram[]> {
   const prefix = relatedTitlePrefix(programName);
   if (!prefix || degreeLevelId == null) return [];
-  const supabase = createPublicClient([`related-programs:${subjectSlug}`]);
+  // The same subject/degree/title pool can be used by every matching
+  // course instead of putting its unique database ID into the cache URL.
+  // Keep the normal public one-hour TTL and expire with publishes.
+  const supabase = createPublicClient([`related-programs:${subjectSlug}`, "programs:list", "universities:list"]);
   const query = supabase
     .from("programs")
     .select(
-      "slug, name, degree_level:degree_levels(name), subject:subjects!inner(slug), university:universities!inner(slug, name, status, country:countries!inner(is_launched))",
+      "id, slug, name, degree_level:degree_levels(name), subject:subjects!inner(slug), university:universities!inner(slug, name, status, country:countries!inner(is_launched))",
     )
     .eq("subject.slug", subjectSlug)
     .eq("status", "published")
     .eq("university.status", "published")
     .eq("university.country.is_launched", true)
-    .neq("id", excludeProgramId)
     // Only siblings that still have a page of their own (migration 0040).
     .eq("has_own_page", true)
     // Prefer siblings at the same study level (other master's, other
@@ -296,12 +298,18 @@ export async function getRelatedProgramsBySubject(
     .eq("degree_level_id", degreeLevelId)
     .ilike("name", `${prefix}%`)
     .not("name", "ilike", "%exit%only%");
-  const { data, error } = await query.order("name").limit(limit * 2);
+  // Fetch one extra row to preserve the existing candidate budget after
+  // excluding the current course. ID provides a stable tie-break for titles
+  // offered by multiple universities.
+  const { data, error } = await query.order("name").order("id").limit(limit * 2 + 1);
 
   if (error) throw error;
-  return ((data ?? []) as unknown as RelatedProgram[])
+  return ((data ?? []) as unknown as (RelatedProgram & { id: string })[])
+    .filter((candidate) => candidate.id !== excludeProgramId)
+    .slice(0, limit * 2)
     .filter((candidate) => isComparableCourseTitle(programName, candidate.name))
-    .slice(0, limit);
+    .slice(0, limit)
+    .map(({ slug, name, degree_level, university }) => ({ slug, name, degree_level, university }));
 }
 
 /**

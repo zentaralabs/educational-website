@@ -36,6 +36,21 @@ const PROG_SELECT =
   "subject:subjects!inner(id, slug, name), " +
   "university:universities!inner(slug, name, city, status, ielts_overall, country:countries!inner(is_launched))";
 
+type SubjectSummaryRow = {
+  tuition_international: number | null;
+  subject: { slug: string | null; name: string } | null;
+  university: { slug: string } | null;
+};
+
+// The subject index, search, quiz and sitemap need counts/minimum fees,
+// not the detailed program card payload. Keep the same inner joins and
+// filters as the detailed subject page, but avoid transferring unused
+// fields for thousands of programs.
+const SUMMARY_SELECT =
+  "tuition_international, degree_level:degree_levels!inner(name), " +
+  "subject:subjects!inner(slug, name), " +
+  "university:universities!inner(slug, status, country:countries!inner(is_launched))";
+
 /**
  * Excludes diploma/pathway programs so they never win a "cheapest"
  * comparison against real degrees (see memory:
@@ -47,16 +62,17 @@ const PROG_SELECT =
  * "Graduate Certificate" — that's a genuine postgraduate credential, not a
  * vocational one, and doesn't start with "certificate".
  */
-async function fetchProgramPages(
+async function fetchProgramPages<Row = ProgRow>(
   supabase: ReturnType<typeof createPublicClient>,
   scopeSlug?: string,
-): Promise<ProgRow[]> {
+  selection = PROG_SELECT,
+): Promise<Row[]> {
   const pageSize = 1000;
-  const rows: ProgRow[] = [];
+  const rows: Row[] = [];
   for (let from = 0; ; from += pageSize) {
     let query = supabase
       .from("programs")
-      .select(PROG_SELECT)
+      .select(selection)
       .eq("status", "published")
       .eq("university.status", "published")
       .eq("university.country.is_launched", true)
@@ -67,7 +83,7 @@ async function fetchProgramPages(
     if (scopeSlug) query = query.eq("subject.slug", scopeSlug);
     const { data, error } = await query.order("id").range(from, from + pageSize - 1);
     if (error) throw error;
-    rows.push(...((data ?? []) as unknown as ProgRow[]));
+    rows.push(...((data ?? []) as unknown as Row[]));
     if (!data || data.length < pageSize) break;
   }
   return rows;
@@ -75,8 +91,8 @@ async function fetchProgramPages(
 
 /** All subjects that have at least one published program in a launched country. */
 export async function listPublishedSubjects(): Promise<SubjectSummary[]> {
-  const supabase = createPublicClient(["programs:list"]);
-  const rows = await fetchProgramPages(supabase);
+  const supabase = createPublicClient(["programs:list", "universities:list"]);
+  const rows = await fetchProgramPages<SubjectSummaryRow>(supabase, undefined, SUMMARY_SELECT);
   const bySubject = new Map<
     string,
     { name: string; unis: Set<string>; fees: number[]; count: number }
@@ -140,7 +156,7 @@ export type SubjectDetail = {
 };
 
 export async function getSubjectBySlug(slug: string): Promise<SubjectDetail | null> {
-  const supabase = createPublicClient([`subject:${slug}`, "programs:list"]);
+  const supabase = createPublicClient([`subject:${slug}`, "programs:list", "universities:list"]);
   const rows = await fetchProgramPages(supabase, slug);
   if (rows.length === 0) return null;
 
