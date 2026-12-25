@@ -423,6 +423,14 @@ const client = new pg.Client({
 
 try {
   await client.connect();
+  // Legacy bootstrap only: never delete an existing catalogue of deadlines.
+  // New verified dates are maintained with targeted, reviewed migrations.
+  await client.query("begin");
+  await client.query("lock table deadlines in share row exclusive mode");
+  const populated = await client.query("select exists(select 1 from deadlines) as present");
+  if (populated.rows[0].present) {
+    throw new Error("Legacy deadline bootstrap refuses a populated table. Use a targeted verified update instead.");
+  }
 
   const wantedTypes = [
     "Semester 1",
@@ -464,15 +472,6 @@ try {
     where co.is_launched = true and u.status = 'published'
     order by u.slug
   `);
-
-  const del = await client.query(`
-    delete from deadlines
-    where university_id in (
-      select u.id from universities u join countries co on co.id = u.country_id
-      where co.is_launched = true
-    )
-  `);
-  console.log(`deleted ${del.rowCount} old AU deadline rows`);
 
   let inserted = 0;
   for (const u of unis) {
@@ -567,7 +566,9 @@ try {
   check.rows.forEach((r) =>
     console.log(`  ${r.name} / ${r.lvl} / ${r.dt}: ${r.count}`),
   );
+  await client.query("commit");
 } catch (e) {
+  await client.query("rollback").catch(() => {});
   console.error("ERR", e.message);
   process.exit(1);
 } finally {

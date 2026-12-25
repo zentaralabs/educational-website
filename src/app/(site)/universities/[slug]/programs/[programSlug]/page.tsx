@@ -26,6 +26,7 @@ import { filterOccupationsForProgram } from "@/lib/program-occupation-evidence";
 import { JsonLd } from "@/lib/json-ld";
 import { composeProgramTitle, pageMetadata } from "@/lib/page-metadata";
 import { parseCurriculum } from "@/lib/curriculum-parser";
+import { needsInternationalConfirmation, recognizableCricosCode } from "@/lib/course-registration";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -95,7 +96,10 @@ export async function generateMetadata({
   }
 
   const title = composeProgramTitle(program.name, program.university!.name, { year: SITE_YEAR });
-  const description = `${program.name} at ${program.university!.name}${program.university!.city ? ` in ${program.university!.city}` : ""}${program.subject?.name ? `, a ${program.subject.name} degree` : ""} for international students: tuition fees, entry requirements, English score and duration.`;
+  const internationalUnverified = needsInternationalConfirmation(program.university!.country?.code, program.tuition_international, program.cricos_code);
+  const description = internationalUnverified
+    ? `International entry and fees not confirmed. ${program.name} at ${program.university!.name}: check current course details and availability.`
+    : `${program.name} at ${program.university!.name}${program.university!.city ? ` in ${program.university!.city}` : ""}${program.subject?.name ? `, a ${program.subject.name} degree` : ""} for international students: tuition fees, entry requirements, English score and duration.`;
 
   return pageMetadata({
     title,
@@ -147,6 +151,11 @@ export default async function ProgramDetailPage({
     : [];
 
   const university = program.university!;
+  const internationalUnverified = needsInternationalConfirmation(university.country?.code, program.tuition_international, program.cricos_code);
+  const cricos = recognizableCricosCode(program.cricos_code);
+  const providerActionUrl = internationalUnverified
+    ? program.source_url ?? program.application_url ?? university.apply_url
+    : program.application_url ?? university.apply_url;
   const curriculumTerms = parseCurriculum(program.curriculum);
 
   const hasDescription = Boolean(program.description?.trim());
@@ -278,10 +287,11 @@ export default async function ProgramDetailPage({
             intakeDates={program.intake_dates}
             tuitionDomestic={program.tuition_domestic ?? university.tuition_domestic}
             tuitionDomesticFromUniversity={program.tuition_domestic == null && university.tuition_domestic != null}
-            tuitionInternationalFromUniversity={program.tuition_international == null && university.tuition_international != null}
+            internationalEntryUnverified={internationalUnverified}
+            tuitionInternationalFromUniversity={!internationalUnverified && program.tuition_international == null && university.tuition_international != null}
             hasCourseEnglishNote={hasCourseEnglishNote}
             tuitionDomesticIsCsp={program.tuition_domestic_is_csp ?? university.tuition_domestic_is_csp}
-            tuitionInternational={program.tuition_international ?? university.tuition_international}
+            tuitionInternational={internationalUnverified ? null : program.tuition_international ?? university.tuition_international}
             tuitionInternationalMax={program.tuition_international_max}
             applicationFee={university.application_fee}
             currency={program.currency ?? university.currency}
@@ -305,7 +315,7 @@ export default async function ProgramDetailPage({
       </section>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        {(program.application_url ?? university.apply_url) && (
+        {providerActionUrl && (
             <OutboundLink
               event="apply_click"
               eventParams={{
@@ -313,12 +323,12 @@ export default async function ProgramDetailPage({
                 program: program.name,
                 location: "program_page",
               }}
-              href={program.application_url ?? university.apply_url!}
+              href={providerActionUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 font-body text-sm font-medium text-paper shadow-md shadow-brand/25 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/15"
             >
-              Apply on provider site
+              {internationalUnverified ? "Check availability with provider" : "Apply on provider site"}
               <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </OutboundLink>
           )}
@@ -340,10 +350,9 @@ export default async function ProgramDetailPage({
           <h2 className="mb-4 font-display text-xl font-semibold text-ink">About this program</h2>
           <div className="mb-6 rounded-2xl border border-line bg-mist p-6 font-body text-sm leading-7 text-slate sm:p-7">
             <p className="text-ink">
-              This course is listed in the Commonwealth Register of Institutions and Courses for
-              Overseas Students (CRICOS
-              {program.cricos_code ? ` ${program.cricos_code}` : ""}), the official list of courses
-              Australian providers may offer to international students.
+              {cricos
+                ? <>Our catalogue records CRICOS course code {cricos}. Confirm current registration and intake with the <a className="underline" href="https://cricos.education.gov.au/">official CRICOS register</a> and provider.</>
+                : <>Current CRICOS registration has not been verified here. Confirm with the provider and the <a className="underline" href="https://cricos.education.gov.au/">official CRICOS register</a> before planning student visa study.</>}
             </p>
             <p className="mt-3">
               We have not published a full guide to this program yet. For the current course
@@ -589,7 +598,7 @@ async function DiscontinuedProgram({
           renamed since it was last on the{" "}
           <span className="text-slate">
             Commonwealth Register of Institutions and Courses for Overseas Students (CRICOS
-            {archived.cricos_code ? ` ${archived.cricos_code}` : ""})
+            {recognizableCricosCode(archived.cricos_code) ? ` ${recognizableCricosCode(archived.cricos_code)}` : ""})
           </span>
           .
         </p>

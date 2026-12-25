@@ -49,6 +49,7 @@ let archived;
 const route = load("src/app/(site)/universities/[slug]/programs/[programSlug]/page.tsx", {
   "@/lib/site-config": config,
   "@/lib/page-metadata": metadata,
+  "@/lib/course-registration": load("src/lib/course-registration.ts"),
   "@/lib/queries/public-programs": {
     getPublishedProgramBySlug: async () => current,
     getArchivedProgramBySlug: async () => archived,
@@ -65,6 +66,10 @@ assert.equal(result.openGraph.title, expected);
 assert.equal(result.twitter.title, expected);
 assert.equal(result.alternates.canonical, canonical);
 assert.deepEqual(result.robots, { index: true, follow: true });
+current = { ...current, university: {...current.university, country: {code:"AU"}}, tuition_international:null, cricos_code:"CRS1401163" };
+result = await route.generateMetadata({ params });
+assert.match(result.description, /International entry and fees not confirmed/);
+assert.doesNotMatch(result.description, /for international students:/);
 current = { ...current, seo_noindex: true };
 result = await route.generateMetadata({ params });
 assert.deepEqual(result.robots, { index: false, follow: true });
