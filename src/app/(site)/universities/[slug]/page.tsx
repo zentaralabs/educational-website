@@ -624,7 +624,7 @@ export default async function UniversityProfilePage({
 
           {programs.length > 0 && (
             <div id="programs" className="scroll-mt-24">
-              <ProgramsList programs={programs} universitySlug={university.slug} providerWebsite={university.website_url} />
+              <ProgramsList programs={programs} universitySlug={university.slug} providerWebsite={university.website_url} countryCode={university.country?.code} />
             </div>
           )}
 

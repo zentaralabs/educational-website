@@ -5,6 +5,7 @@ import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { CITY_COSTS } from "@/lib/cities";
 import { formatCurrency } from "@/lib/format";
+import { calculateStudyTuition } from "@/lib/study-budget";
 
 export type CalcUniversity = { slug: string; name: string; minTuition: number | null };
 
@@ -83,6 +84,7 @@ export function CostCalculator({
 
   const [uniSlug, setUniSlug] = useState("");
   const [tuition, setTuition] = useState(38_000);
+  const [wholeTuition, setWholeTuition] = useState("");
   const [citySlug, setCitySlug] = useState("melbourne");
   const [accom, setAccom] = useState<AccomKey>("shared");
   const [years, setYears] = useState(2);
@@ -103,6 +105,7 @@ export function CostCalculator({
 
   function onUniChange(slug: string) {
     setUniSlug(slug);
+    setWholeTuition("");
     const u = withTuition.find((x) => x.slug === slug);
     if (u?.minTuition != null) setTuition(u.minTuition);
   }
@@ -135,8 +138,9 @@ export function CostCalculator({
 
     const yearOne =
       Math.round(tuition) + annualLiving + oshcAnnual + oneOff;
-    const fullDegree =
-      Math.round(Math.round(tuition) * years) +
+    const studyTuition = calculateStudyTuition(tuition, years, wholeTuition);
+    const fullDegree = studyTuition.total == null ? null :
+      studyTuition.total +
       Math.round(annualLiving * years) +
       Math.round(oshcAnnual * years) +
       oneOff;
@@ -153,10 +157,11 @@ export function CostCalculator({
       oneOff,
       yearOne,
       fullDegree,
+      studyTuition,
       evidence,
       tuition: Math.round(tuition),
     };
-  }, [tuition, city, accom, years, visaFee, evidenceTravel, region]);
+  }, [tuition, wholeTuition, city, accom, years, visaFee, evidenceTravel, region]);
 
   return (
     <div className="flex flex-col gap-6" onChangeCapture={markUsed}>
@@ -170,10 +175,10 @@ export function CostCalculator({
             </div>
             <div className="pl-3">
               <p className="text-xs font-medium text-slate">Whole degree ({years}y)</p>
-              <p className="mt-1 break-words font-display text-xl font-semibold text-ink sm:text-2xl">{formatCurrency(result.fullDegree, "AUD")}</p>
+              <p className="mt-1 break-words font-display text-xl font-semibold text-ink sm:text-2xl">{result.fullDegree == null ? "Check tuition" : formatCurrency(result.fullDegree, "AUD")}</p>
             </div>
           </div>
-          <p className="mt-2 text-xs text-slate">Estimated in AUD, before fee increases. <a href="#cost-breakdown" className="font-medium text-brand underline">View breakdown ↓</a></p>
+          <p className="mt-2 text-xs text-slate">Estimated in AUD, before fee increases. {result.studyTuition.usedPublishedTotal ? "Uses your entered whole-course tuition." : result.studyTuition.total == null ? "Correct the whole-course amount below." : "Assumes the same tuition each year."} <a href="#cost-breakdown" className="font-medium text-brand underline">View breakdown ↓</a></p>
         </section>
       <div className="grid gap-3 rounded-xl border border-line bg-mist/50 p-4 sm:grid-cols-2 lg:col-start-1 lg:row-start-1">
         <h2 className="text-base font-semibold text-ink sm:col-span-2">Your study plan</h2>
@@ -195,7 +200,7 @@ export function CostCalculator({
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className={labelCls}>Tuition per year (A$)</span>
+          <span className={labelCls}>First-year tuition (A$)</span>
           <input
             type="number"
             min={0}
@@ -243,7 +248,10 @@ export function CostCalculator({
           <span className={labelCls}>Course length</span>
           <select
             value={years}
-            onChange={(e) => setYears(Number(e.target.value))}
+            onChange={(e) => {
+              setYears(Number(e.target.value));
+              setWholeTuition("");
+            }}
             className={selectCls}
           >
             {YEARS.map((y) => (
@@ -269,6 +277,17 @@ export function CostCalculator({
           </select>
         </label>
 
+        {years > 1 && (
+          <details className="rounded-lg border border-line bg-paper p-3 sm:col-span-2">
+            <summary className="cursor-pointer text-sm font-semibold text-ink">Different tuition in later years? <span className="font-normal text-slate">(optional)</span></summary>
+            <label className="mt-3 flex flex-col gap-1">
+              <span className={labelCls}>Whole-course tuition (A$)</span>
+              <input type="number" min={tuition} step="any" value={wholeTuition} placeholder="Enter provider's published total" onChange={(e) => setWholeTuition(e.target.value)} className={selectCls} aria-invalid={result.studyTuition.total == null} aria-describedby="whole-tuition-note" />
+            </label>
+            <p id="whole-tuition-note" className="mt-2 text-xs text-slate">Useful for packaged pathways and reduced placement fees. Leave blank to repeat the first-year fee for each year. First-year and visa funds estimates still use the first-year tuition.</p>
+            {result.studyTuition.total == null && <p role="alert" className="mt-2 text-xs font-medium text-ink">Enter a valid total at least as large as the first-year tuition.</p>}
+          </details>
+        )}
         <label className="flex flex-col gap-1 sm:col-span-2">
           <span className={labelCls}>Visa charge allowance (A$)</span>
           <input type="number" min={0} step={50} value={visaFee} onChange={(e) => setVisaFee(Math.max(0, Number(e.target.value) || 0))} className={selectCls} />

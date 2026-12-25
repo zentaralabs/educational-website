@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { PublicProgramRow } from "@/lib/queries/public-programs";
 import { formatTuitionRange } from "@/lib/format";
+import { needsInternationalConfirmation } from "@/lib/course-registration";
 
 function formatDuration(years: number | null): string | null {
   if (years == null || years <= 0) return null;
@@ -36,10 +37,12 @@ export function ProgramsList({
   programs,
   universitySlug,
   providerWebsite,
+  countryCode,
 }: {
   programs: PublicProgramRow[];
   universitySlug: string;
   providerWebsite?: string | null;
+  countryCode?: string | null;
 }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -103,6 +106,7 @@ export function ProgramsList({
               <p className="mt-0.5 truncate font-utility text-xs text-slate">
                 {[p.degree_level?.name, p.subject?.name].filter(Boolean).join(" · ")}
               </p>
+              {needsInternationalConfirmation(countryCode, p.tuition_international, p.cricos_code) && <p className="mt-1 text-xs text-slate">International entry not confirmed</p>}
             </div>
           );
           const facts = [

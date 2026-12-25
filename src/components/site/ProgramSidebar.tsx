@@ -50,6 +50,7 @@ export function ProgramSidebar({
   tuitionDomesticIsCsp,
   tuitionDomesticFromUniversity = false,
   tuitionInternationalFromUniversity = false,
+  internationalEntryUnverified = false,
   hasCourseEnglishNote = false,
   tuitionInternational,
   tuitionInternationalMax = null,
@@ -72,6 +73,7 @@ export function ProgramSidebar({
   tuitionDomesticIsCsp: boolean | null;
   tuitionDomesticFromUniversity?: boolean;
   tuitionInternationalFromUniversity?: boolean;
+  internationalEntryUnverified?: boolean;
   hasCourseEnglishNote?: boolean;
   tuitionInternational: number | null;
   tuitionInternationalMax?: number | null;
@@ -99,10 +101,11 @@ export function ProgramSidebar({
   const tuitionFromUniversity = showingDomestic ? tuitionDomesticFromUniversity : tuitionInternationalFromUniversity;
   const shortCourse = durationYears != null && durationYears > 0 && durationYears < 1;
   const suppressUniversityFee = shortCourse && tuitionFromUniversity;
-  const tuitionAmount = suppressUniversityFee ? null : primary;
+  const internationalNeedsCheck = !showingDomestic && internationalEntryUnverified;
+  const tuitionAmount = suppressUniversityFee || internationalNeedsCheck ? null : primary;
   const rangeMax = !showingDomestic && !tuitionFromUniversity ? tuitionInternationalMax : null;
   const isRange = tuitionAmount != null && rangeMax != null && rangeMax > tuitionAmount;
-  const tuitionLabel = suppressUniversityFee ? "Course tuition" : tuitionFromUniversity ? "University fee guide" : isRange ? "Indicative annual tuition range" : `Listed ${resolved} tuition`;
+  const tuitionLabel = internationalNeedsCheck || suppressUniversityFee ? "Course tuition" : tuitionFromUniversity ? "University fee guide" : isRange ? "Indicative annual tuition range" : `Listed ${resolved} tuition`;
 
   const ieltsSummary = showEnglish
     ? formatEnglishScore(ieltsOverall, ieltsListening, ieltsReading, ieltsWriting, ieltsSpeaking)
@@ -113,12 +116,18 @@ export function ProgramSidebar({
 
   return (
     <div className="space-y-4">
+      {internationalNeedsCheck && (
+        <div className="rounded-lg border border-line bg-paper px-3 py-3 text-sm text-ink">
+          <p className="font-semibold">International entry not confirmed</p>
+          <p className="mt-1 text-xs leading-relaxed text-slate">We have not verified a course-specific international fee or recognizable CRICOS number. Confirm this course is available for your student visa and intake with the provider before applying.</p>
+        </div>
+      )}
       <dl className="grid grid-cols-2 gap-2 sm:gap-3">
         <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
           <dt className="text-xs font-semibold text-slate">{tuitionLabel}</dt>
           <dd className="mt-1 break-words font-utility text-lg font-semibold text-status-open sm:text-xl">{formatTuitionRange(tuitionAmount, rangeMax, currency) ?? "Check provider"}</dd>
           {tuitionAmount != null && <p className="mt-1 text-xs text-slate">{isRange ? "Actual fees depend on subject choices" : "Per year · confirm current fee"}</p>}
-          {shortCourse && tuitionAmount == null && <p className="mt-1 text-xs text-slate">Check the program details for whole-course fees.</p>}
+          {shortCourse && tuitionAmount == null && !internationalNeedsCheck && <p className="mt-1 text-xs text-slate">Check the program details for whole-course fees.</p>}
         </div>
         <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
           <dt className="text-xs font-semibold text-slate">Duration</dt>
@@ -128,7 +137,7 @@ export function ProgramSidebar({
         <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
           <dt className="text-xs font-semibold text-slate">Listed intake</dt>
           <dd className="mt-1 break-words font-body text-sm font-semibold text-ink">{intakeDates?.trim() || "Check course availability"}</dd>
-          <p className="mt-1 text-xs text-slate">Not an application deadline</p>
+          <p className="mt-1 text-xs text-slate">{internationalNeedsCheck ? "International intake not confirmed" : "Not an application deadline"}</p>
         </div>
         <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
           <dt className="text-xs font-semibold text-slate">Provider application fee</dt>
