@@ -56,6 +56,16 @@ const ranged = sidebar({tuitionInternational: 55556, tuitionInternationalMax: 65
 assert.match(ranged, /55,556.*65,344/);
 assert.match(ranged, /Indicative annual tuition range/);
 assert.match(ranged, /Actual fees depend on subject choices/);
+const shortWithoutAnnual = sidebar({
+  durationYears: 0.7, tuitionInternational: 41900, tuitionInternationalFromUniversity: true,
+});
+assert.match(shortWithoutAnnual, /Check the program details for whole-course fees/);
+assert.doesNotMatch(shortWithoutAnnual, /41,900|University fee guide/);
+const standardWithGuide = sidebar({
+  durationYears: 3, tuitionInternational: 41900, tuitionInternationalFromUniversity: true,
+});
+assert.match(standardWithGuide, /41,900/);
+assert.match(standardWithGuide, /University fee guide/);
 const absent = sidebar({ hasCourseEnglishNote: false });
 assert.match(absent, /Course-specific numeric scores are not listed/);
 assert.doesNotMatch(absent, /IELTS \(university guide\)|PTE \(university guide\)|href="#admissions"/);
