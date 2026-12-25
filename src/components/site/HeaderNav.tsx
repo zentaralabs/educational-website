@@ -130,7 +130,7 @@ export function HeaderNav() {
       {NAV.map((item) => {
         if (isLink(item)) {
           return (
-            <Link
+            <Link prefetch={false}
               key={item.label}
               href={item.href}
               className={`hidden lg:block ${linkClass}`}
@@ -207,7 +207,7 @@ export function HeaderNav() {
         );
       })}
 
-      <Link
+      <Link prefetch={false}
         href="/search"
         onClick={close}
         aria-label="Search"
@@ -233,7 +233,7 @@ export function HeaderNav() {
       </button>
       <div id={`${menuId}-mobile`} hidden={openLabel !== "__mobile"} className="absolute inset-x-3 top-full mt-2 max-h-[65dvh] overflow-y-auto rounded-xl border border-line bg-paper p-3 shadow-xl lg:hidden">
         {NAV.map((item) => isLink(item) ? (
-          <Link key={item.href} href={item.href} onClick={close} className="block rounded-md px-3 py-3 text-sm font-semibold text-ink">{item.label}</Link>
+          <Link prefetch={false} key={item.href} href={item.href} onClick={close} className="block rounded-md px-3 py-3 text-sm font-semibold text-ink">{item.label}</Link>
         ) : (
           <details key={item.label} open={item.label === "Study"} className="border-b border-line last:border-b-0">
             <summary className="cursor-pointer px-3 py-3 font-body text-sm font-semibold text-ink">{item.label}</summary>

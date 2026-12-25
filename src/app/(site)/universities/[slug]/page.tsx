@@ -26,7 +26,7 @@ import { SYDNEY_DEADLINE_SLUG, SYDNEY_DEADLINE_YEAR } from "@/features/universit
 import { MELBOURNE_DEADLINE_ENTRY_YEAR, MELBOURNE_DEADLINE_SLUG } from "@/lib/deadline-detail";
 import { deadlineBadgeStatus, formatDeadlineDateLong } from "@/lib/deadline-status";
 import { formatCurrency, selectivityLabel } from "@/lib/format";
-import { getPublishedProgramsForUniversity } from "@/lib/queries/public-programs";
+import { getPublishedProgramsForUniversity, toPublicProgramListRow } from "@/lib/queries/public-programs";
 import {
   getPublishedDeadlinesForUniversity,
   getPublishedScholarshipsForUniversity,
@@ -624,7 +624,7 @@ export default async function UniversityProfilePage({
 
           {programs.length > 0 && (
             <div id="programs" className="scroll-mt-24">
-              <ProgramsList programs={programs} universitySlug={university.slug} providerWebsite={university.website_url} countryCode={university.country?.code} />
+              <ProgramsList programs={programs.map(toPublicProgramListRow)} universitySlug={university.slug} providerWebsite={university.website_url} countryCode={university.country?.code} />
             </div>
           )}
 

@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { joinWithAnd } from "@/lib/format";
-import { listPublicCountries } from "@/lib/queries/public-countries";
 
 const EXPLORE = [
   { label: "Universities", href: "/universities" },
@@ -44,9 +42,13 @@ const linkCls =
 const headingCls =
   "font-body text-xs font-semibold tracking-wider text-sun uppercase";
 
-export async function SiteFooter() {
-  const countries = await listPublicCountries();
-
+/**
+ * The flat public site is explicitly Australia-only (PROJECT_STATUS.md and
+ * site-config). Keep the shared footer independent of Supabase so static
+ * guides can render even when the database is unavailable. A future market
+ * launch needs its own route prefix and corresponding footer update.
+ */
+export function SiteFooter() {
   return (
     <footer className="site-footer mt-16 text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -55,19 +57,13 @@ export async function SiteFooter() {
             Where To Apply
           </p>
           <p className="mt-2 max-w-xs font-body text-sm text-white/75">
-            Independent information on study, skilled career pathways and visas in{" "}
-            {joinWithAnd(countries.map((c) => c.name))}.
+            Independent information on study, skilled career pathways and visas in Australia.
           </p>
           <p className="mt-3 font-body text-sm text-white/75">
             Browse by country:{" "}
-            {countries.map((c, i) => (
-              <span key={c.code}>
-                <Link href={countries.length > 1 ? `/deadlines?country=${c.code}` : "/deadlines"} className="underline underline-offset-2 text-white hover:text-sun">
-                  {c.name}
-                </Link>
-                {i < countries.length - 1 && ", "}
-              </span>
-            ))}
+            <Link prefetch={false} href="/deadlines" className="underline underline-offset-2 text-white hover:text-sun">
+              Australia
+            </Link>
           </p>
         </div>
 
@@ -76,7 +72,7 @@ export async function SiteFooter() {
           <ul className="mt-3 flex flex-col gap-2">
             {EXPLORE.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={linkCls}>
+                <Link prefetch={false} href={l.href} className={linkCls}>
                   {l.label}
                 </Link>
               </li>
@@ -89,7 +85,7 @@ export async function SiteFooter() {
           <ul className="mt-3 flex flex-col gap-2">
             {LEARN.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={linkCls}>
+                <Link prefetch={false} href={l.href} className={linkCls}>
                   {l.label}
                 </Link>
               </li>
@@ -102,7 +98,7 @@ export async function SiteFooter() {
           <ul className="mt-3 flex flex-col gap-2">
             {SITE.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={linkCls}>
+                <Link prefetch={false} href={l.href} className={linkCls}>
                   {l.label}
                 </Link>
               </li>

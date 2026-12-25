@@ -1,3 +1,4 @@
+import { standaloneUnconfirmed } from "@/lib/course-registration";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export type SubjectSummary = {
@@ -37,6 +38,7 @@ const PROG_SELECT =
   "university:universities!inner(slug, name, city, status, ielts_overall, country:countries!inner(is_launched))";
 
 type SubjectSummaryRow = {
+  id: string;
   tuition_international: number | null;
   subject: { slug: string | null; name: string } | null;
   university: { slug: string } | null;
@@ -47,7 +49,7 @@ type SubjectSummaryRow = {
 // filters as the detailed subject page, but avoid transferring unused
 // fields for thousands of programs.
 const SUMMARY_SELECT =
-  "tuition_international, degree_level:degree_levels!inner(name), " +
+  "id, tuition_international, degree_level:degree_levels!inner(name), " +
   "subject:subjects!inner(slug, name), " +
   "university:universities!inner(slug, status, country:countries!inner(is_launched))";
 
@@ -107,7 +109,7 @@ export async function listPublishedSubjects(): Promise<SubjectSummary[]> {
     };
     entry.count += 1;
     if (p.university?.slug) entry.unis.add(p.university.slug);
-    if (typeof p.tuition_international === "number" && p.tuition_international > 0)
+    if (!standaloneUnconfirmed(p.id) && typeof p.tuition_international === "number" && p.tuition_international > 0)
       entry.fees.push(p.tuition_international);
     bySubject.set(p.subject.slug, entry);
   }
@@ -166,11 +168,11 @@ export async function getSubjectBySlug(slug: string): Promise<SubjectDetail | nu
       slug: p.slug,
       name: p.name,
       degreeLevel: p.degree_level?.name ?? null,
-      durationYears: p.duration_years,
-      tuition: p.tuition_international,
-      tuitionMax: p.tuition_international_max,
+      durationYears: standaloneUnconfirmed(p.id) ? null : p.duration_years,
+      tuition: standaloneUnconfirmed(p.id) ? null : p.tuition_international,
+      tuitionMax: standaloneUnconfirmed(p.id) ? null : p.tuition_international_max,
       currency: p.currency ?? "AUD",
-      ielts: p.ielts_overall ?? null,
+      ielts: standaloneUnconfirmed(p.id) ? null : p.ielts_overall ?? null,
       universitySlug: p.university?.slug ?? "",
       universityName: p.university?.name ?? "",
       universityCity: p.university?.city ?? null,

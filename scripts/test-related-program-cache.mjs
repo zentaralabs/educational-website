@@ -9,6 +9,7 @@ const compile = (source) => ts.transpileModule(source, {
 const dataUrl = (text) => "data:text/javascript;base64," + Buffer.from(text).toString("base64");
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 const relatedUrl = dataUrl(compile(read("../src/features/universities/related-programs.ts")));
+const registrationUrl = dataUrl(compile(read("../src/lib/course-registration.ts")));
 const requests = [];
 const tags = [];
 let rows = [
@@ -28,7 +29,7 @@ globalThis.__relatedTestClient = (cacheTags) => {
     global: { fetch: async (input) => {
       const url = new URL(input);
       requests.push(url);
-      return new Response(JSON.stringify(rows.slice(0, Number(url.searchParams.get("limit")))), {
+      return new Response(JSON.stringify(rows.slice(0, url.searchParams.has("limit") ? Number(url.searchParams.get("limit")) : rows.length)), {
         status: 200, headers: { "Content-Type": "application/json" },
       });
     } },
@@ -37,8 +38,9 @@ globalThis.__relatedTestClient = (cacheTags) => {
 try {
   const querySource = read("../src/lib/queries/public-programs.ts")
     .replace('import { createPublicClient } from "@/lib/supabase/public";', "const createPublicClient = globalThis.__relatedTestClient;")
-    .replace('"@/features/universities/related-programs"', JSON.stringify(relatedUrl));
-  const { getRelatedProgramsBySubject: related } = await import(dataUrl(compile(querySource)));
+    .replace('"@/features/universities/related-programs"', JSON.stringify(relatedUrl))
+    .replace('"@/lib/course-registration"', JSON.stringify(registrationUrl));
+  const { getRelatedProgramsBySubject: related, getPublishedProgramsForUniversity: universityPrograms } = await import(dataUrl(compile(querySource)));
   const a = await related("nursing", "a", 1, "Bachelor of Nursing", 2);
   const b = await related("nursing", "b", 1, "Bachelor of Nursing", 2);
   assert.deepEqual(a.map((r) => r.slug), ["course-b", "course-c"]);
@@ -76,7 +78,22 @@ try {
     const actual = await related("nursing", id, 1, "Bachelor of Nursing", 2);
     assert.deepEqual(actual.map(r => r.slug), oldExpected, `Preserve candidate selection for ${id}`);
   }
-  console.log("Related-course cache URL reuse, visibility filters, self-exclusion and candidate budget passed.");
+  rows = [
+    { id: "22d4c0ec-3d11-4783-bfd1-26dc30b79279", slug: "unconfirmed", name: "Bachelor of Nursing" },
+    { id: "other", slug: "ordinary", name: "Bachelor of Nursing" },
+  ];
+  assert.deepEqual((await related("nursing", "not-published", 1, "Bachelor of Nursing", 2)).map(r => r.slug), ["ordinary"]);
+  rows = rows.map(r => ({ ...r, has_own_page: true, tuition_international: 39000, ielts_overall: 6.5, application_url: "https://example.invalid/apply", description: "fixture" }));
+  const list = await universityPrograms("fixture-university");
+  assert.equal(list.length, 2);
+  assert.equal(list[0].has_own_page, true);
+  assert.equal(list[0].tuition_international, null);
+  assert.equal(list[0].ielts_overall, null);
+  assert.equal(Object.hasOwn(list[0], "application_url"), false);
+  assert.equal(Object.hasOwn(list[1], "application_url"), false);
+  assert.equal(list[1].tuition_international, 39000);
+  assert.equal(list[1].ielts_overall, 6.5);
+  console.log("Related-course cache URL reuse, visibility filters, self-exclusion, candidate budget and exact availability guard passed.");
 } finally {
   delete globalThis.__relatedTestClient;
 }

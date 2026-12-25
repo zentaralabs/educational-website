@@ -1,3 +1,4 @@
+import { standaloneUnconfirmed } from "@/lib/course-registration";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isComparableCourseTitle, relatedTitlePrefix } from "@/features/universities/related-programs";
 
@@ -77,6 +78,28 @@ export type PublicProgramRow = {
   subject: { slug: string; name: string } | null;
 };
 
+/** Only fields rendered/used by the university course-list client. Keep the
+ * full detail type independent; admissions text and English subscores should
+ * never be serialized merely to browse course names. */
+export type PublicProgramListRow = Pick<PublicProgramRow,
+  "id" | "slug" | "name" | "duration_years" | "tuition_international" |
+  "tuition_international_max" | "currency" | "source_url" | "cricos_code" |
+  "has_own_page" | "blurb" | "degree_level" | "subject"
+>;
+
+type UniversityProgramSummaryRow = PublicProgramListRow & Pick<PublicProgramRow, "ielts_overall">;
+
+/** Explicit DTO boundary: IELTS is server-only for university deadline summaries. */
+export function toPublicProgramListRow(row: UniversityProgramSummaryRow): PublicProgramListRow {
+  return {
+    id: row.id, slug: row.slug, name: row.name, duration_years: row.duration_years,
+    tuition_international: row.tuition_international, tuition_international_max: row.tuition_international_max,
+    currency: row.currency, source_url: row.source_url, cricos_code: row.cricos_code,
+    has_own_page: row.has_own_page, blurb: row.blurb,
+    degree_level: row.degree_level, subject: row.subject,
+  };
+}
+
 /** First one or two sentences of a description, capped, for the course-list rows. */
 export function makeBlurb(description: string | null | undefined, max = 220): string | null {
   const text = (description ?? "").replace(/\s+/g, " ").trim();
@@ -96,12 +119,12 @@ export function makeBlurb(description: string | null | undefined, max = 220): st
 
 export async function getPublishedProgramsForUniversity(
   universityId: string,
-): Promise<PublicProgramRow[]> {
+): Promise<UniversityProgramSummaryRow[]> {
   const supabase = createPublicClient(["programs:list"]);
   const { data, error } = await supabase
     .from("programs")
     .select(
-      "id, slug, name, duration_years, tuition_international, tuition_international_max, tuition_domestic, tuition_domestic_is_csp, currency, application_url, admission_requirements, english_requirements, ielts_overall, ielts_listening, ielts_reading, ielts_writing, ielts_speaking, pte_overall, pte_listening, pte_reading, pte_writing, pte_speaking, last_verified_at, source_url, cricos_code, has_own_page, description, degree_level:degree_levels(name), subject:subjects(slug, name)",
+      "id, slug, name, duration_years, tuition_international, tuition_international_max, currency, ielts_overall, source_url, cricos_code, has_own_page, description, degree_level:degree_levels(name), subject:subjects(slug, name)",
     )
     .eq("university_id", universityId)
     .eq("status", "published")
@@ -109,8 +132,20 @@ export async function getPublishedProgramsForUniversity(
 
   if (error) throw error;
   // Keep only a short blurb for merged rows; never ship full descriptions here.
-  return ((data ?? []) as unknown as (PublicProgramRow & { description: string | null })[]).map(
-    ({ description, ...row }) => ({ ...row, blurb: row.has_own_page ? null : makeBlurb(description) }),
+  return ((data ?? []) as unknown as (UniversityProgramSummaryRow & { description: string | null })[]).map(
+    ({ description, ...row }) => {
+      const listRow = toPublicProgramListRow({
+        ...row, blurb: row.has_own_page ? null : makeBlurb(description),
+      });
+      return standaloneUnconfirmed(row.id)
+        ? {
+            ...listRow,
+            duration_years: null,
+            tuition_international: null, tuition_international_max: null,
+            ielts_overall: null, source_url: null, blurb: null,
+          }
+        : { ...listRow, ielts_overall: row.ielts_overall };
+    },
   );
 }
 
@@ -308,6 +343,7 @@ export async function getRelatedProgramsBySubject(
     .filter((candidate) => candidate.id !== excludeProgramId)
     .slice(0, limit * 2)
     .filter((candidate) => isComparableCourseTitle(programName, candidate.name))
+    .filter((candidate) => !standaloneUnconfirmed(candidate.id))
     .slice(0, limit)
     .map(({ slug, name, degree_level, university }) => ({ slug, name, degree_level, university }));
 }
