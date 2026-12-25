@@ -92,13 +92,17 @@ export function ProgramSidebar({
   const showEnglish = resolved !== "domestic";
 
   const primary = resolved === "domestic" ? tuitionDomestic : tuitionInternational;
-  // Do not silently show the opposite student type's fee.
-  const tuitionAmount = primary;
+  // A whole-program fee for a course shorter than one year is not an
+  // annual fee. Do not substitute the university-wide annual guide when
+  // there is no comparable course-specific annual amount.
   const showingDomestic = resolved === "domestic";
   const tuitionFromUniversity = showingDomestic ? tuitionDomesticFromUniversity : tuitionInternationalFromUniversity;
+  const shortCourse = durationYears != null && durationYears > 0 && durationYears < 1;
+  const suppressUniversityFee = shortCourse && tuitionFromUniversity;
+  const tuitionAmount = suppressUniversityFee ? null : primary;
   const rangeMax = !showingDomestic && !tuitionFromUniversity ? tuitionInternationalMax : null;
   const isRange = tuitionAmount != null && rangeMax != null && rangeMax > tuitionAmount;
-  const tuitionLabel = tuitionFromUniversity ? "University fee guide" : isRange ? "Indicative annual tuition range" : `Listed ${resolved} tuition`;
+  const tuitionLabel = suppressUniversityFee ? "Course tuition" : tuitionFromUniversity ? "University fee guide" : isRange ? "Indicative annual tuition range" : `Listed ${resolved} tuition`;
 
   const ieltsSummary = showEnglish
     ? formatEnglishScore(ieltsOverall, ieltsListening, ieltsReading, ieltsWriting, ieltsSpeaking)
@@ -114,6 +118,7 @@ export function ProgramSidebar({
           <dt className="text-xs font-semibold text-slate">{tuitionLabel}</dt>
           <dd className="mt-1 break-words font-utility text-lg font-semibold text-status-open sm:text-xl">{formatTuitionRange(tuitionAmount, rangeMax, currency) ?? "Check provider"}</dd>
           {tuitionAmount != null && <p className="mt-1 text-xs text-slate">{isRange ? "Actual fees depend on subject choices" : "Per year · confirm current fee"}</p>}
+          {shortCourse && tuitionAmount == null && <p className="mt-1 text-xs text-slate">Check the program details for whole-course fees.</p>}
         </div>
         <div className="min-w-0 rounded-lg border border-line bg-paper p-3">
           <dt className="text-xs font-semibold text-slate">Duration</dt>
