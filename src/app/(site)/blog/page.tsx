@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { BlogCard } from "@/components/site/BlogCard";
 import { BlogIndexSearch } from "@/components/site/BlogIndexSearch";
+import { EditorialTeamNote } from "@/components/site/EditorialTeamNote";
 import { RssIcon } from "@/components/site/icons";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { itemListJsonLd } from "@/lib/itemlist-jsonld";
@@ -114,6 +115,8 @@ export default async function BlogIndexPage({
         RSS feed
       </a>
 
+      <EditorialTeamNote variant="listing" />
+
       <BlogIndexSearch posts={allPosts}>
       {tags.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-2">
@@ -182,6 +185,7 @@ export default async function BlogIndexPage({
                 excerpt={featured.excerpt}
                 tags={featured.tags}
                 date={featured.published_at}
+                lastChecked={featured.last_verified_at}
                 author={featured.author?.name}
                 readingMinutes={readingMinutesFromWords(featured.word_count)}
                 featured
@@ -195,6 +199,7 @@ export default async function BlogIndexPage({
                 excerpt={p.excerpt}
                 tags={p.tags}
                 date={p.published_at}
+                lastChecked={p.last_verified_at}
                 author={p.author?.name}
                 readingMinutes={readingMinutesFromWords(p.word_count)}
               />

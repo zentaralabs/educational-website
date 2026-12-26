@@ -8,6 +8,8 @@
  * generic "how to apply" material, which lives in /guides and /visas.
  */
 
+import { studentVisaBudgetAnswer, STUDENT_VISA_CHARGES_SOURCE } from "@/lib/student-visa-charges";
+
 export type OriginCountry = {
   slug: string;
   /** ISO 3166-1 alpha-2 code, for the flag emoji. */
@@ -471,7 +473,7 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       },
       {
         q: "How much does it cost to study in Australia from Vietnam?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("VN"),
       },
       {
         q: "Can I get PR in Australia after studying from Vietnam?",
@@ -706,7 +708,7 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       },
       {
         q: "How much does it cost to study in Australia from Indonesia?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("ID"),
       },
       {
         q: "Can I use an LPDP scholarship to study in Australia?",
@@ -785,7 +787,7 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       },
       {
         q: "How much does it cost to study in Australia from the Philippines?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("PH"),
       },
       {
         q: "Can I work as a nurse in Australia after studying from the Philippines?",
@@ -870,7 +872,7 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       },
       {
         q: "How much does it cost to study in Australia from Thailand?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("TH"),
       },
       {
         q: "Can I get PR in Australia after studying from Thailand?",
@@ -941,7 +943,7 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       },
       {
         q: "How much does it cost to study in Australia from Cambodia?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("KH"),
       },
       {
         q: "Can a scholarship fund study in Australia from Cambodia?",
@@ -1041,7 +1043,7 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       },
       {
         q: "How much does it cost to study in Australia from Malaysia?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("MY"),
       },
       {
         q: "Can I get PR in Australia after studying from Malaysia?",
@@ -1132,28 +1134,32 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     demonym: "Myanmar",
     currency: "MMK",
     intro: [
-      "Students from Myanmar can study at any Australian university. A first year costs roughly AUD 40,000 to 75,000 all in, and the visa is the subclass 500. Since the 2021 military takeover, banking restrictions and document access have made applications from Myanmar harder to put together, and visa scrutiny is high.",
-      "The parts specific to Myanmar are proving a source of funds through a banking system under sanctions and capital controls, getting academic documents certified, and a Genuine Student statement that case officers will read closely.",
+      "Planning university study from Myanmar requires checking the institution's recognition of your school or degree certificates, preparing evidence of genuinely accessible study funds, and allowing time for lawful overseas payments.",
+      "Some institutions accept applicants directly from eligible school qualifications; others assess an approved foundation pathway or additional tertiary study. Check the exact course, fee and intake before committing.",
     ],
     applying: [
-      "Apply through the university's international portal or an authorised agent. Agents are widely used, and many applicants are already outside Myanmar, in Thailand or Singapore, when they apply.",
-      "Have certified copies of your matriculation result and any degree transcripts ready, with certified English translations. Verification through the awarding institution can be slow, so start early.",
-      "Most universities run February and July intakes and assess on a rolling basis. Apply three to four months ahead. Use the universities directory and the deadline calendar.",
+      "Ask the university whether you can apply directly or should use an authorised agent. Gather your matriculation certificate, year of completion, transcripts and degree certificates. If originals cannot be obtained, ask admissions what alternative evidence it can assess; do not assume an exception.",
+      "Translate non-English visa documents into English. Home Affairs requires the translator's NAATI practitioner number for translations inside Australia, or the translator's name, address, phone number and qualifications for translations outside Australia. Universities may have separate certification requirements.",
+      "Verify the exact course intake and closing date. Apply before the deadline with time for admission, payments, Confirmation of Enrolment (CoE) and visa processing. Do not assume every course has a mid-year intake.",
     ],
     visaNote: [
-      "Home Affairs does not publish an evidence level for Myanmar, and in practice applications face close scrutiny. Use the Document Checklist Tool for your chosen provider. Be ready to show a clearly documented source of funds, a valid English test result, and a detailed Genuine Student statement.",
-      "The hardest part is usually financial evidence. International sanctions and Myanmar's capital controls make ordinary bank transfers difficult, so many applicants rely on funds already held abroad, family overseas, or a scholarship. Whatever the source, it needs a clean paper trail.",
+      "The document requirements depend on your passport country and provider. Check the Department of Home Affairs Document Checklist Tool and ImmiAccount before lodging. Supply required English and financial evidence when requested at lodgement; the Department may request additional evidence during processing.",
+      "For the Genuine Student requirement, answer the application questions in English, up to 150 words per response. Explain your circumstances, choice of course and provider, and how the course benefits your plans. Use genuine supporting documents rather than a copied visa statement.",
+      "Financial evidence must show genuine access to funds. If someone else provides support, document the relationship, identity and financial support where applicable. A single balance certificate does not demonstrate how savings accumulated. For a loan or scholarship, retain the evidence of the funding terms and genuine access.",
+      "Australia's Myanmar sanctions target designated persons and entities; they are not a blanket prohibition on ordinary education payments. Myanmar's foreign exchange controls and differing exchange rates can affect payments. Ask an authorised bank and the university payments team to confirm a lawful payment method, exchange rate, documentation, approval and timing. Keep payment receipts and source-of-funds records. If a lawful arrangement is unavailable, discuss deferring or other approved arrangements with the university.",
     ],
     credentials: [
-      "For undergraduate entry, universities take the Myanmar matriculation examination, usually with a foundation year. A Myanmar bachelor's degree is often three years and may be treated as needing a bridging qualification for direct master's entry; a four-year or honours degree maps more cleanly.",
-      "Ask each university how it reads your qualification and whether it counts your degree as three or four years.",
-      "English is shown with IELTS, PTE, or TOEFL. Most universities want 6.5 overall for a master's, and the student visa has its own lower floor. Confirm both.",
+      "University requirements differ. UniSC's general undergraduate table lists the Myanmar Intermediate Certificate or Matriculation (Basic Education High School Examination) with a minimum grade of 80 in final-year results. The University of Wollongong lists 85% overall for two-session Foundation Studies in its Myanmar matriculation row, rather than direct bachelor entry from that qualification. These are provider-specific examples, not admission guarantees.",
+      "A Myanmar bachelor degree is assessed by the intended master's provider. Do not infer Australian equivalence solely from a three- or four-year duration. Check the recognised qualification, marks, relevant subject background, and any additional entry or pathway requirements.",
+      "University English requirements and visa English requirements are separate. Check the specific course and the current Home Affairs rules for accepted tests, scores and exemptions.",
     ],
     scholarships: {
       intro:
-        "Australia Awards Scholarships fund Myanmar citizens for full-time postgraduate study in Australia, and from 2026 that program is topped up by the Mekong-Australia Partnership (MAP) stream with additional Master's places in fields like public health, governance, and economic development. Because the scholarship pays tuition and living costs directly, it also sidesteps the fund-transfer difficulty described above. This runs separately from the general international scholarships Australian universities offer directly (see the scholarships hub).",
+        "Australia Awards Myanmar applications for study commencing in 2027 have closed. For master's study commencing in 2028, the next round is scheduled to open 1 February 2027 at 10am AEDT (5:30am Myanmar time) and close 28 April 2027 at 2pm AEST (10:30am Myanmar time). Benefits include full tuition, return airfares, a contribution to living expenses and medical insurance. Detailed application documentation will be available during the application period. Additional Mekong-Australia Partnership (MAP) master's scholarships cover priority areas such as water security, climate resilience, social inclusion, countering transnational crime and economic resilience. Australia Awards recipients must leave Australia for at least two years after completing the scholarship.",
       items: [
-        { name: "Australia Awards Scholarships (Myanmar)", href: "https://australiaawardsmyanmar.org/scholarships/" },
+        { name: "2028 Australia Awards Myanmar application dates and conditions", href: "https://www.australiaawardsmyanmar.org/get-ready-to-apply/" },
+        { name: "Australia Awards Myanmar scholarship information", href: "https://www.australiaawardsmyanmar.org/scholarships/" },
+        { name: "Mekong-Australia Partnership scholarships", href: "https://www.dfat.gov.au/people-to-people/australia-awards/mekong-australia-partnership" },
       ],
     },
     popularFields: [
@@ -1165,32 +1171,56 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     ],
     faq: [
       {
-        q: "What is Myanmar's assessment level for the Australian student visa?",
-        a: "Home Affairs does not publish evidence levels by country, and applications from Myanmar face close scrutiny in practice. Use the Document Checklist Tool when you apply, and prepare a clearly documented source of funds and a detailed Genuine Student statement.",
+        q: "What documents does an applicant from Myanmar need for the Australian student visa?",
+        a: "Use the official Document Checklist Tool for your passport country and education provider. Recheck the document list in ImmiAccount and provide the requested documents at lodgement; the Department may request more evidence during processing. The checklist does not establish an individual's chance of approval.",
       },
       {
         q: "How do I prove funds from Myanmar?",
-        a: "It is the main hurdle. Sanctions and capital controls make normal transfers hard, so many applicants use funds already held abroad, an overseas family member, or a scholarship. Home Affairs wants a clean, documented trail whichever route you use.",
+        a: "Show genuine access to funds and document the source, accumulation and support arrangements. If someone provides funds, include evidence of the relationship and their identity. Confirm a lawful transfer method and exchange rate through an authorised bank and the university before paying. Do not treat a single balance certificate as proof of how the money accumulated.",
       },
       {
         q: "How much does it cost to study in Australia from Myanmar?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("MM"),
+      },
+      {
+        q: "How much money should I show for a student visa?",
+        a: "For one offshore student applying from Myanmar under the funds method, an illustrative first-year tuition amount of AUD 35,000 plus AUD 29,710 for 12 months of student living costs and AUD 2,000 for travel equals AUD 66,710 before deducting documented tuition already paid. Use your actual course and circumstances. This is an example of financial evidence, not your real living budget or a guarantee of visa approval.",
       },
       {
         q: "Is a Myanmar bachelor's degree accepted in Australia?",
-        a: "It depends on length. A three-year degree is often treated as needing a bridging qualification for direct master's entry; a four-year or honours degree maps more cleanly. Ask the admissions team.",
+        a: "It depends on the institution, qualification and course requirements. Ask the admissions team to assess your completed degree, transcript, marks and any subject prerequisites. A three-year or four-year duration alone does not establish equivalence or whether bridging study is needed.",
+      },
+      {
+        q: "When is the next Australia Awards Myanmar scholarship round?",
+        a: "Applications for master's study commencing in 2028 are scheduled to open 1 February 2027, 10am AEDT (5:30am Myanmar time), and close 28 April 2027, 2pm AEST (10:30am Myanmar time). Check Australia Awards Myanmar for current eligibility and application documents. The round for study commencing in 2027 is closed.",
+      },
+      {
+        q: "What English score does Australia Awards Myanmar require?",
+        a: "The programme says a valid English score is not required at initial application, but shortlisted applicants must meet their nominated university's English requirement before interview. Before mobilisation the scholarship policy requires at least IELTS Academic 6.5 overall with each band at least 6.0, or an equivalent accepted test result. Check the 2028 application guidance for full requirements.",
       },
       {
         q: "Can I get PR in Australia after studying from Myanmar?",
-        a: "It is a common pathway, not automatic. After graduating, most students move to a Temporary Graduate visa (subclass 485), gain skilled work experience, and then apply for a points-tested visa. Your occupation and points decide the outcome.",
+        a: "Eligible graduates may apply for subclass 485 if they meet the applicable age, qualification, study, English and other requirements. A graduate visa does not guarantee a skilled visa or permanent residence. Australia Awards recipients must leave Australia for at least two years after the scholarship; check award and visa conditions.",
       },
     ],
     sources: [
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
-      "https://www.studyaustralia.gov.au/",
-      "https://australiaawardsmyanmar.org/scholarships/",
+      "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+      "https://immi.homeaffairs.gov.au/check-twice-submit-once/student-visa",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement",
+      "https://www.legislation.gov.au/F2019L01366/latest/details",
+      STUDENT_VISA_CHARGES_SOURCE,
+      "https://www.dfat.gov.au/international-relations/security/sanctions/sanctions-regimes/myanmar-sanctions-framework",
+      "https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf#page=13",
+      "https://www.unisc.edu.au/international/how-to-apply/check-entry-requirements/undergraduate-program-admission-requirements",
+      "https://www.uow.edu.au/study/international/representatives/international-entry-requirements/",
+      "https://study.unimelb.edu.au/how-to-apply/graduate-coursework-study/international-applications/entry-requirements",
+      "https://www.australiaawardsmyanmar.org/get-ready-to-apply/",
+      "https://www.australiaawardsmyanmar.org/scholarships/",
+      "https://www.dfat.gov.au/people-to-people/australia-awards/mekong-australia-partnership",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
     ],
-    lastVerified: "2026-09-13",
+    lastVerified: "2026-12-25",
   },
 
   mongolia: {

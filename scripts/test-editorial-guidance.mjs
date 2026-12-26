@@ -7,7 +7,10 @@ function load(file) {
   const exports = {};
   vm.runInNewContext(ts.transpileModule(readFileSync(file, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
-  }).outputText, { exports });
+  }).outputText, { exports, require: (specifier) => {
+    if (specifier === "@/lib/student-visa-charges") return load("src/lib/student-visa-charges.ts");
+    throw new Error(`Unexpected dependency ${specifier}`);
+  } });
   return exports;
 }
 const { APPLY_GUIDES } = load("src/lib/apply-guides.ts");

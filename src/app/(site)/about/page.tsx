@@ -13,36 +13,35 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <LegalPage title="About Where To Apply" updated="August 20, 2026">
+    <LegalPage title="About Where To Apply" updated="December 26, 2026">
       <JsonLd data={breadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "About" }])} />
       <p>
         Where To Apply exists because application deadlines, requirements,
         and costs for studying abroad are scattered across hundreds of
         university websites, each formatted differently and each easy to
         miss a change on. We aggregate that information into one place,
-        structured and kept current, so applicants and families can plan
+        structured and updated as sources are checked, so applicants and families can plan
         without hunting through a dozen admissions portals.
       </p>
 
       <h2>Who runs this site</h2>
       <p>
-        Where To Apply is written and maintained by Roman Lama, working from
+        Where To Apply is maintained by Roman Lama, working from
         Nepal. It is an independent project, not a migration agency or an
         education agent, and it does not place students or take placement
         commissions from any university. It began as a way to keep track of the
         deadline, cost, and requirement details that are scattered across dozens
-        of university and government pages, and it is kept current the same way:
-        by checking each figure against its official source.
+        of university and government pages, and we prioritise checking important figures against official sources.
       </p>
 
       <h2>How we fact-check</h2>
       <p>
-        Every deadline, tuition figure, and admissions requirement on this
-        site is sourced from an official university page, application
-        platform, or government source at the time it was verified. We link
-        that source and show a &ldquo;last verified&rdquo; date on every
-        fact-bearing page. Nothing is generated without a human checking it
-        against the original source first. Our{" "}
+        We prioritise official university, application-platform and government
+        sources for deadlines, tuition and entry requirements. Where available,
+        we show source links and verification dates so you can check the
+        original information. Our broader course catalogue includes indicative
+        records that have not all been individually verified; confirm details
+        with the provider before relying on them. Our{" "}
         <a href="/editorial-policy">editorial policy</a> has the full process,
         the <a href="/methodology">methodology page</a> covers the dataset and
         its sources, and the <a href="/disclaimer">disclaimer</a> covers what
@@ -51,20 +50,20 @@ export default function AboutPage() {
 
       <h2>Narrative content</h2>
       <p>
-        Guides and university write-ups are drafted with AI assistance and
-        then substantively rewritten and fact-checked by a human editor
-        before publishing, not lightly proofread. Real bylines are on every
-        guide and university profile so you know who stands behind it.
+        We use AI-assisted research, drafting and editing. Our editorial
+        process prioritises primary-source checks, practical comparisons and
+        clear explanations of uncertainty. AI-assisted text is not presented as
+        firsthand experience or professional advice.
       </p>
 
       <h2>How this site is funded</h2>
       <p>
-        Where To Apply is supported by display advertising and, in some
-        cases, affiliate or referral relationships with scholarship and
-        financial-aid providers. Editorial content is not influenced by
-        those relationships. A scholarship or program appearing on this
-        site is not an endorsement, and inclusion criteria are the same
-        whether or not a relationship exists.
+        Where To Apply is seeking sustainable funding, including Google
+        AdSense approval. We are not currently serving display ads. If we
+        introduce advertising or referral links, we will disclose them where
+        applicable. Paid relationships must not determine which universities,
+        scholarships or programmes are included, described or ranked.
+        Listing a provider or programme is not an endorsement.
       </p>
     </LegalPage>
   );

@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { ArrowUpRightIcon } from "@/components/site/icons";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { SITE_URL, SITE_YEAR } from "@/lib/site-config";
-import { formatCurrency } from "@/lib/format";
+import { StudyMigrationCaution } from "@/components/site/StudyMigrationCaution";
 import {
   getSubjectBySlug,
   listPublishedSubjects,
@@ -37,11 +37,7 @@ export async function generateMetadata({
     `Cost & Entry ${SITE_YEAR}`,
     `${SITE_YEAR}`,
   ]);
-  const feeBit =
-    subject.minTuition != null
-      ? ` Tuition from ${formatCurrency(subject.minTuition, "AUD")}/year across ${subject.universities.length} universities.`
-      : "";
-  const description = `${subject.programs.length} ${subject.name} programs for international students at Australian universities.${feeBit} Entry requirements, costs, and the pathway to permanent residence.`;
+  const description = `${subject.programs.length} catalogued ${subject.name} programs across ${subject.universities.length} Australian institutions. Explore listed tuition (fee period may vary), entry requirements and career considerations.`;
   return pageMetadata({
     title,
     description,
@@ -68,8 +64,8 @@ export default async function SubjectPage({
 
   const content = SUBJECT_CONTENT[slug];
   const intro = content?.intro ?? [
-    `Australian universities offer ${subject.programs.length} ${subject.name} programs to international students, taught at ${subject.universities.length} universities across the country.`,
-    `Tuition ranges from ${subject.minTuition != null ? formatCurrency(subject.minTuition, "AUD") : "the mid AUD 20,000s"} to ${subject.maxTuition != null ? formatCurrency(subject.maxTuition, "AUD") : "over AUD 45,000"} a year, with the Group of Eight universities at the top of that range and regional and newer universities at the bottom.`,
+    `Our catalogue includes ${subject.programs.length} ${subject.name} programs across ${subject.universities.length} Australian institutions. Check individual course details and current international availability before applying.`,
+    "Listed tuition amounts can use different fee periods. Confirm the fee basis, current tuition and entry requirements with each provider before comparing the costs of your options.",
   ];
 
   const uniName = new Map(subject.universities.map((u) => [u.slug, u.name]));
@@ -99,7 +95,7 @@ export default async function SubjectPage({
         item: {
           "@type": "Course",
           name: `${subject.name} at ${u.name}`,
-          description: `${subject.name} degrees for international students at ${u.name}, Australia.`,
+          description: `Catalogued ${subject.name} programs at ${u.name}, Australia.`,
           url: `${SITE_URL}/universities/${u.slug}`,
           provider: {
             "@type": "CollegeOrUniversity",
@@ -141,7 +137,7 @@ export default async function SubjectPage({
         </h1>
       </div>
 
-      <dl className="mt-8 grid grid-cols-3 gap-3 sm:max-w-2xl">
+      <dl className="mt-8 grid grid-cols-2 gap-3 sm:max-w-md">
         <div className="rounded-xl border border-line bg-mist px-4 py-3">
           <dt className="font-utility text-xs font-semibold tracking-wide text-slate uppercase">
             Programs
@@ -156,16 +152,6 @@ export default async function SubjectPage({
           </dt>
           <dd className="mt-1 font-display text-xl font-semibold text-ink">
             {subject.universities.length}
-          </dd>
-        </div>
-        <div className="rounded-xl border border-line bg-mist px-4 py-3">
-          <dt className="font-utility text-xs font-semibold tracking-wide text-slate uppercase">
-            Tuition from
-          </dt>
-          <dd className="mt-1 font-display text-xl font-semibold text-status-open">
-            {subject.minTuition != null
-              ? formatCurrency(subject.minTuition, "AUD")
-              : "varies"}
           </dd>
         </div>
       </dl>
@@ -192,12 +178,12 @@ export default async function SubjectPage({
         )}
       </div>
 
-      {content?.careers && (
-        <p className="mt-6 max-w-2xl rounded-xl border border-status-open/25 bg-status-open/5 p-5 font-body text-sm text-ink">
-          <span className="font-semibold">Migration angle. </span>
-          {content.careers}
-        </p>
-      )}
+      <div className="mt-6 max-w-2xl space-y-3 rounded-xl border border-status-open/25 bg-status-open/5 p-5 font-body text-sm text-ink">
+        {content?.careers && (
+          <p><span className="font-semibold">Career and migration considerations. </span>{content.careers}</p>
+        )}
+        <StudyMigrationCaution />
+      </div>
 
       {strongAt.length > 0 && (
         <section className="mt-10">
@@ -265,7 +251,7 @@ export default async function SubjectPage({
         <ul className="grid gap-2 sm:grid-cols-2">
           {(content?.related ?? [
             { href: "/guides/real-cost-of-studying-in-australia", label: "The real cost of studying in Australia" },
-            { href: "/guides/study-to-permanent-residence-pathway-australia", label: "The study-to-PR pathway" },
+            { href: "/guides/study-to-permanent-residence-pathway-australia", label: "Study and skilled migration guidance" },
             { href: "/visas/student-500", label: "Student visa (subclass 500)" },
             { href: "/guides/how-the-australian-points-test-works", label: "How the skilled points test works" },
             { href: "/scholarships", label: "Scholarships for studying in Australia" },
@@ -284,9 +270,9 @@ export default async function SubjectPage({
       </section>
 
       <p className="mt-8 font-body text-xs text-slate">
-        Program counts and tuition figures are drawn from this site&rsquo;s
-        database and are approximate. This is general information, not admissions
-        or migration advice.
+        Program counts and listed tuition figures are drawn from this site&rsquo;s
+        catalogue. They do not confirm current course availability or fee basis.
+        This is general information, not admissions or migration advice.
       </p>
 
       <div className="mt-6">

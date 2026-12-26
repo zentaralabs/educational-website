@@ -50,6 +50,7 @@ const route = load("src/app/(site)/universities/[slug]/programs/[programSlug]/pa
   "@/lib/site-config": config,
   "@/lib/page-metadata": metadata,
   "@/lib/course-registration": load("src/lib/course-registration.ts"),
+  "@/features/universities/priority-course-search": load("src/features/universities/priority-course-search.ts"),
   "@/lib/queries/public-programs": {
     getPublishedProgramBySlug: async () => current,
     getArchivedProgramBySlug: async () => archived,

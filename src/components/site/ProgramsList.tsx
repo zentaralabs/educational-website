@@ -81,6 +81,7 @@ export function ProgramsList({
       {programs.length > PAGE_SIZE && (
         <input
           type="search"
+          aria-label="Search courses by name, level or subject"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -90,6 +91,10 @@ export function ProgramsList({
           className="mb-3 w-full rounded-md border border-ink/20 px-3 py-2 font-body text-sm text-ink placeholder:text-slate/60 transition-colors duration-150 focus:border-status-open focus:outline-none"
         />
       )}
+
+      <p className="mb-3 text-xs text-slate" aria-live="polite" aria-atomic="true">
+        {filtered.length} of {programs.length} courses
+      </p>
 
       {filtered.length === 0 && (
         <p className="rounded-md border border-ink/10 px-4 py-6 text-center font-body text-sm text-slate">
@@ -103,8 +108,8 @@ export function ProgramsList({
           const unconfirmed = standaloneUnconfirmed(p.id);
           const label = (
             <div className="min-w-0">
-              <p className="truncate text-ink">{p.name}</p>
-              <p className="mt-0.5 truncate font-utility text-xs text-slate">
+              <p className="break-words text-ink">{p.name}</p>
+              <p className="mt-0.5 break-words font-utility text-xs text-slate">
                 {[p.degree_level?.name, p.subject?.name].filter(Boolean).join(" · ")}
               </p>
               {unconfirmed ? <p className="mt-1 text-xs text-slate">{STANDALONE_UNCONFIRMED_LABEL}</p> : needsInternationalConfirmation(countryCode, p.tuition_international, p.cricos_code) && <p className="mt-1 text-xs text-slate">International entry not confirmed</p>}
@@ -115,6 +120,16 @@ export function ProgramsList({
             p.tuition_international != null
               ? `Tuition ${formatTuitionRange(p.tuition_international, p.tuition_international_max, p.currency ?? "AUD")} (international)`
               : null,
+          ].filter(Boolean).join(" · ");
+          // Do not treat unknown, short-course or unconfirmed prices as annual quotes.
+          const annualFee = !unconfirmed && countryCode === "AU" && p.currency === "AUD"
+            && p.duration_years != null && Number.isFinite(p.duration_years) && p.duration_years >= 1
+            && p.tuition_international != null && Number.isFinite(p.tuition_international) && p.tuition_international > 0
+            && (p.tuition_international_max == null || (Number.isFinite(p.tuition_international_max) && p.tuition_international_max >= p.tuition_international))
+            && linkNamesThisCourse(p.source_url, p.name, p.slug);
+          const standaloneFacts = unconfirmed ? "" : [
+            Number.isFinite(p.duration_years) ? formatDuration(p.duration_years) : null,
+            annualFee ? `Listed international tuition ${formatTuitionRange(p.tuition_international, p.tuition_international_max, "AUD")}/year` : null,
           ].filter(Boolean).join(" · ");
           // Merged into this list (migration 0040): no page of our own yet, so
           // the row points at the course on the university's own site.
@@ -159,7 +174,10 @@ export function ProgramsList({
               className="group flex items-center justify-between gap-4 rounded-md border border-ink/10 bg-paper py-3 pr-3 pl-3 text-sm transition-colors duration-150 hover:border-status-open/60 hover:bg-ink/[0.015]"
               style={{ borderLeftWidth: 3, borderLeftColor: "var(--color-status-open)" }}
             >
-              {label}
+              <div className="min-w-0 flex-1">
+                {label}
+                {standaloneFacts && <p className="mt-1 break-words font-utility text-xs text-slate">{standaloneFacts}{annualFee && " · confirm with provider"}</p>}
+              </div>
               <span
                 aria-hidden="true"
                 className="flex-shrink-0 text-slate transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-status-open"

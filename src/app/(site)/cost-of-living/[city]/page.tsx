@@ -18,6 +18,7 @@ import { formatCurrency } from "@/lib/format";
 import { listPublishedUniversityOptions } from "@/lib/queries/public-universities";
 import { SITE_YEAR } from "@/lib/site-config";
 import { JsonLd } from "@/lib/json-ld";
+import { ContextPhoto } from "@/components/site/ContextPhoto";
 import { composeTitle, pageMetadata } from "@/lib/page-metadata";
 
 export const revalidate = 3600;
@@ -118,7 +119,8 @@ export default async function CityCostPage({
         </p>
       </div>
 
-      <section className="mt-10 max-w-2xl">
+      <div className={c.slug === "sydney" ? "mt-10 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_15rem]" : "mt-10"}>
+      <section className="max-w-2xl min-w-0">
         <SectionHeading>Weekly breakdown</SectionHeading>
         <div className="overflow-hidden rounded-xl border border-line divide-y divide-line">
           <Row
@@ -142,6 +144,14 @@ export default async function CityCostPage({
           close you are to campus.
         </p>
       </section>
+        {c.slug === "sydney" && (
+          <ContextPhoto
+            prefix="sydney-cbd"
+            sizes="(min-width:1024px) 240px, (max-width:368px) calc(100vw - 3rem), 320px"
+            className="w-full max-w-xs lg:mt-10"
+          />
+        )}
+      </div>
 
       {unis.length > 0 && (
         <section className="mt-10 max-w-2xl">

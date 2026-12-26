@@ -27,10 +27,10 @@ export default async function MethodologyPage() {
   const dataset = datasetJsonLd({
     name: "Where To Apply: Australian university admissions dataset",
     description:
-      "Structured data on Australian universities for international students: application deadlines and intake windows, international tuition, application fees, English-test minimums (IELTS and PTE), selectivity, scholarships, and student and skilled-visa facts. Each fact is tied to an official source and a verification date.",
+      "Structured data on Australian universities for international students: application deadlines and intake windows, international tuition, application fees, English-test minimums (IELTS and PTE), selectivity, scholarships, and student and skilled-visa facts. Verified figures are linked to primary sources and verification dates where available; other catalogue data is indicative.",
     url: "/methodology",
     // Same date as the visible "Last updated" line below.
-    dateModified: "2026-08-29",
+    dateModified: "2026-12-26",
     keywords: [
       "Australian universities",
       "international students",
@@ -63,7 +63,7 @@ export default async function MethodologyPage() {
   ];
 
   return (
-    <LegalPage title="Methodology & data sources" updated="August 29, 2026">
+    <LegalPage title="Methodology & data sources" updated="December 26, 2026">
       <JsonLd data={dataset} />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
 
@@ -75,15 +75,14 @@ export default async function MethodologyPage() {
 
       <h2>What the dataset covers</h2>
       <p>
-        Every launched country is covered end to end before the next one is
-        added. Australia is live now. As of the last update the dataset holds:
+        Our current coverage focuses on Australia. The dataset includes:
       </p>
       <ul>
         <li>
           <strong>{floorTo(stats.universityCount, 10)}+ universities and
           higher-education providers</strong> that enrol international students,
-          each with tuition, English requirements, intakes, campus location, and
-          whether the campus counts as regional for migration.
+          with available tuition, English requirements, intakes, campus
+          location and regional-status information.
         </li>
         <li>
           <strong>{floorTo(stats.deadlineCount, 10)}+ application deadlines and
@@ -98,7 +97,7 @@ export default async function MethodologyPage() {
         </li>
         <li>
           <strong>{stats.visaCount} visa subclasses</strong> relevant to
-          studying and staying in Australia, with current charges, financial
+          studying and staying in Australia, including charges, financial
           requirements, and work rights.
         </li>
         <li>
@@ -109,8 +108,7 @@ export default async function MethodologyPage() {
 
       <h2>Where the figures come from</h2>
       <p>
-        Each fact is sourced from a primary source at the time it is entered or
-        updated:
+        When verifying facts, our preferred primary sources are:
       </p>
       <ul>
         <li>
@@ -134,10 +132,9 @@ export default async function MethodologyPage() {
         </li>
       </ul>
       <p>
-        The source link and a &ldquo;last verified&rdquo; date appear on every
-        page that carries these figures. Nothing that carries a number is
-        published without a person checking it against the original source
-        first. See the <Link href="/editorial-policy">editorial policy</Link> for
+        We aim to link official sources and show verification dates where
+        available. The catalogue contains records with varying levels of
+        verification; a date does not guarantee every figure remains current. See the <Link href="/editorial-policy">editorial policy</Link> for
         the full process.
       </p>
 
@@ -157,21 +154,24 @@ export default async function MethodologyPage() {
 
       <h2>Update cadence</h2>
       <p>
-        Fee, deadline, and requirement pages are re-verified on a rolling
-        quarterly cycle and immediately whenever a change is announced.
-        Fast-moving figures, especially the student visa charge and the
-        living-cost requirement, are checked as soon as the government updates
-        them. The verification date on each page is the honest record of when it
-        was last confirmed.
+        We prioritise rolling updates to fee, deadline and requirement pages,
+        and checking fast-moving figures such as visa charges and financial
+        requirements when changes are announced. The date shown indicates the
+        most recent recorded check, not a guarantee of a current figure.
+        Coverage and update timing vary.
       </p>
 
       <h2>Known limits</h2>
       <ul>
         <li>
-          Individual program pages are built from a broad course dataset that
-          has not been fully verified line by line. They are marked as
-          indicative and kept out of search until they are rebuilt with sourced
-          content.
+          Individual programme pages draw on a broad course dataset that has
+          not been fully verified line by line. Some records have more detailed
+          primary-source checks than others. Pages with insufficient original
+          content or a manual search exclusion are marked noindex; short
+          catalogue entries without standalone pages are listed on institution
+          pages. Search eligibility is not a certification that every fact has
+          been verified. Confirm indicative fees, intakes, entry requirements
+          and availability with the provider.
         </li>
         <li>
           Rolling-assessment universities have no fixed closing date. The

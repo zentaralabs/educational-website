@@ -288,12 +288,12 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
   law: {
     intro: [
       "A law degree in Australia comes in three forms. The undergraduate Bachelor of Laws (LLB) runs three to four years on its own or five as a double degree, and is the route for school leavers. The graduate-entry Juris Doctor (JD) is a three-year professional degree for people who already hold a bachelor's in another field, and is the most common choice for international students who did their first degree at home. The Master of Laws (LLM) is a one-year specialisation for people who are already qualified lawyers.",
-      "The JD is one of the more expensive coursework degrees, commonly AUD 45,000 to 55,000 a year at the Group of Eight, less at newer and regional law schools. All three degrees teach Australian law, so an LLM does not on its own let an overseas-qualified lawyer practise here.",
+      "JD tuition varies by provider and fee period. Check the university’s current fee schedule, study duration and additional costs. All three degrees teach Australian law, so an LLM does not on its own let an overseas-qualified lawyer practise here.",
     ],
     fromCountry:
       "Law attracts a smaller and more specific group of international students than business or IT, often people aiming at corporate, policy, or academic work rather than courtroom practice. If you are weighing it up, check what is different for applicants from your country on the /international pages.",
     costNote:
-      "The spread is wide. A JD at a sandstone law school can cost more than double an LLB at a newer university, and the degree name matters less than the school's admission recognition and its clinical and internship offerings.",
+      "Compare provider-confirmed tuition on the same fee-period basis, as well as the degree’s admission recognition and clinical and internship offerings.",
     requirements: [
       "JD entry needs a completed bachelor's in any field, usually with a credit to distinction average. A few schools consider the LSAT but none require it. LLB entry needs a strong senior secondary result or a completed year of tertiary study.",
       "English is set higher than the general postgraduate bar: most law schools want IELTS Academic 7.0 overall with no band below 6.5, or the PTE equivalent.",
@@ -315,7 +315,7 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
       },
       {
         q: "What is the difference between an LLB and a JD in Australia?",
-        a: "An LLB is an undergraduate law degree, often taken as a double degree over four to five years. A JD is a graduate-entry law degree of about three years for people who already hold a bachelor's in another field. Both are professional qualifications that let you seek admission to practise, and both cost about the same per year.",
+        a: "An LLB is an undergraduate law degree, often taken as a double degree over four to five years. A JD is a graduate-entry law degree of about three years for people who already hold a bachelor's in another field. Both are professional qualifications that let you seek admission to practise. Check each provider’s current tuition and fee basis separately.",
       },
       {
         q: "Do Australian law schools require the LSAT?",
@@ -472,7 +472,7 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
   "hospitality-and-tourism": {
     intro: [
       "Hospitality management, tourism, and events are taught at specialist institutions like William Angliss, Blue Mountains International Hotel Management School, and ICMS, as well as several universities. Programs are practical, with substantial paid or unpaid industry placement.",
-      "Entry bars are lower than for most fields, and fees are among the cheapest, often in the low to mid AUD 20,000s. IELTS 6.0 to 6.5 is typical.",
+      "Entry requirements and tuition vary by provider. Confirm the course’s fee basis directly before comparing costs. IELTS 6.0 to 6.5 is typical.",
     ],
     careers: "Some management roles (cafe or restaurant manager, hotel manager) appear on regional occupation lists, but hospitality is generally a weaker migration pathway than technical fields.",
     faq: [
@@ -518,7 +518,7 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
   "political-science-and-international-relations": {
     intro: [
       "Political science and international relations are taught across about 11 Australian universities, with roughly 34 programs for international students. The common postgraduate qualifications are the Master of International Relations, the Master of Public Policy, and coursework masters in political science, diplomacy, or national security, most of which accept a bachelor degree in any field. Bachelor degrees in politics and international relations are widely available too.",
-      "Fees run from the high AUD 20,000s at Edith Cowan and the University of the Sunshine Coast to around AUD 50,000 at the research-intensive universities, with most programs between AUD 30,000 and AUD 46,000 a year. Standard entry is a bachelor with a credit average and IELTS 6.5. Canberra is the natural base for the field, with the federal public service, the diplomatic corps, and the national security agencies all in the city.",
+      "Fees and their quoted periods vary by provider. Check the official current fee for the specific degree. Standard entry is a bachelor with a credit average and IELTS 6.5. Canberra is the natural base for the field, with the federal public service, the diplomatic corps, and the national security agencies all in the city.",
     ],
     careers: "Political science and international relations do not map neatly onto the skilled occupation lists, and many Australian public-sector and policy roles require citizenship. Graduates more often use the degree for work with international organisations, NGOs, research, and journalism, for further study, or paired with a field that does have a migration pathway.",
     strongAt: [

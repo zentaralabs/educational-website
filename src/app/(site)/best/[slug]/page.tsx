@@ -177,6 +177,12 @@ export default async function CollectionPage({
         ))}
       </div>
 
+      {slug === "regional-australian-universities-for-skilled-migration" && (
+        <p className="mt-5 font-body text-sm leading-relaxed text-slate">
+          Migration rules checked 26 December 2026. Confirm <a className="underline underline-offset-4" href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list/regional-postcodes">regional postcodes</a>, <a className="underline underline-offset-4" href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-work-regional-provisional-491/points-table">current regional study points</a>, <a className="underline underline-offset-4" href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-work-regional-provisional-491/application">subclass 491 eligibility</a> and the <a className="underline underline-offset-4" href="https://immi.homeaffairs.gov.au/news-media/archive/article?itemId=1470">2027 points-test transition</a> with Home Affairs.
+        </p>
+      )}
+
       {collection.sectionsBeforeList?.map((s) => (
         <section key={s.heading} className="mt-8">
           <h2 className="font-display text-xl font-semibold text-ink">{s.heading}</h2>

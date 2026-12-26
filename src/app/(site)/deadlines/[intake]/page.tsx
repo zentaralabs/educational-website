@@ -12,6 +12,7 @@ import { faqJsonLd } from "@/lib/faq";
 import { deadlineBadgeStatus, formatDeadlineDate } from "@/lib/deadline-status";
 import { universityDeadlineHref } from "@/lib/deadline-detail";
 import { getIntakeHub, INTAKE_HUB_SLUGS } from "@/lib/intakes";
+import { JULY_2027_COURSE_EXAMPLES } from "@/features/universities/targeted-application-guidance";
 import { FOUNDER_JSON_LD, ORGANIZATION_ID } from "@/lib/author-jsonld";
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 import {
@@ -224,6 +225,21 @@ export default async function IntakeDeadlinePage({
           ))}
         </ol>
       </ProfileSection>
+
+      {hub.slug === "july-2027-intake" && (
+        <ProfileSection narrow title="Two courses with verified mid-year entry">
+          <p className="mb-3 text-sm text-slate">A university&rsquo;s mid-year intake does not mean every course or specialisation is available. These two course examples were checked on 24 December 2026.</p>
+          <ul className="grid gap-3">
+            {JULY_2027_COURSE_EXAMPLES.map((example) => (
+              <li key={example.href} className="rounded-lg border border-line bg-mist/30 p-4 text-sm">
+                <Link href={example.href} prefetch={false} className="font-semibold text-status-open underline underline-offset-2">{example.label}</Link>
+                <p className="mt-1 leading-relaxed text-slate">{example.note}</p>
+                <a href={example.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-slate underline underline-offset-2">Official course source ↗</a>
+              </li>
+            ))}
+          </ul>
+        </ProfileSection>
+      )}
 
       <ProfileSection title="Application deadlines by university">
         <p className="mb-4 font-body text-sm text-slate">

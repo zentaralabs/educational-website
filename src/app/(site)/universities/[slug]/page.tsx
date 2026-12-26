@@ -13,6 +13,7 @@ import { GuideContent } from "@/components/site/GuideContent";
 import { CheckBadgeIcon } from "@/components/site/icons";
 import { Fact, FactBox, ProfileSection } from "@/components/site/ProfileSection";
 import { HowToApply } from "@/components/site/HowToApply";
+import { MELBOURNE_POLYTECHNIC_APPLICATION } from "@/features/universities/targeted-application-guidance";
 import { OutboundLink } from "@/components/site/OutboundLink";
 import { LastVerified } from "@/components/site/LastVerified";
 import { VerifiedInline } from "@/components/site/VerifiedInline";
@@ -101,7 +102,7 @@ export async function generateMetadata({
     university.tuition_international != null
       ? `International tuition from ${formatCurrency(university.tuition_international, university.currency ?? "AUD")}/year. `
       : "";
-  const description = tuitionBit
+  const description = slug === MELBOURNE_POLYTECHNIC_APPLICATION.slug ? MELBOURNE_POLYTECHNIC_APPLICATION.description : tuitionBit
     ? `${university.name}${university.city ? ` in ${university.city.split(",")[0]}` : ""}: ${tuitionBit}Entry requirements, application deadlines, and scholarships for international students.`
     : `${university.name}${university.city ? ` in ${university.city.split(",")[0]}` : ""}: entry requirements, application deadlines, and scholarships for international students.`;
   const url = `/universities/${slug}`;
@@ -332,16 +333,16 @@ export default async function UniversityProfilePage({
               Official website ↗
             </OutboundLink>
           )}
-          {university.apply_url && (
+          {(university.apply_url || slug === MELBOURNE_POLYTECHNIC_APPLICATION.slug) && (
             <OutboundLink
               event="apply_click"
               eventParams={{ university: university.name, location: "profile_header" }}
-              href={university.apply_url}
+              href={slug === MELBOURNE_POLYTECHNIC_APPLICATION.slug ? MELBOURNE_POLYTECHNIC_APPLICATION.sourceUrl : university.apply_url!}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 font-body text-sm font-medium text-paper shadow-md shadow-brand/25 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/15"
             >
-              Apply ↗
+              {slug === MELBOURNE_POLYTECHNIC_APPLICATION.slug ? "Check how to apply" : "Apply"} ↗
             </OutboundLink>
           )}
         </div>
@@ -647,11 +648,28 @@ export default async function UniversityProfilePage({
       )}
 
       <ProfileSection id="how-to-apply" title="How to apply">
-        <HowToApply
-          markdown={university.how_to_apply}
-          applyUrl={university.apply_url}
-          universityName={university.name}
-        />
+        {slug === MELBOURNE_POLYTECHNIC_APPLICATION.slug ? (
+          <div className="space-y-3 text-sm text-ink">
+            <p>Choose a course, check that it is open for your intake, and prepare the required academic, English and identity documents.</p>
+            <div className="rounded-xl border border-line bg-mist/40 p-4">
+              <h3 className="font-semibold text-ink">Applying from outside Australia</h3>
+              <p className="mt-1 text-slate">{MELBOURNE_POLYTECHNIC_APPLICATION.offshore}</p>
+              <OutboundLink event="apply_click" eventParams={{ university: university.name, location: "how_to_apply" }} href={MELBOURNE_POLYTECHNIC_APPLICATION.agentUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center font-semibold text-status-open underline underline-offset-2">Find an authorised Melbourne Polytechnic agent ↗</OutboundLink>
+            </div>
+            <div className="rounded-xl border border-line bg-mist/40 p-4">
+              <h3 className="font-semibold text-ink">Applying from within Australia</h3>
+              <p className="mt-1 text-slate">{MELBOURNE_POLYTECHNIC_APPLICATION.onshore}</p>
+              <OutboundLink event="apply_click" eventParams={{ university: university.name, location: "how_to_apply" }} href={MELBOURNE_POLYTECHNIC_APPLICATION.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center font-semibold text-status-open underline underline-offset-2">Read official international application instructions ↗</OutboundLink>
+            </div>
+            <p className="text-slate">After accepting your offer, follow the provider&rsquo;s enrolment and payment instructions. If you need a student visa, check the current Confirmation of Enrolment and visa requirements before lodging.</p>
+          </div>
+        ) : (
+          <HowToApply
+            markdown={university.how_to_apply}
+            applyUrl={university.apply_url}
+            universityName={university.name}
+          />
+        )}
       </ProfileSection>
 
       {isVuPolytechnic ? (

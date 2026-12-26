@@ -16,6 +16,8 @@ const actual = {
   "@/lib/page-metadata": "src/lib/page-metadata.ts",
   "@/lib/json-ld": "src/lib/json-ld.tsx",
   "@/lib/origin-countries": "src/lib/origin-countries.ts",
+  "@/lib/student-visa-charges": "src/lib/student-visa-charges.ts",
+  "@/features/international/CountryApplication": "src/features/international/CountryApplication.tsx",
   "@/features/international/china-planning-guide-data": "src/features/international/china-planning-guide-data.ts",
   "@/features/international/ChinaPlanningGuide": "src/features/international/ChinaPlanningGuide.tsx",
 };
@@ -25,6 +27,7 @@ const mocks = {
   "next/link": { default: ({ children, href, ...props }) => createElement("a", { href, ...props }, children) },
   "next/navigation": { notFound: () => { throw new Error("not found"); } },
   "@/components/site/Breadcrumbs": { Breadcrumbs: empty },
+  "@/components/site/PageJumpLinks": { PageJumpLinks: empty },
   "@/components/site/ProfileSection": { Fact: empty, FactBox: wrap, ProfileSection: wrap },
   "@/components/site/FaqSection": { FaqSection: empty },
   "@/components/site/LastVerified": { LastVerified: empty },

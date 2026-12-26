@@ -30,6 +30,7 @@ const SITE = [
   { label: "About", href: "/about" },
   { label: "Methodology & data sources", href: "/methodology" },
   { label: "Editorial policy", href: "/editorial-policy" },
+  { label: "Photo credits", href: "/photo-credits" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Cookie preferences", href: "/privacy#cookie-preferences" },

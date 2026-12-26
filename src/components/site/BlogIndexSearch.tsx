@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
+import { BlogListDates } from "@/components/site/BlogListDates";
+import { EDITORIAL_PUBLISHER } from "@/lib/editorial-team";
 
 type SearchPost = {
   slug: string;
@@ -9,16 +11,8 @@ type SearchPost = {
   excerpt: string | null;
   tags: string[] | null;
   published_at: string | null;
+  last_verified_at: string | null;
 };
-
-function shortDate(iso: string | null): string {
-  if (!iso) return "";
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
 
 /**
  * Wraps the server-rendered /blog list. With an empty box it shows the
@@ -73,19 +67,13 @@ export function BlogIndexSearch({
                   href={`/blog/${p.slug}`}
                   className="group flex flex-col gap-1 rounded-2xl border border-line bg-paper p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-status-open/40"
                 >
-                  <span className="flex items-baseline justify-between gap-4">
-                    <span className="font-display text-lg font-semibold text-ink group-hover:underline">
-                      {p.title}
-                    </span>
-                    {p.published_at && (
-                      <time
-                        dateTime={p.published_at}
-                        className="flex-shrink-0 font-utility text-xs text-slate"
-                      >
-                        {shortDate(p.published_at)}
-                      </time>
-                    )}
+                  <span className="font-display text-lg font-semibold text-ink group-hover:underline">
+                    {p.title}
                   </span>
+                  <span className="font-body text-sm font-semibold text-ink">
+                    <span className="font-normal text-slate">Published by </span>{EDITORIAL_PUBLISHER}
+                  </span>
+                  <BlogListDates published={p.published_at} checked={p.last_verified_at} />
                   {p.excerpt && (
                     <span className="font-body text-[0.95rem] text-slate">{p.excerpt}</span>
                   )}

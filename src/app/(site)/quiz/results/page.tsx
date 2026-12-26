@@ -86,7 +86,7 @@ export default async function QuizResultsPage({
     pte && `PTE ${pte}`,
     cityName,
     sp.type && `${sp.type} institutions`,
-    sp.regional === "1" && "regional campus",
+    sp.regional === "1" && "regional location preference",
     sp.scholarship === "1" && "automatic scholarship",
   ].filter(Boolean) as string[];
 
@@ -167,7 +167,7 @@ export default async function QuizResultsPage({
                 <div className="mt-4 flex flex-wrap gap-2">
                   {u.isRegional && (
                     <span className="rounded-full border border-line bg-paper px-2.5 py-1 font-body text-xs font-medium text-slate">
-                      Regional (migration points)
+                      Listed regional location (verify campus)
                     </span>
                   )}
                   {u.automaticScholarships.length > 0 && (

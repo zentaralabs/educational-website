@@ -27,8 +27,8 @@ function shortCity(city: string): string {
 /**
  * Cross-university comparison of every published program matched to a
  * subject — the one view a single university's own site can't give a
- * prospective student. Sorted cheapest-first (unpriced rows last), then by
- * university, with client-side filters over the existing dataset.
+ * prospective student. Sorted by institution and program name because listed
+ * fee periods and currencies may differ; client-side filters use the existing dataset.
  */
 export function SubjectComparisonTable({
   subjectName,
@@ -39,22 +39,52 @@ export function SubjectComparisonTable({
 }) {
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState("");
-  const [budget, setBudget] = useState("");
+  const [maxListedFee, setMaxListedFee] = useState("");
   const [limit, setLimit] = useState(60);
+  const [view, setView] = useState<"cards" | "table">("cards");
+  const [selected, setSelected] = useState<string[]>([]);
+  const [showComparison, setShowComparison] = useState(false);
+  const shortlisted = selected.flatMap((id) => {
+    const program = programs.find((p) => p.id === id);
+    return program ? [program] : [];
+  });
+
+  function toggleCourse(id: string) {
+    setSelected((current) => current.includes(id)
+      ? current.filter((value) => value !== id)
+      : current.length < 4 ? [...current, id] : current);
+  }
+
+  function programHref(p: SubjectProgram) {
+    return p.hasOwnPage
+      ? `/universities/${p.universitySlug}/programs/${p.slug}`
+      : `/universities/${p.universitySlug}#programs`;
+  }
+
+  function fee(p: SubjectProgram) {
+    return p.tuition == null || !Number.isFinite(p.tuition) || p.tuition <= 0 ? "—" : formatTuitionRange(p.tuition, p.tuitionMax, p.currency);
+  }
+
+  function comparisonButton(p: SubjectProgram) {
+    const checked = selected.includes(p.id);
+    return <button type="button" aria-pressed={checked}
+      aria-label={`${checked ? "Remove from comparison" : "Add to comparison"}: ${p.name}, ${p.universityName}`}
+      disabled={!checked && selected.length >= 4}
+      onClick={() => toggleCourse(p.id)}
+      className="min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-sm font-semibold text-brand hover:bg-mist focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50">
+      {checked ? "✓ Selected" : "+ Compare"}
+    </button>;
+  }
   const levels = [...new Set(programs.map((p) => p.degreeLevel).filter((v): v is string => Boolean(v)))].sort();
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filtered = programs.filter((p) =>
     (!level || p.degreeLevel === level) &&
-    (!budget || (p.currency === "AUD" && tuitionFitsBudget(p.tuition, p.tuitionMax, Number(budget)))) &&
+    (!maxListedFee || (p.currency === "AUD" && tuitionFitsBudget(p.tuition, p.tuitionMax, Number(maxListedFee)))) &&
     words.every((word) => `${p.name} ${p.universityName} ${p.universityCity ?? ""}`.toLowerCase().includes(word)),
   );
   if (programs.length === 0) return null;
 
   const sorted = [...filtered].sort((a, b) => {
-    if (a.tuition == null && b.tuition != null) return 1;
-    if (b.tuition == null && a.tuition != null) return -1;
-    if (a.tuition != null && b.tuition != null && a.tuition !== b.tuition)
-      return a.tuition - b.tuition;
     return (
       a.universityName.localeCompare(b.universityName) ||
       a.name.localeCompare(b.name)
@@ -66,34 +96,110 @@ export function SubjectComparisonTable({
   return (
     <section id="compare-programs" className="mt-6 scroll-mt-6">
       <h2 className="mb-2 font-display text-xl font-semibold text-ink">Compare {subjectName} programs</h2>
-      <p className="mb-4 text-sm text-slate">Indicative annual international tuition, lowest listed amount first. Budget filters use the upper end of published ranges. IELTS shows course-specific overall scores only. Confirm the exact course requirements before applying.</p>
-      <div className="grid gap-2 rounded-xl border border-line bg-mist/50 p-3 sm:grid-cols-3">
-        <label className="grid gap-1 text-sm font-medium text-ink">Course, university or city
-          <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(60); }} placeholder="Search programs" className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm" />
+      <p className="mb-4 text-sm text-slate">Explore catalogued courses across Australian institutions. Select up to four to review listed course-level figures side by side.</p>
+      <div className="grid gap-3 rounded-xl border border-line bg-mist/50 p-4 sm:grid-cols-3">
+        <label className="grid gap-1 text-sm font-medium text-ink">Search courses
+          <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(60); }} placeholder="Course, university or city" className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm" />
         </label>
         <label className="grid gap-1 text-sm font-medium text-ink">Degree level
-          <select value={level} onChange={(e) => { setLevel(e.target.value); setLimit(60); }} className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
+          <select value={level} onChange={(e) => { setLevel(e.target.value); setLimit(60); }} className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
             <option value="">All levels</option>{levels.map((v) => <option key={v}>{v}</option>)}
           </select>
         </label>
-        <label className="grid gap-1 text-sm font-medium text-ink">Maximum annual tuition (AUD)
-          <select value={budget} onChange={(e) => { setBudget(e.target.value); setLimit(60); }} className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
-            <option value="">Any budget</option>{[20000, 30000, 40000, 50000, 60000].map((v) => <option key={v} value={v}>{formatCurrency(v, "AUD")}</option>)}
+        <label className="grid gap-1 text-sm font-medium text-ink">Maximum listed fee (AUD)
+          <select value={maxListedFee} onChange={(e) => { setMaxListedFee(e.target.value); setLimit(60); }} className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
+            <option value="">Any listed fee</option>{[20000, 30000, 40000, 50000, 60000].map((v) => <option key={v} value={v}>{formatCurrency(v, "AUD")}</option>)}
           </select>
         </label>
       </div>
-      <div className="my-3 flex items-center justify-between gap-2 text-sm">
+      <div className="my-4 flex flex-wrap items-center justify-between gap-3 text-sm">
         <p aria-live="polite" className="text-slate">Showing {rows.length} of {filtered.length} matching programs ({programs.length} catalogued).</p>
-        {(query || level || budget) && <button className="shrink-0 text-brand underline" onClick={() => { setQuery(""); setLevel(""); setBudget(""); setLimit(60); }}>Clear filters</button>}
+        {(query || level || maxListedFee) && <button className="shrink-0 text-brand underline" onClick={() => { setQuery(""); setLevel(""); setMaxListedFee(""); setLimit(60); }}>Clear filters</button>}
       </div>
-      {rows.length === 0 && <p className="mb-4 rounded-lg border border-dashed border-line p-4 text-sm text-slate">No matching programs. Try a wider budget or another degree level.</p>}
+      <p className="mb-3 text-xs text-slate">Listed tuition may cover a year, study period or the whole course. Confirm the fee period with the provider; the figures are not directly comparable as annual costs. The maximum listed fee filter uses the upper end of a recorded AUD range, excluding unavailable or non-AUD amounts. It is not a budget estimate. IELTS means recorded course-specific overall scores only.</p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-lg border border-line bg-mist p-1" role="group" aria-label="Results layout">
+          {(["cards", "table"] as const).map((choice) => (
+            <button type="button" key={choice} aria-pressed={view === choice} onClick={() => setView(choice)}
+              className={`min-h-11 rounded-md px-4 text-sm font-semibold ${view === choice ? "bg-paper text-ink shadow-sm" : "text-slate"}`}>
+              {choice === "cards" ? "Cards" : "Table"}
+            </button>
+          ))}
+        </div>
+        <p className="text-sm text-slate" aria-live="polite">{shortlisted.length} of 4 selected</p>
+      </div>
+      {shortlisted.length > 0 && (
+        <div className="mb-4 rounded-xl border border-line bg-mist/50 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-semibold text-ink">Your course shortlist</p>
+            <button type="button" disabled={shortlisted.length < 2} aria-expanded={showComparison && shortlisted.length >= 2}
+              onClick={() => setShowComparison(!showComparison)} className="min-h-11 rounded-lg bg-ink px-4 text-sm font-semibold text-white disabled:opacity-50">
+              {showComparison && shortlisted.length >= 2 ? "Hide comparison" : "Compare selected"}
+            </button>
+          </div>
+          <p className="mt-1 text-xs text-slate">Select 2–4 courses. Your selection stays while filtering or changing layouts on this page. Confirm each fee period before making a cost comparison.</p>
+          <ul className="mt-3 space-y-2">
+            {shortlisted.map((p) => <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
+              <span className="min-w-0 break-words text-ink">{p.name} <span className="text-slate">· {p.universityName}</span></span>
+              <button type="button" aria-label={`Remove ${p.name}, ${p.universityName}`} onClick={() => toggleCourse(p.id)} className="min-h-11 shrink-0 text-brand underline">Remove</button>
+            </li>)}
+          </ul>
+          <button type="button" className="mt-2 min-h-11 text-sm text-brand underline" onClick={() => { setSelected([]); setShowComparison(false); }}>Clear shortlist</button>
+          {showComparison && shortlisted.length >= 2 && (
+            <div tabIndex={0} aria-label="Selected courses comparison" className="mt-3 overflow-x-auto rounded-lg border border-line bg-paper">
+              <table className="w-full min-w-[32rem] text-left text-sm">
+                <caption className="sr-only">Selected courses compared side by side</caption>
+                <thead><tr><th scope="col" className="p-3 text-slate">At a glance</th>{shortlisted.map((p) => <th key={p.id} scope="col" className="min-w-36 p-3 text-ink">{p.name}<span className="block font-normal text-slate">{p.universityName}</span>{standaloneUnconfirmed(p.id) && <span className="block text-xs font-normal text-slate">{STANDALONE_UNCONFIRMED_LABEL}</span>}</th>)}</tr></thead>
+                <tbody>
+                  {([["Listed tuition (fee period may vary)", fee], ["Degree level", (p: SubjectProgram) => p.degreeLevel ?? "—"], ["Duration", (p: SubjectProgram) => formatDuration(p.durationYears)], ["IELTS overall", (p: SubjectProgram) => p.ielts?.toFixed(1) ?? "—"], ["Location", (p: SubjectProgram) => p.universityCity ?? "—"]] as [string, (p: SubjectProgram) => string][]).map(([label, value]) => (
+                    <tr key={label} className="border-t border-line"><th scope="row" className="p-3 font-medium text-slate">{label}</th>{shortlisted.map((p) => <td key={p.id} className="p-3 text-ink">{value(p)}</td>)}</tr>
+                  ))}
+                  <tr className="border-t border-line"><th scope="row" className="p-3 text-slate">Details</th>{shortlisted.map((p) => <td key={p.id} className="p-3"><Link prefetch={false} href={programHref(p)} className="font-semibold text-brand underline">{p.hasOwnPage ? "View course" : "University catalogue"}</Link></td>)}</tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+      {rows.length === 0 && <p className="mb-4 rounded-lg border border-dashed border-line p-4 text-sm text-slate">No matching programs. Try another listed-fee limit or degree level.</p>}
 
+      {view === "cards" ? (
+        <ul className="grid gap-3">
+          {rows.map((p) => (
+            <li key={p.id} className="rounded-2xl border border-line bg-paper p-4 sm:p-5">
+              <div className="flex gap-3">
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg bg-mist text-brand">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m3 9 9-5 9 5M4 10h16M6 10v7m6-7v7m6-7v7M4 18h16M3 21h18" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </span>
+                <div className="min-w-0">
+                  <Link prefetch={false} href={`/universities/${p.universitySlug}`} className="text-sm font-medium text-brand hover:underline">{p.universityName}</Link>
+                  <p className="text-xs text-slate">{p.universityCity ?? "Location not listed"}</p>
+                </div>
+              </div>
+              <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
+                <Link prefetch={false} href={programHref(p)} className="hover:text-brand hover:underline">{p.name}</Link>
+              </h3>
+              {standaloneUnconfirmed(p.id) && <p className="mt-1 text-sm text-slate">{STANDALONE_UNCONFIRMED_LABEL}</p>}
+              <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-mist/50 p-3 text-sm sm:grid-cols-4">
+                <div><dt className="text-xs text-slate">Listed tuition</dt><dd className="mt-1 font-semibold text-ink">{fee(p)}{fee(p) !== "—" && <span className="block text-xs font-normal text-slate">Fee period may vary</span>}</dd></div>
+                <div><dt className="text-xs text-slate">Level</dt><dd className="mt-1 text-ink">{p.degreeLevel ?? "—"}</dd></div>
+                <div><dt className="text-xs text-slate">Duration</dt><dd className="mt-1 text-ink">{formatDuration(p.durationYears)}</dd></div>
+                <div><dt className="text-xs text-slate">IELTS overall</dt><dd className="mt-1 text-ink">{p.ielts?.toFixed(1) ?? "—"}</dd></div>
+              </dl>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <Link prefetch={false} href={programHref(p)} aria-label={`${p.hasOwnPage ? "View course" : "University catalogue"}: ${p.name}`} className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-brand">{p.hasOwnPage ? "View course" : "University catalogue"} <span aria-hidden="true" className="ml-2">↗</span></Link>
+                {comparisonButton(p)}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : rows.length > 0 && (
       <div className="overflow-x-auto rounded-xl border border-line" tabIndex={0} aria-label="Scrollable course comparison">
         <table className="w-full min-w-[40rem] border-collapse text-left">
           <caption className="sr-only">
-            {subjectName} programs for international students at Australian
-            universities, with university, degree level, duration, annual
-            international tuition, and IELTS requirement, sorted by tuition.
+            Catalogued {subjectName} programs at Australian institutions,
+            with university, degree level, duration, listed tuition (fee period
+            may vary), and recorded IELTS requirement, sorted by institution.
           </caption>
           <thead>
             <tr className="bg-mist font-utility text-xs font-semibold tracking-wide text-slate uppercase">
@@ -101,8 +207,8 @@ export function SubjectComparisonTable({
               <th scope="col" className="px-3 py-2.5">Program</th>
               <th scope="col" className="px-3 py-2.5">Level</th>
               <th scope="col" className="px-3 py-2.5 whitespace-nowrap">Duration</th>
-              <th scope="col" className="px-3 py-2.5 whitespace-nowrap">Tuition / yr</th>
-              <th scope="col" className="px-3 py-2.5">IELTS</th>
+              <th scope="col" className="px-3 py-2.5 whitespace-nowrap">Listed tuition</th>
+              <th scope="col" className="px-3 py-2.5">IELTS</th><th scope="col" className="px-3 py-2.5">Compare</th>
             </tr>
           </thead>
           <tbody className="font-body text-sm">
@@ -117,7 +223,7 @@ export function SubjectComparisonTable({
               >
                 <td className="px-3 py-3">
                   <Link
-                    href={`/universities/${p.universitySlug}`}
+                    prefetch={false} href={`/universities/${p.universitySlug}`}
                     className="font-medium text-ink hover:text-status-open hover:underline"
                   >
                     {p.universityName}
@@ -131,13 +237,13 @@ export function SubjectComparisonTable({
                 <td className="px-3 py-3">
                   {p.hasOwnPage ? (
                     <Link
-                      href={`/universities/${p.universitySlug}/programs/${p.slug}`}
+                      prefetch={false} href={`/universities/${p.universitySlug}/programs/${p.slug}`}
                       className="text-ink hover:text-status-open hover:underline"
                     >
                       {p.name}
                     </Link>
                   ) : (
-                    <Link href={`/universities/${p.universitySlug}#programs`} className="text-ink hover:text-brand hover:underline">{p.name}<span className="block text-xs text-slate">University catalogue</span></Link>
+                    <Link prefetch={false} href={`/universities/${p.universitySlug}#programs`} className="text-ink hover:text-brand hover:underline">{p.name}<span className="block text-xs text-slate">University catalogue</span></Link>
                   )}
                   {standaloneUnconfirmed(p.id) && <span className="mt-1 block text-xs text-slate">{STANDALONE_UNCONFIRMED_LABEL}</span>}
                 </td>
@@ -146,24 +252,25 @@ export function SubjectComparisonTable({
                   {formatDuration(p.durationYears)}
                 </td>
                 <td className="px-3 py-3 whitespace-nowrap font-utility font-medium text-status-open">
-                  {p.tuition != null
-                    ? `${formatTuitionRange(p.tuition, p.tuitionMax, p.currency)}`
-                    : "—"}
+                  {fee(p)}
+                  {fee(p) !== "—" && <span className="block text-xs font-normal text-slate">Fee period may vary</span>}
                 </td>
                 <td className="px-3 py-3 font-utility text-slate">
                   {p.ielts != null ? p.ielts.toFixed(1) : "—"}
                 </td>
+                <td className="px-3 py-3">{comparisonButton(p)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      )}
 
       {capped && <button type="button" onClick={() => setLimit((n) => n + 60)} className="mt-3 w-full rounded-lg border border-line bg-paper px-4 py-3 text-sm font-semibold text-brand">Show more programs ({sorted.length - rows.length} remaining)</button>}
       <p className="mt-2 font-body text-xs text-slate">
-        Figures are approximate, drawn from this site&rsquo;s database and each
-        program&rsquo;s official course page, and change annually. A dash means
-        the figure is not published at program level.
+        Figures are drawn from this site&rsquo;s catalogue and may change. A dash
+        means the information is unavailable or unconfirmed. Confirm current
+        international availability, exact tuition and its fee period with the provider.
       </p>
     </section>
   );

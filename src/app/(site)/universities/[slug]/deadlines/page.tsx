@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SydneyDeadlinesGuide } from "@/features/universities/SydneyDeadlinesGuide";
+import { isUwa2027DeadlinePage, UWA_2027_FAQ, UWA_2027_ITEM_LIST, UWA_DEADLINE_COHORTS, UWA_DEADLINE_CAUTION, UWA_DEADLINE_DESCRIPTION, UWA_DEADLINE_SOURCE, UWA_DEADLINE_VERIFIED, formatUwaCohortDate } from "@/features/universities/targeted-application-guidance";
 import { SYDNEY_DEADLINE_SLUG, SYDNEY_DEADLINE_YEAR, SYDNEY_FAQ } from "@/features/universities/sydney-deadlines";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -246,7 +247,7 @@ export async function generateMetadata({
   const title = composeTitle(`${university.name} Deadlines ${year}`, [
     "International Students",
   ]);
-  const description = slug === VU_POLYTECHNIC_SLUG ? "International VU TAFE course intake examples and how to confirm your application closing date." : isMelbourne
+  const description = isUwa2027DeadlinePage(slug, INTAKE_YEAR) ? UWA_DEADLINE_DESCRIPTION : slug === VU_POLYTECHNIC_SLUG ? "International VU TAFE course intake examples and how to confirm your application closing date." : isMelbourne
     ? "University of Melbourne 2027 international application deadlines: 31 May for eligible direct undergraduate July entry, course-specific graduate dates, and how to apply from Nepal."
     : isSydney
       ? "University of Sydney 2027 international application deadlines: 29 May for August coursework entry, scholarship offer deadlines, application fee and applying from Nepal."
@@ -275,6 +276,7 @@ export default async function UniversityDeadlinesPage({
   const isMelbourne = slug === MELBOURNE_SLUG;
   const isSydney = slug === SYDNEY_DEADLINE_SLUG;
   const isVuPolytechnic = slug === VU_POLYTECHNIC_SLUG;
+  const isUwa = isUwa2027DeadlinePage(slug, INTAKE_YEAR);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const levels = summariseLevels(programs, university.currency ?? "AUD");
@@ -371,7 +373,7 @@ export default async function UniversityDeadlinesPage({
     { label: "Deadlines" },
   ];
 
-  const faq = isVuPolytechnic ? VU_POLYTECHNIC_FAQ : isMelbourne ? MELBOURNE_FAQ : isSydney ? SYDNEY_FAQ : [
+  const faq = isVuPolytechnic ? VU_POLYTECHNIC_FAQ : isMelbourne ? MELBOURNE_FAQ : isSydney ? SYDNEY_FAQ : isUwa ? [...UWA_2027_FAQ, ...(feeAnswer ? [{ q: `How much does it cost to apply to ${name}?`, a: feeAnswer }] : [])] : [
     {
       q: `When is the ${name} application deadline for international students?`,
       a: answer,
@@ -418,7 +420,9 @@ export default async function UniversityDeadlinesPage({
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: `${name} application deadlines`,
-      itemListElement: isMelbourne
+      itemListElement: isUwa
+        ? UWA_2027_ITEM_LIST
+        : isMelbourne
         ? [
             { "@type": "ListItem", position: 1, name: "Direct international undergraduate start-year 2027 — 30 November 2026" },
             { "@type": "ListItem", position: 2, name: "Direct international undergraduate mid-year 2027 — 31 May 2027" },
@@ -451,6 +455,32 @@ export default async function UniversityDeadlinesPage({
       </h1>
 
       {isVuPolytechnic ? <div className="mt-6"><VuPolytechnicDates /></div> : isMelbourne ? <MelbourneDeadlinesGuide /> : isSydney ? <SydneyDeadlinesGuide /> : <>
+      {isUwa ? (
+        <section className="mt-6 rounded-xl border border-line bg-mist/40 p-4 sm:p-5">
+          <h2 className="font-display text-xl font-semibold text-ink">Which application date applies to you?</h2>
+          <p className="mt-2 text-sm text-slate">University of Western Australia publishes different 2027 deadlines depending on where you are applying from.</p>
+          <div className="mt-4 overflow-x-auto rounded-lg border border-line">
+            <table className="w-full min-w-[27rem] border-collapse text-left text-sm">
+              <caption className="sr-only">2027 UWA application deadlines by applicant group</caption>
+              <thead className="bg-mist text-ink">
+                <tr><th scope="col" className="p-3">Applicant group</th><th scope="col" className="p-3">Semester 1</th><th scope="col" className="p-3">Semester 2</th></tr>
+              </thead>
+              <tbody>
+                {UWA_DEADLINE_COHORTS.map((cohort) => (
+                  <tr key={cohort.label} className="border-t border-line align-top">
+                    <th scope="row" className="p-3 text-left font-medium text-ink">{cohort.label}</th>
+                    <td className="p-3 text-slate"><time dateTime={cohort.semester1}>{formatUwaCohortDate(cohort.semester1)}</time></td>
+                    <td className="p-3 font-semibold text-ink"><time dateTime={cohort.semester2}>{formatUwaCohortDate(cohort.semester2)}</time></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-slate">{UWA_DEADLINE_CAUTION}</p>
+          <a href={UWA_DEADLINE_SOURCE} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-medium text-status-open underline underline-offset-2">Check UWA&rsquo;s official country list and application dates ↗</a>
+          <VerifiedInline date={UWA_DEADLINE_VERIFIED} source={UWA_DEADLINE_SOURCE} />
+        </section>
+      ) : <>
       {/* The date is the whole reason for this page, so it leads as a display
           figure rather than sitting mid-sentence in the prose below. When the
           university has no firm date we say so here instead of inventing one. */}
@@ -501,6 +531,7 @@ export default async function UniversityDeadlinesPage({
       </div>
 
       <VerifiedInline date={verifiedAt} source={source} />
+      </>}
 
       {feeAnswer && (
         <div className="mt-4 flex flex-col gap-2 rounded-xl border border-line bg-mist p-4">
@@ -513,7 +544,7 @@ export default async function UniversityDeadlinesPage({
         </div>
       )}
 
-      {guidance.length > 0 && (
+      {!isUwa && guidance.length > 0 && (
         <div className="mt-4 flex flex-col gap-2 rounded-xl border border-line bg-mist p-4">
           <h2 className="font-body text-xs font-semibold tracking-wide text-slate uppercase">
             How {name} handles application dates
@@ -621,7 +652,7 @@ export default async function UniversityDeadlinesPage({
 
       <div className="mt-8 flow-copy flow-lead">
         <p>
-          {isVuPolytechnic ? "The examples above are international course start dates, not application closing dates. Always confirm the actual deadline on" : "These dates are for international applicants. Domestic dates and course-specific dates can differ. Always confirm on"}{" "}
+          {isVuPolytechnic ? "The examples above are international course start dates, not application closing dates. Always confirm the actual deadline on" : isUwa ? "These dates depend on your applicant group; course-specific dates can differ. Always confirm on" : "These dates are for international applicants. Domestic dates and course-specific dates can differ. Always confirm on"}{" "}
           {name}&rsquo;s own website before you rely on a date.
         </p>
         <p>
@@ -633,7 +664,7 @@ export default async function UniversityDeadlinesPage({
           >
             subclass 500 student visa
           </Link>
-          . {(isSydney || isVuPolytechnic) ? "Check current official visa processing times and allow time for all required steps." : "Build that time into your plan: from some countries the visa alone takes one to three months."}
+          . {(isSydney || isVuPolytechnic || isUwa) ? "Check current official visa processing times and allow time for all required steps." : "Build that time into your plan: from some countries the visa alone takes one to three months."}
         </p>
       </div>
 

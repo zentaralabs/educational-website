@@ -32,8 +32,7 @@ export function EmailSignupForm({ source = "homepage" }: { source?: string }) {
   if (done) {
     return (
       <p className="font-body text-sm text-ink">
-        You&rsquo;re on the list &mdash; we&rsquo;ll only email you when a
-        deadline or visa rule actually changes.
+        Your interest has been recorded. Automatic alerts are not yet available.
       </p>
     );
   }
@@ -57,7 +56,7 @@ export function EmailSignupForm({ source = "homepage" }: { source?: string }) {
         disabled={saving}
         className="flex-shrink-0 rounded-md bg-ink px-4 py-1.5 font-body text-sm font-medium text-paper transition-opacity duration-150 hover:opacity-90 disabled:opacity-50"
       >
-        {saving ? "Saving…" : "Notify me"}
+        {saving ? "Saving…" : "Register interest"}
       </button>
       {errorMsg && (
         <p className="w-full font-body text-xs text-status-closed">

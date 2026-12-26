@@ -1,6 +1,7 @@
 import { GO8_SLUGS, isRegionalCity } from "@/lib/australia";
 import { formatCurrency } from "@/lib/format";
 import { SYDNEY_DEADLINE_SLUG, SYDNEY_FEE_ANSWER } from "@/features/universities/sydney-deadlines";
+import { MELBOURNE_POLYTECHNIC_APPLICATION, MELBOURNE_POLYTECHNIC_APPLICATION_FAQ } from "@/features/universities/targeted-application-guidance";
 
 export type FaqItem = { q: string; a: string };
 
@@ -78,6 +79,8 @@ export function universityFaq(u: UniFaqInput): FaqItem[] {
       q: `Does ${u.name} charge an application fee for international students?`,
       a: RMIT_APPLICATION_FEE_NOTE,
     });
+  } else if (u.slug === MELBOURNE_POLYTECHNIC_APPLICATION.slug) {
+    items.push({ q: `Does ${u.name} charge an application fee for international students?`, a: "Check Melbourne Polytechnic’s current international application instructions and ask your authorised education agent about any separate charges before applying." });
   } else if (u.application_fee != null) {
     items.push({
       q: `Does ${u.name} charge an application fee for international students?`,
@@ -129,15 +132,15 @@ export function universityFaq(u: UniFaqInput): FaqItem[] {
     items.push({
       q: `Is ${u.name} in a regional area for skilled migration?`,
       a: isRegionalCity(u.city)
-        ? `Yes. ${cityShort} is a designated regional area for skilled migration, so studying at ${u.name} earns 5 extra points on the skilled points test and opens the Skilled Work Regional (491) visa. Living costs are also usually below Sydney and Melbourne.`
-        : `No. ${u.name}'s main campus is in a major metropolitan area, so it does not attract the regional study points. If regional migration points matter to you, look at universities in Perth, Adelaide, Canberra, Hobart, or the smaller cities.`,
+        ? `Our listed location suggests ${cityShort} is regional. Check your actual campus postcode. Under the current rules, eligible applicants who satisfy Australian study and regional residence requirements may claim 5 regional study points; subclass 491 has separate nomination or sponsorship and visa requirements. A new skilled points test begins on 1 July 2027.`
+        : `Our listed location does not confirm regional eligibility. Check your actual campus postcode, study mode and residence requirements against Home Affairs before relying on regional study points.`,
     });
   }
 
   const applyLink = u.apply_url ?? u.website_url;
   items.push({
     q: `How do I apply to ${u.name} as an international student?`,
-    a: `Choose your course and confirm it is open to international students for your intake, check the entry requirements and English score, then apply online${applyLink ? " through the university's admissions portal" : ""} or through an authorised agent in your country. After an offer you accept, pay the deposit, receive a Confirmation of Enrolment, and use it to apply for a Student visa (subclass 500).`,
+    a: u.slug === MELBOURNE_POLYTECHNIC_APPLICATION.slug ? MELBOURNE_POLYTECHNIC_APPLICATION_FAQ : `Choose your course and confirm it is open to international students for your intake, check the entry requirements and English score, then apply online${applyLink ? " through the university's admissions portal" : ""} or through an authorised agent in your country. After an offer you accept, pay the deposit, receive a Confirmation of Enrolment, and use it to apply for a Student visa (subclass 500).`,
   });
 
   return items;

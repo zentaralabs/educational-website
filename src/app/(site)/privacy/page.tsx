@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 25, 2026">
+    <LegalPage title="Privacy Policy" updated="December 26, 2026">
       <p>
         This policy explains what data Where To Apply (&ldquo;we&rdquo;,
         &ldquo;us&rdquo;) collects when you visit this site, and how it&rsquo;s
@@ -21,21 +21,31 @@ export default function PrivacyPage() {
       <h2>Information we collect</h2>
       <p>
         We don&rsquo;t require an account to browse deadlines, guides,
-        university profiles, or scholarships, and we don&rsquo;t collect
-        personal information unless you choose to give it to us, for
-        example by emailing us a correction or question.
+        university profiles, or scholarships, and you may choose to share personal information, for example by emailing
+        us a correction or question or submitting an alert signup.
+      </p>
+
+      <h2>Optional email alerts</h2>
+      <p>
+        When you submit the email alert signup, we store your email address,
+        the signup source and the submission time in our Supabase database
+        to register interest in planned deadline and visa updates. This website
+        does not currently have an automatic alert workflow. To
+        withdraw your interest or request deletion, contact the address
+        listed under Data retention and requests below.
       </p>
 
       <h2>Analytics</h2>
       <p>
         We use Google Analytics (GA4) and Google Search Console to
-        understand aggregate traffic: which pages are visited, roughly
-        where visitors are located at the country level, and how people
-        arrive at the site. This data is used only in aggregate to improve
+        understand aggregate traffic, such as broad page categories and country-level
+        geography. GA4 measurement excludes sensitive account, search and quiz pages,
+        and does not intentionally send visitor-provided search or form text,
+        URL query strings, fragments or full referrers. This data is used only in aggregate to improve
         content and site structure; we don&rsquo;t attempt to identify
-        individual visitors from it. Until you accept the cookie consent
+        individual visitors from it. When analytics is active, until you accept the cookie consent
         banner shown on your first visit, Google Analytics is not loaded
-        and no measurements are sent to it. Accepting enables analytics.
+        and no measurements are sent to it. Accepting allows analytics when it is active.
         Browser privacy controls may still block analytics.
       </p>
 
@@ -124,9 +134,10 @@ export default function PrivacyPage() {
 
       <h2>Data retention and requests</h2>
       <p>
-        We don&rsquo;t store personal data beyond what&rsquo;s needed to
-        respond to a message you send us. To request deletion of any
-        personal information you&rsquo;ve shared with us, email{" "}
+        Personal information you provide may be stored to respond to your
+        message or record your email alert signup. To ask about the data we
+        hold, withdraw an alert signup, or request deletion of personal
+        information you&rsquo;ve shared with us, email{" "}
         <a href="mailto:admin@wheretoapply.xyz">admin@wheretoapply.xyz</a>.
       </p>
 
