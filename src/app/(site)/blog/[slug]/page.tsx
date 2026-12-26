@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleMeta } from "@/components/site/ArticleMeta";
 import { ArticleShell } from "@/components/site/ArticleShell";
+import { EditorialTeamNote } from "@/components/site/EditorialTeamNote";
 import { GuideContent } from "@/components/site/GuideContent";
 import { LastVerified } from "@/components/site/LastVerified";
 import { RelatedLinks } from "@/components/site/RelatedLinks";
@@ -18,6 +19,7 @@ import {
 } from "@/lib/queries/public-blog-posts";
 import { readingMinutesFromWords } from "@/lib/reading";
 import { ORGANIZATION_ID, personJsonLd } from "@/lib/author-jsonld";
+import { EDITORIAL_PUBLISHER } from "@/lib/editorial-team";
 import { SITE_URL } from "@/lib/site-config";
 import { extractToc } from "@/lib/toc";
 import { JsonLd } from "@/lib/json-ld";
@@ -116,6 +118,7 @@ export default async function BlogPostPage({
             <ArticleMeta
               author={post.author}
               reviewedBy={post.reviewed_by}
+              publisher={EDITORIAL_PUBLISHER}
               readingMinutes={readingMinutesFromWords(post.word_count)}
               date={post.published_at}
               dateLabel="Published"
@@ -133,6 +136,7 @@ export default async function BlogPostPage({
                 ))}
               </div>
             )}
+            <EditorialTeamNote variant="article" />
           </>
         }
         toc={toc}

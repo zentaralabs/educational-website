@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { EmailSignupForm } from "@/components/site/EmailSignupForm";
-import { PostCard } from "@/components/site/PostCard";
 import { SearchBar } from "@/components/site/SearchBar";
 import { StudentTypeToggle } from "@/components/site/StudentTypeToggle";
 import { WhyTrust } from "@/components/site/WhyTrust";
+import { PHOTO_CREDITS } from "@/lib/photo-credits";
 import {
   BarsIcon,
   BookIcon,
@@ -65,19 +65,21 @@ export const metadata = pageMetadata({
 // Task grid. The first six are the icon tiles; the last two run as text
 // links below it. Every href here also lives in the header nav or footer.
 const PRIMARY_TASKS = [
-  { label: "Browse universities", href: "/universities", desc: "Every Australian university, by state, cost and entry.", Icon: BuildingIcon },
-  { label: "Application deadlines", href: "/deadlines", desc: "Apply-by dates for every intake.", Icon: CalendarIcon },
-  { label: "Compare universities", href: "/compare/universities", desc: "Tuition, selectivity and entry, side by side.", Icon: BarsIcon },
-  { label: "Find scholarships", href: "/scholarships", desc: "Funding you can actually apply for.", Icon: CoinIcon },
-  { label: "Visa pathways", href: "/visas", desc: "Student, graduate and skilled subclasses.", Icon: PassportIcon },
-  { label: "Cost calculator", href: "/cost-calculator", desc: "Tuition, rent, visa and flights for your degree.", Icon: CalculatorIcon },
+  { label: "Browse universities", href: "/universities", desc: "By location and listed entry details.", Icon: BuildingIcon },
+  { label: "Application deadlines", href: "/deadlines", desc: "Published intake closing dates.", Icon: CalendarIcon },
+  { label: "Compare universities", href: "/compare/universities", desc: "Compare listed costs and entry.", Icon: BarsIcon },
+  { label: "Find scholarships", href: "/scholarships", desc: "Explore funding and eligibility.", Icon: CoinIcon },
+  { label: "Visa pathways", href: "/visas", desc: "Explore visa requirements.", Icon: PassportIcon },
+  { label: "Cost calculator", href: "/cost-calculator", desc: "Estimate your study budget.", Icon: CalculatorIcon },
 ];
 
 // Each entry is a distinct visitor goal, not a promise of visa eligibility or jobs.
 const JOURNEYS = [
   {
     title: "Study in Australia",
-    description: "Find a course, compare universities and plan your application.",
+    description: "Find courses and plan your application.",
+    tone: "bg-[#edf5ee] border-[#cfdfd1]",
+    iconTone: "bg-white/80 text-[#35674b]",
     href: "/universities",
     action: "Explore universities",
     links: [
@@ -88,7 +90,9 @@ const JOURNEYS = [
   },
   {
     title: "Work & career pathways",
-    description: "Explore skilled occupations, qualifications and assessment pathways.",
+    description: "Explore occupations and qualifications.",
+    tone: "bg-[#eef2fa] border-[#d5def0]",
+    iconTone: "bg-white/80 text-[#344d78]",
     href: "/occupations",
     action: "Explore occupations",
     links: [
@@ -99,7 +103,9 @@ const JOURNEYS = [
   },
   {
     title: "Australian visas",
-    description: "Understand student, graduate, skilled and other visa options.",
+    description: "Understand visa options and requirements.",
+    tone: "bg-[#f5f1e7] border-[#e5ddc8]",
+    iconTone: "bg-white/80 text-[#85652d]",
     href: "/visas",
     action: "Browse visa types",
     links: [
@@ -115,27 +121,31 @@ const SECONDARY_TASKS = [
   { label: "Applying from a specific country", href: "/international", Icon: GlobeIcon },
 ];
 
-const POPULAR = [
-  { label: "February 2027 intake deadlines", href: "/deadlines/february-2027-intake" },
-  { label: "July 2027 intake deadlines", href: "/deadlines/july-2027-intake" },
+const SHORTLIST_GROUPS = [
   {
-    label: "Most affordable universities",
-    href: "/best/affordable-australian-universities-for-international-students",
+    title: "Choose an intake",
+    Icon: CalendarIcon,
+    links: [
+      { label: "February 2027", href: "/deadlines/february-2027-intake" },
+      { label: "July 2027", href: "/deadlines/july-2027-intake" },
+    ],
   },
   {
-    label: "Regional universities for skilled migration",
-    href: "/best/regional-australian-universities-for-skilled-migration",
+    title: "Plan your budget",
+    Icon: CoinIcon,
+    links: [
+      { label: "Affordable universities", href: "/best/affordable-australian-universities-for-international-students" },
+      { label: "No application fee", href: "/best/australian-universities-with-no-application-fee" },
+    ],
   },
   {
-    label: "Universities with no application fee",
-    href: "/best/australian-universities-with-no-application-fee",
+    title: "Explore more options",
+    Icon: GlobeIcon,
+    links: [
+      { label: "Regional universities", href: "/best/regional-australian-universities-for-skilled-migration" },
+      { label: "Automatic scholarships", href: "/best/australian-universities-with-automatic-scholarships" },
+    ],
   },
-  {
-    label: "Universities with automatic scholarships",
-    href: "/best/australian-universities-with-automatic-scholarships",
-  },
-  { label: "Applying from Nepal", href: "/international/nepal" },
-  { label: "Applying from India", href: "/international/india" },
 ];
 
 function daysUntil(dateStr: string): number {
@@ -183,67 +193,68 @@ export default async function Home() {
 
       <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
 
-          {/* Australia-first positioning and a clear next step for each visitor. */}
-          <section aria-labelledby="home-title" className="border-t-[3px] border-ink pt-5 pb-6 sm:pt-7 sm:pb-8">
-            <div className="relative grid items-center gap-4 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
+          {/* Search is primary; the one existing, locally hosted photograph adds context. */}
+          <section aria-labelledby="home-title" className="rounded-2xl border border-line bg-mist/40 p-4 sm:p-7 lg:p-8">
+            <div className="grid items-center gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
               <div className="min-w-0">
                 <p className="inline-flex flex-wrap items-center gap-2 font-utility text-xs font-semibold tracking-wide text-status-open uppercase">
-                  <GlobeIcon className="h-4 w-4" /> Australia
-                  <span className="font-body font-medium normal-case tracking-normal text-slate">· Independent guide</span>
+                  <GlobeIcon className="h-4 w-4" /> Independent guide
                 </p>
                 <h1 id="home-title" className="mt-3 max-w-xl font-display text-[2rem] leading-[1.08] font-semibold tracking-tight text-ink text-balance sm:text-4xl lg:text-[2.8rem]">
-                  Study, work &amp; visas in <span className="text-ink">Australia.</span>
+                  Study, work &amp; visas in Australia.
                 </h1>
                 <p className="mt-3 max-w-lg font-body text-base leading-relaxed text-slate">
-                  Find courses, compare costs, and check Australian visa and career requirements.
+                  Find courses, compare costs and explore visa and career requirements.
                 </p>
-                <p className="mt-3 flex items-center gap-2 font-body text-sm font-medium text-ink">
-                  <CheckBadgeIcon className="h-5 w-5 text-status-open" />
-                  Independent information. No paid rankings.
+                <SearchBar className="mt-5" variant="pill" placeholder="Courses or visas" />
+                <nav aria-label="Quick pathways" className="mt-3 grid grid-cols-3 gap-2 lg:hidden">
+                  {[
+                    { label: "Study", href: "/universities" },
+                    { label: "Work", href: "/occupations" },
+                    { label: "Visas", href: "/visas" },
+                  ].map((path) => (
+                    <Link key={path.href} href={path.href} prefetch={false} className="flex min-h-11 items-center justify-center rounded-lg border border-line bg-paper font-body text-sm font-semibold text-ink hover:underline">
+                      {path.label} →
+                    </Link>
+                  ))}
+                </nav>
+                <p className="mt-3 flex items-center gap-2 font-body text-xs font-medium text-slate">
+                  <CheckBadgeIcon className="h-4 w-4 shrink-0 text-status-open" />
+                  No paid rankings.
                 </p>
               </div>
-
-              <div className="min-w-0 border-l-2 border-status-pending bg-mist/45 p-4 sm:p-5">
-                <p className="font-display text-xl font-semibold text-ink">What are you looking for?</p>
-                <p className="mt-1 font-body text-sm text-slate">Search Australian universities, courses, visas and scholarships.</p>
-                <SearchBar className="mt-3" variant="pill" placeholder="Search courses, visas and more" />
-                <p className="mt-3 font-body text-xs text-slate">Not sure where to start? Choose your pathway below.</p>
-              </div>
-
-              <nav aria-label="Quick pathways" className="grid grid-cols-3 gap-2 lg:hidden">
-                {[
-                  { label: "Study", href: "/universities" },
-                  { label: "Work", href: "/occupations" },
-                  { label: "Visas", href: "/visas" },
-                ].map((path) => (
-                  <Link key={path.href} href={path.href} prefetch={false} className="flex min-h-11 items-center justify-center rounded-lg border border-line bg-paper font-body text-sm font-semibold text-brand hover:underline">
-                    {path.label} →
-                  </Link>
-                ))}
-              </nav>
-
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/photos/student-library-384.webp"
+                srcSet="/photos/student-library-384.webp 384w, /photos/student-library-768.webp 768w, /photos/student-library-950.webp 950w"
+                sizes="(min-width:1024px) 430px, calc(100vw - 4rem)"
+                width={950}
+                height={535}
+                loading="lazy"
+                decoding="async"
+                alt={PHOTO_CREDITS["student-library"].alt}
+                className="mx-auto aspect-[950/535] h-auto w-full max-w-lg rounded-xl border border-line object-cover"
+              />
             </div>
           </section>
 
           {/* The first three paths are links, not new routes or client requests. */}
           <section aria-labelledby="journeys-title" className="mt-5 sm:mt-6">
             <h2 id="journeys-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">Choose your pathway</h2>
-            <ul className="mt-3 grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
-              {JOURNEYS.map(({ title, description, href, action, links, Icon }) => (
-                <li key={href} className="flex min-w-0 flex-col py-4 md:px-5 md:first:pl-0 md:last:pr-0">
-                  <div className="flex items-center gap-3">
-                    <span aria-hidden="true" className="flex shrink-0 items-center text-status-open">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="font-display text-lg leading-snug font-semibold text-ink">{title}</h3>
-                  </div>
-                  <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-slate">{description}</p>
-                  <Link href={href} prefetch={false} className="mt-2 inline-flex min-h-10 items-center self-start font-body text-sm font-semibold text-brand underline underline-offset-4 hover:text-ink transition-colors">
-                    {action} →
+            <ul className="mt-3 grid gap-3 md:grid-cols-3">
+              {JOURNEYS.map(({ title, description, href, action, links, Icon, tone, iconTone }) => (
+                <li key={href} className={`flex min-w-0 flex-col rounded-2xl border p-4 sm:p-5 ${tone}`}>
+                  <span aria-hidden="true" className={`mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl ${iconTone}`}>
+                    <Icon className="h-7 w-7" />
+                  </span>
+                  <h3 className="font-display text-xl leading-snug font-semibold text-ink">{title}</h3>
+                  <p className="mt-1.5 flex-1 font-body text-sm leading-relaxed text-slate">{description}</p>
+                  <Link href={href} prefetch={false} className="mt-4 flex min-h-11 items-center justify-between gap-2 rounded-lg bg-ink px-3 py-2 font-body text-sm font-semibold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+                    {action}<span aria-hidden="true">→</span>
                   </Link>
-                  <div className="mt-1 flex flex-wrap gap-x-4">
+                  <div className="mt-2 flex flex-wrap gap-x-4">
                     {links.map((link) => (
-                      <Link key={link.href} href={link.href} prefetch={false} className="inline-flex min-h-9 items-center font-body text-xs font-medium text-slate underline underline-offset-3 hover:text-ink">
+                      <Link key={link.href} href={link.href} prefetch={false} className="inline-flex min-h-10 items-center font-body text-xs font-medium text-ink underline underline-offset-3 hover:text-brand">
                         {link.label}
                       </Link>
                     ))}
@@ -251,7 +262,7 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-line py-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-mist px-4 py-3">
               <div className="min-w-0">
                 <p className="font-body text-sm font-semibold text-ink">Planning to study?</p>
                 <p className="font-body text-xs text-slate">Personalize fees and entry information.</p>
@@ -280,29 +291,48 @@ export default async function Home() {
             </Link>
           )}
 
-          {/* POPULAR RIGHT NOW — quick jumps, sits under the search */}
-          <section className="mt-7 sm:mt-8">
-            <div className="border-y border-line py-5 sm:py-6">
-              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h2 className="font-utility text-[0.8rem] font-semibold tracking-wide text-brand uppercase">
-                  Plan your next step
-                </h2>
-                <Link prefetch={false} href="/best" className={moreLinkClass}>
-                  Browse all shortlists &rarr;
-                </Link>
-              </div>
-              <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-                {POPULAR.slice(0, 6).map((p) => (
-                  <li key={p.href} className="border-t border-line/70 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 lg:[&:nth-child(3)]:border-t-0">
-                    <Link prefetch={false}
-                      href={p.href}
-                      className="block py-2.5 font-body text-[0.95rem] font-medium text-ink transition-colors hover:text-brand"
-                    >
-                      {p.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {/* Practical tools: concise horizontal link rows rather than another card wall. */}
+          <section aria-labelledby="planning-tools-title" className="mt-9 sm:mt-12">
+            <h2 id="planning-tools-title" className={sectionTitleClass}>Useful planning tools</h2>
+            <ul className="mt-4 grid rounded-2xl border border-line bg-paper px-3 sm:grid-cols-2 sm:px-4 lg:grid-cols-4">
+              {[...PRIMARY_TASKS, ...SECONDARY_TASKS.map((task) => ({ ...task, desc: task.href === "/study" ? "Explore fields of study." : "Find guidance for your country." }))].map(({ label, href, desc, Icon }) => (
+                <li key={href} className="min-w-0 border-b border-line/60 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
+                  <Link prefetch={false} href={href} className="group flex min-h-[4.5rem] items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-mist/65 sm:px-3">
+                    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf5ee] text-status-open"><Icon className="h-5 w-5" /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-body text-sm font-semibold text-ink group-hover:underline">{label}</span>
+                      <span className="mt-0.5 block font-body text-xs text-slate">{desc}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-slate group-hover:text-brand">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-sm">
+              <span className="font-semibold text-slate">Country guides:</span>
+              <Link prefetch={false} href="/international/nepal" className="inline-flex min-h-10 items-center font-medium text-status-open underline underline-offset-2">Nepal</Link>
+              <Link prefetch={false} href="/international/india" className="inline-flex min-h-10 items-center font-medium text-status-open underline underline-offset-2">India</Link>
+              <Link prefetch={false} href="/international" className="inline-flex min-h-10 items-center font-medium text-status-open underline underline-offset-2">All countries →</Link>
+            </div>
+          </section>
+
+          {/* Decision shortcuts grouped by what a visitor needs. */}
+          <section aria-labelledby="next-step-title" className="mt-9 sm:mt-12">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 id="next-step-title" className={sectionTitleClass}>Plan your next step</h2>
+              <Link prefetch={false} href="/best" className={moreLinkClass}>Browse all shortlists &rarr;</Link>
+            </div>
+            <div className="grid gap-3 md:grid-cols-3">
+              {SHORTLIST_GROUPS.map(({ title, Icon, links }) => (
+                <div key={title} className="rounded-xl border border-line bg-mist/35 p-4">
+                  <h3 className="flex items-center gap-2 font-body text-sm font-semibold text-ink"><Icon className="h-5 w-5 shrink-0 text-status-open" />{title}</h3>
+                  <ul className="mt-2 divide-y divide-line">
+                    {links.map(({ label, href }) => (
+                      <li key={href}><Link prefetch={false} href={href} className="group flex min-h-11 items-center justify-between gap-2 py-2 font-body text-sm font-medium text-ink hover:underline">{label}<span aria-hidden="true" className="text-status-open">→</span></Link></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </section>
 
@@ -316,14 +346,14 @@ export default async function Home() {
                 </Link>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-line">
-                <table className="w-full min-w-[36rem] border-collapse text-left">
-<caption className="sr-only">Next application deadlines for international students, by university and intake</caption>
+                <table className="w-full border-collapse text-left sm:min-w-[36rem]">
+                  <caption className="sr-only">Next application deadlines for international students, by university and intake</caption>
                   <thead>
                     <tr className="bg-brand/10">
-                      <th scope="col" className={thClass}>University</th>
-                      <th scope="col" className={thClass}>Intake</th>
-                      <th scope="col" className={thClass}>Apply by</th>
-                      <th scope="col" className={thClass}>Status</th>
+                      <th scope="col" className={thClass}>University<span className="sm:hidden"> / intake</span></th>
+                      <th scope="col" className={`hidden sm:table-cell ${thClass}`}>Intake</th>
+                      <th scope="col" className={thClass}>Apply by<span className="sm:hidden"> / status</span></th>
+                      <th scope="col" className={`hidden sm:table-cell ${thClass}`}>Status</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -334,42 +364,29 @@ export default async function Home() {
                           "open";
                       const days = daysUntil(d.deadline_date);
                       const soon = !rolling && days <= 21;
+                      const intake = <>{d.deadline_type?.name}{d.degree_level ? ` · ${d.degree_level.name}` : ""}</>;
+                      const status = (
+                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-utility text-xs font-semibold ${rolling ? "bg-status-open/10 text-status-open" : soon ? "border border-status-pending/30 bg-status-pending/10 text-status-pending" : "bg-mist text-slate"}`}>
+                          {rolling ? "Accepting now" : soon ? `Closing in ${days}d` : "Upcoming"}
+                        </span>
+                      );
                       return (
                         <tr key={d.id} className="border-t border-line">
-                          <td className="px-4 py-3">
+                          <td className="px-3 py-3 align-top sm:px-4 sm:align-middle">
                             <Link prefetch={false}
                               href={`/universities/${d.university?.slug}`}
                               className="font-body text-sm font-semibold text-ink hover:underline"
                             >
                               {d.university?.name}
                             </Link>
+                            <span className="mt-1 block text-xs text-slate sm:hidden">{intake}</span>
                           </td>
-                          <td className="px-4 py-3 font-body text-sm text-ink/75">
-                            {d.deadline_type?.name}
-                            {d.degree_level ? ` · ${d.degree_level.name}` : ""}
+                          <td className="hidden px-4 py-3 font-body text-sm text-ink/75 sm:table-cell">{intake}</td>
+                          <td className="px-3 py-3 align-top font-utility text-sm text-ink/75 sm:px-4 sm:align-middle">
+                            <span className="whitespace-nowrap">{rolling ? "Rolling" : formatDeadlineDate(d.deadline_date, d.date_kind)}</span>
+                            <span className="mt-1 block sm:hidden">{status}</span>
                           </td>
-                          <td className="px-4 py-3 font-utility text-sm text-ink/75">
-                            {rolling
-                              ? "Rolling"
-                              : formatDeadlineDate(d.deadline_date, d.date_kind)}
-                          </td>
-                          <td className="px-4 py-3">
-                            <span
-                              className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-utility text-xs font-semibold ${
-                                rolling
-                                  ? "bg-status-open/10 text-status-open"
-                                  : soon
-                                    ? "border border-status-pending/30 bg-status-pending/10 text-status-pending"
-                                    : "bg-mist text-slate"
-                              }`}
-                            >
-                              {rolling
-                                ? "Accepting now"
-                                : soon
-                                  ? `Closing in ${days}d`
-                                  : "Upcoming"}
-                            </span>
-                          </td>
+                          <td className="hidden px-4 py-3 sm:table-cell">{status}</td>
                         </tr>
                       );
                     })}
@@ -377,56 +394,21 @@ export default async function Home() {
                 </table>
               </div>
               <p className="mt-2 font-utility text-xs text-slate">
-                Firm closing dates a university publishes. Each row links to
-                that university&rsquo;s page and the source it came from.
+                Published closing dates. Each row links to the university&rsquo;s page
+                for further details and sources.
               </p>
 
               <div className="mt-4 rounded-2xl border border-line bg-mist p-5 sm:p-6">
                 <p className="mb-3 font-body text-sm font-medium text-ink">
-                  Want to know when a deadline or visa rule changes? Leave
-                  your email &mdash; no spam, unsubscribe anytime.
+                  Register interest in planned deadline and visa updates.
+                  Automatic alerts are not yet available. See our{" "}
+                  <Link href="/privacy" prefetch={false} className="underline underline-offset-2">privacy policy</Link>{" "}
+                  or <Link href="/contact" prefetch={false} className="underline underline-offset-2">contact us</Link> to withdraw your interest.
                 </p>
                 <EmailSignupForm source="homepage-deadlines" />
               </div>
             </section>
           )}
-
-          {/* START HERE */}
-          <section className="mt-12">
-            <div className="border-y border-line py-6">
-              <h2 className={sectionTitleClass}>Useful planning tools</h2>
-              <ul className="task-list mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-                {PRIMARY_TASKS.map(({ label, href, desc, Icon }) => (
-                  <li key={href}>
-                    <Link prefetch={false}
-                      href={href}
-                      className="task-card group flex h-full flex-col gap-1 border-b border-line py-4 transition-colors"
-                    >
-                      <span className="task-icon"><Icon className="h-5 w-5" /></span>
-                      <span className="mt-0.5 font-body text-[0.95rem] font-semibold text-ink group-hover:underline">
-                        {label}
-                      </span>
-                      <span className="font-body text-sm text-slate">
-                        {desc}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                {SECONDARY_TASKS.map(({ label, href, Icon }) => (
-                  <Link prefetch={false}
-                    key={href}
-                    href={href}
-                    className="inline-flex items-center gap-2 font-body text-sm font-semibold text-status-open"
-                  >
-                    <Icon className="h-4 w-4 text-slate" />
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
 
           {/* EXPLORE UNIVERSITIES */}
           {featured.length > 0 && (
@@ -442,24 +424,25 @@ export default async function Home() {
                   <li key={u.slug}>
                     <Link prefetch={false}
                       href={`/universities/${u.slug}`}
-                      className="group flex h-full flex-col gap-1.5 border-b border-line px-1 py-3 hover:bg-mist/35"
+                      className="group flex h-full items-center gap-3 rounded-xl border border-line px-4 py-3 hover:bg-mist/35"
                     >
-                      <span className="font-body text-[0.98rem] font-semibold text-ink group-hover:underline">
-                        {u.name}
-                      </span>
+                      <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf5ee] text-status-open"><BuildingIcon className="h-5 w-5" /></span>
+                      <span className="min-w-0 flex-1">
+                      <span className="block font-body text-[0.98rem] font-semibold text-ink group-hover:underline">{u.name}</span>
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-utility text-xs text-slate">
                         {u.city && <span>{u.city}</span>}
                         {u.tuition_international != null && (
                           <span className="text-status-open">
-                            from{" "}
+                            Listed tuition:{" "}
                             {formatCurrency(
                               u.tuition_international,
                               u.currency ?? "AUD",
                             )}
-                            /yr
                           </span>
                         )}
                       </span>
+                      </span>
+                      <span aria-hidden="true" className="text-status-open">→</span>
                     </Link>
                   </li>
                 ))}
@@ -467,57 +450,58 @@ export default async function Home() {
             </section>
           )}
 
-          {/* GUIDES + UPDATES */}
+          {/* Editorial discovery: guides for planning, chronological news for keeping current. */}
           {(recentGuides.length > 0 || recentPosts.length > 0) && (
-            <section className="mt-12 grid gap-8 sm:grid-cols-2">
+            <section className="mt-12 grid gap-9 md:grid-cols-2 lg:gap-12">
               {recentGuides.length > 0 && (
                 <div className="min-w-0">
-                  <div className="mb-4 flex items-baseline justify-between gap-3">
+                  <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <h2 className={sectionTitleClass}>From the guides</h2>
-                    <Link prefetch={false} href="/guides" className={moreLinkClass}>
-                      All guides
-                    </Link>
+                    <Link prefetch={false} href="/guides" className={moreLinkClass}>All guides →</Link>
                   </div>
-                  <div className="flex flex-col gap-3">
-                    {recentGuides.map((g) => (
-                      <PostCard prefetch={false}
-                        key={g.slug}
-                        href={`/guides/${g.slug}`}
-                        eyebrow={g.country ? g.country.name : undefined}
-                        title={g.title}
-                        excerpt={g.excerpt}
-                      />
+                  <ul>
+                    {recentGuides.map((g, index) => (
+                      <li key={g.slug} className={index === 0 ? "border-l-4 border-status-open bg-[#edf5ee]" : "border-b border-line"}>
+                        <Link prefetch={false} href={`/guides/${g.slug}`} className={index === 0 ? "group block p-4 sm:p-5 hover:underline focus-visible:outline-2" : "group flex min-h-12 items-center gap-3 py-3 focus-visible:outline-2"}>
+                          <span className="min-w-0 flex-1">
+                            {g.country && <span className="mb-1 block font-utility text-xs font-medium text-status-open">{g.country.name}</span>}
+                            <span className={`block font-display font-semibold text-ink group-hover:underline ${index === 0 ? "text-xl sm:text-2xl leading-snug" : "text-base leading-snug"}`}>{g.title}</span>
+                            {index === 0 && g.excerpt && <span className="mt-2 block font-body text-sm leading-relaxed text-slate">{g.excerpt}</span>}
+                          </span>
+                          {index === 0 ? <span className="mt-3 inline-flex items-center gap-1 font-body text-sm font-semibold text-status-open">Read guide <span aria-hidden="true">→</span></span> : <span aria-hidden="true" className="shrink-0 text-status-open">→</span>}
+                        </Link>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
 
               {recentPosts.length > 0 && (
                 <div className="min-w-0">
-                  <div className="mb-4 flex items-baseline justify-between gap-3">
+                  <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <h2 className={sectionTitleClass}>Latest updates</h2>
-                    <Link prefetch={false} href="/blog" className={moreLinkClass}>
-                      All posts
-                    </Link>
+                    <Link prefetch={false} href="/blog" className={moreLinkClass}>All posts →</Link>
                   </div>
-                  <div className="flex flex-col gap-3">
-                    {recentPosts.map((p) => (
-                      <PostCard prefetch={false}
-                        key={p.slug}
-                        href={`/blog/${p.slug}`}
-                        eyebrow={
-                          p.published_at
-                            ? new Date(p.published_at).toLocaleDateString(
-                                "en-AU",
-                                { day: "numeric", month: "short", year: "numeric" },
-                              )
-                            : undefined
-                        }
-                        title={p.title}
-                        excerpt={p.excerpt}
-                      />
+                  <ul className="border-t-2 border-ink">
+                    {recentPosts.map((p, index) => (
+                      <li key={p.slug} className="border-b border-line">
+                        <Link prefetch={false} href={`/blog/${p.slug}`} className="group grid min-h-14 gap-1.5 py-3 focus-visible:outline-2 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-3">
+                          {p.published_at ? (
+                            <time dateTime={p.published_at} className="font-utility text-xs leading-relaxed font-medium text-slate">
+                              {new Date(p.published_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
+                            </time>
+                          ) : <span aria-hidden="true" />}
+                          <span className="flex min-w-0 items-start gap-3">
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-display text-base leading-snug font-semibold text-ink group-hover:underline">{p.title}</span>
+                              {index === 0 && p.excerpt && <span className="mt-1.5 block font-body text-sm leading-relaxed text-slate">{p.excerpt}</span>}
+                            </span>
+                            <span aria-hidden="true" className="shrink-0 text-status-open">→</span>
+                          </span>
+                        </Link>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
             </section>
@@ -525,8 +509,8 @@ export default async function Home() {
 
           {/* Site scale + country coverage */}
           <p className="mt-12 font-utility text-xs text-slate">
-            {stats.universityCount.toLocaleString()} universities &middot;{" "}
-            {roundedCourses.toLocaleString()}+ courses &middot;{" "}
+            {stats.universityCount.toLocaleString()} {stats.universityCount === 1 ? "university" : "universities"} &middot;{" "}
+            {roundedCourses > 0 ? `${roundedCourses.toLocaleString()}+` : stats.programCount.toLocaleString()} courses &middot;{" "}
             {stats.deadlineCount.toLocaleString()} sourced deadlines.{" "}
             {countries.length > 1 ? (
               <>
@@ -548,7 +532,7 @@ export default async function Home() {
             )}
           </p>
 
-          <WhyTrust className="scroll-reveal mt-8" />
+          <WhyTrust className="mt-8" />
       </div>
 
     </main>

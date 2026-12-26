@@ -10,7 +10,7 @@ import { LastVerified } from "@/components/site/LastVerified";
 import { ArrowUpRightIcon, CheckBadgeIcon } from "@/components/site/icons";
 import { GO8_SLUGS, isRegionalCity } from "@/lib/australia";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
-import { COMPARISON_PAIRS, parseVsSlug, vsSlug } from "@/lib/comparisons";
+import { COMPARISON_PAIRS, parseVsSlug, relatedComparisonPairs, vsSlug } from "@/lib/comparisons";
 import { faqJsonLd, type FaqItem } from "@/lib/faq";
 import {
   authorInitials,
@@ -625,8 +625,7 @@ export default async function ComparisonPage({
               Other comparisons
             </h2>
             <ul className="grid gap-2 sm:grid-cols-2">
-              {COMPARISON_PAIRS.filter(([x, y]) => vsSlug(x, y) !== slug)
-                .slice(0, 6)
+              {relatedComparisonPairs(slug)
                 .map(([x, y]) => (
                   <li key={vsSlug(x, y)}>
                     <Link

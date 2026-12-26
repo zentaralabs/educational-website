@@ -144,9 +144,9 @@ export function HouseAdRails() {
           </>
         )}
         <div className="rail-card rounded-2xl border border-line bg-paper p-4">
-          <p className="font-body text-sm font-semibold text-ink">Get updates by email</p>
+          <p className="font-body text-sm font-semibold text-ink">Register interest in updates</p>
           <p className="mt-2 mb-3 font-body text-xs leading-relaxed text-slate">
-            Deadline and visa changes. Unsubscribe anytime.
+            Planned deadline and visa updates. Automatic alerts are not yet available.
           </p>
           <div className="rail-signup">
             <EmailSignupForm source="side-rail" />

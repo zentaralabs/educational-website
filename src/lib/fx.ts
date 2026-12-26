@@ -33,7 +33,8 @@ export const AUD_RATES: Record<string, number> = {
   HKD: 5.62,
   KHR: 2883,
   LKR: 234.61,
-  MMK: 1500,
+  // No single reliable MMK conversion for Myanmar budgeting: transaction
+  // rates may differ markedly from reference rates. Obtain an authorised bank quote.
   MNT: 2566,
   MYR: 2.89,
   NGN: 959.6,

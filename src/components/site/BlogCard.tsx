@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { authorInitials } from "@/lib/format";
+import { EDITORIAL_PUBLISHER } from "@/lib/editorial-team";
+import { BlogListDates } from "@/components/site/BlogListDates";
 
 /**
  * Card for the /blog grid. Site styling (thin border, small radius, green
@@ -12,6 +13,7 @@ export function BlogCard({
   excerpt,
   tags,
   date,
+  lastChecked,
   author,
   readingMinutes,
   featured = false,
@@ -21,6 +23,7 @@ export function BlogCard({
   excerpt?: string | null;
   tags?: string[] | null;
   date?: string | null;
+  lastChecked?: string | null;
   author?: string | null;
   readingMinutes: number;
   featured?: boolean;
@@ -60,30 +63,17 @@ export function BlogCard({
         </p>
       )}
 
-      <div className="mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-4 font-utility text-xs text-slate">
-        {author && (
-          <span className="flex items-center gap-1.5">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[0.6rem] font-semibold text-paper">
-              {authorInitials(author)}
-            </span>
-            {author}
-          </span>
-        )}
-        {date && (
-          <>
-            {author && <span aria-hidden className="text-ink/25">·</span>}
-            <time dateTime={date}>
-              {new Date(date).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </time>
-          </>
-        )}
-        <span aria-hidden className="text-ink/25">·</span>
-        <span>{readingMinutes} min</span>
+      <div className="mt-auto pt-4">
+        <p className="font-body text-sm font-semibold text-ink">
+          <span className="font-normal text-slate">Published by </span>{EDITORIAL_PUBLISHER}
+        </p>
+        <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-utility text-xs text-slate">
+          {author && <span>Original byline: {author}</span>}
+          {author && <span aria-hidden className="text-ink/25">·</span>}
+          <span>{readingMinutes} min</span>
+        </div>
       </div>
+      <BlogListDates published={date} checked={lastChecked} />
     </Link>
   );
 }

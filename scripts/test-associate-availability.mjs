@@ -39,6 +39,7 @@ mocks["@/features/universities/ProgramOverview"] = { ProgramOverview: componentS
 mocks["@/features/universities/CourseCareerPathways"] = { CourseCareerPathways: componentStub };
 mocks["@/components/site/icons"] = { ArrowUpRightIcon: componentStub, BookIcon: componentStub };
 const actual = {
+  "@/features/universities/priority-course-search": "src/features/universities/priority-course-search.ts",
   "@/lib/course-registration": "src/lib/course-registration.ts",
   "@/lib/json-ld": "src/lib/json-ld.tsx",
 };

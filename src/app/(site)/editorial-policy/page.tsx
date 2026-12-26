@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/site/LegalPage";
+import { EDITORIAL_AI_CONTRIBUTORS, EDITORIAL_PUBLISHER } from "@/lib/editorial-team";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
@@ -11,7 +12,7 @@ export const metadata = pageMetadata({
 
 export default function EditorialPolicyPage() {
   return (
-    <LegalPage title="Editorial Policy" updated="December 23, 2026">
+    <LegalPage title="Editorial Policy" updated="December 26, 2026">
       <p>
         This page sets out how the content on Where To Apply is produced and
         maintained. We aim to link important facts to official sources and
@@ -23,23 +24,24 @@ export default function EditorialPolicyPage() {
       <p>
         Deadlines, tuition figures, application fees, entry requirements,
         English-test minimums, scholarship values, visa costs, and points-test
-        values are treated as facts. Each one is checked against an official
-        source at the time it is entered or updated: a university admissions or
-        fees page, an application platform, or an Australian Government page such
-        as the Department of Home Affairs. The source link and a
-        &ldquo;last verified&rdquo; date appear on every page that carries these
-        figures. The <a href="/methodology">methodology page</a> lists the
+        values require particular care. Verification work prioritises official
+        university admissions and fees pages, application platforms, and
+        government sources such as the Department of Home Affairs. We aim to
+        show sources and dates where available. Individually checked figures
+        are different from indicative catalogue entries, which may contain
+        incomplete or outdated details. The <a href="/methodology">methodology page</a> lists the
         dataset&rsquo;s coverage and the source used for each type of figure.
       </p>
 
       <h2>Why the dates matter</h2>
       <p>
         Most of these numbers change at least once a year. A
-        &ldquo;last verified&rdquo; date more than a few months old means the
-        figure was correct when checked but should be confirmed with the
-        university or the Department before you rely on it. We re-check
-        fast-moving pages, especially visa costs and the living-cost
-        requirement, when a change is announced.
+        &ldquo;last verified&rdquo; date records a previous check, not a
+        guarantee that the figure remains current or that every fact on the page
+        has been verified. We prioritise re-checking fast-moving pages,
+        especially visa costs and financial requirements, when changes are
+        announced. Confirm important details with the university or the Department
+        before relying on them.
       </p>
 
       <h2>Guides and write-ups</h2>
@@ -55,6 +57,30 @@ export default function EditorialPolicyPage() {
         estimates and state how confident we are.
       </p>
 
+      <h2 id="editorial-team" className="scroll-mt-24">Our AI-assisted editorial team</h2>
+      <p>
+        Roman Lama maintains Where To Apply. We use the names below for AI
+        assistants that help with different tasks across the project. These are
+        AI roles, not separate human staff or professional advisers.
+      </p>
+      <ul>
+        {EDITORIAL_AI_CONTRIBUTORS.map(({ name, role }) => (
+          <li key={name}><strong>{name} (AI):</strong> {role}.</li>
+        ))}
+      </ul>
+      <p>
+        {EDITORIAL_PUBLISHER} is our institutional publisher credit, not a
+        replacement for an original article byline.
+      </p>
+      <p>
+        This is a description of our site-wide workflow, not a record of who
+        authored, reviewed or verified a particular article. Article bylines
+        and any named reviewers reflect the contributor information recorded
+        for that article. A list of AI assistants is not evidence that an
+        individual article has been checked. For important decisions, consult
+        the original official sources.
+      </p>
+
       <h2>Corrections</h2>
       <p>
         If something is wrong, email{" "}
@@ -68,10 +94,11 @@ export default function EditorialPolicyPage() {
       <p>
         Where To Apply is independent and is not a migration agency or an
         education agent. It does not place students or receive placement
-        commissions. The site is supported by display advertising and, in some
-        cases, affiliate or referral relationships with scholarship and
-        financial-aid providers. Those relationships never affect whether
-        something is included, how it is described, or where it ranks. A
+        commissions. We are seeking sustainable funding, including AdSense approval, and
+        do not currently serve display ads. Any future advertising or referral
+        links will be disclosed where applicable. Paid relationships must not
+        affect whether something is included, how it is described, or where it
+        ranks. A
         university, program, or scholarship appearing here is not an
         endorsement. See the <a href="/about">about page</a> and{" "}
         <a href="/disclaimer">disclaimer</a> for more.

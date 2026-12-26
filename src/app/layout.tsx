@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Fraunces, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/site/Analytics";
@@ -91,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={organizationJsonLd} />
         {children}
         <CookieConsentBanner />
-        <Analytics />
+        <Suspense fallback={null}><Analytics /></Suspense>
       </body>
     </html>
   );

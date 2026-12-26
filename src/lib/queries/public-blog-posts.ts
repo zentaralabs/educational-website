@@ -6,12 +6,13 @@ export type PublicBlogPostListRow = {
   excerpt: string | null;
   tags: string[] | null;
   published_at: string | null;
+  last_verified_at: string | null;
   word_count: number | null;
   author: { name: string } | null;
 };
 
 const LIST_SELECT =
-  "slug, title, excerpt, tags, published_at, word_count, author:authors!author_id(name)";
+  "slug, title, excerpt, tags, published_at, last_verified_at, word_count, author:authors!author_id(name)";
 
 const PAGE_SIZE = 12;
 
@@ -119,18 +120,18 @@ export async function listRecentBlogPosts(
  * the whole set is cheap; revisit if it grows past a few hundred.
  */
 export async function listAllPublishedBlogPostsForSearch(): Promise<
-  Pick<PublicBlogPostListRow, "slug" | "title" | "excerpt" | "tags" | "published_at">[]
+  Pick<PublicBlogPostListRow, "slug" | "title" | "excerpt" | "tags" | "published_at" | "last_verified_at">[]
 > {
   const supabase = createPublicClient(["blog_posts:list"]);
   const { data, error } = await supabase
     .from("blog_posts")
-    .select("slug, title, excerpt, tags, published_at")
+    .select("slug, title, excerpt, tags, published_at, last_verified_at")
     .eq("status", "published")
     .order("published_at", { ascending: false });
   if (error) throw error;
   return (data ?? []) as unknown as Pick<
     PublicBlogPostListRow,
-    "slug" | "title" | "excerpt" | "tags" | "published_at"
+    "slug" | "title" | "excerpt" | "tags" | "published_at" | "last_verified_at"
   >[];
 }
 

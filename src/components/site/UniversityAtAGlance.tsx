@@ -93,8 +93,8 @@ export function UniversityAtAGlance(p: AtAGlanceProps) {
           value={p.intakeTypes.length ? p.intakeTypes.join(" · ") : null}
         />
         <Fact
-          label="Regional (migration)"
-          value={p.isMetro ? "No" : p.isRegional ? "Yes" : null}
+          label="Listed location (indicative)"
+          value={p.isMetro ? "Metro" : p.isRegional ? "Likely regional" : null}
         />
         <Fact label="Selectivity" value={p.selectivity} />
         <Fact

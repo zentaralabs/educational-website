@@ -56,3 +56,28 @@ export function parseVsSlug(slug: string): [string, string] | null {
 export function vsSlug(a: string, b: string): string {
   return `${a}-vs-${b}`;
 }
+
+/** Return useful adjacent comparisons, balancing the two universities. */
+export function relatedComparisonPairs(slug: string, limit = 6): [string, string][] {
+  const current = parseVsSlug(slug);
+  if (!current) return COMPARISON_PAIRS.slice(0, limit);
+  const [left, right] = current;
+  // Preserve curated ordering, including when the caller uses a reversed pair.
+  const ranked = COMPARISON_PAIRS.filter(
+    ([a, b]) => !(a === left && b === right) && !(a === right && b === left),
+  );
+  const includes = (pair: [string, string], university: string) =>
+    pair.includes(university);
+  // The left/right order of a reverse URL must not change recommendations.
+  const orderedUniversities = [left, right].sort();
+  const first = ranked.filter((pair) => includes(pair, orderedUniversities[0]));
+  const second = ranked.filter((pair) => includes(pair, orderedUniversities[1]));
+  const related: [string, string][] = [];
+  for (let i = 0; i < Math.max(first.length, second.length); i++) {
+    if (first[i]) related.push(first[i]);
+    if (second[i]) related.push(second[i]);
+  }
+  return [...related, ...ranked.filter(
+    (pair) => !includes(pair, left) && !includes(pair, right),
+  )].slice(0, limit);
+}

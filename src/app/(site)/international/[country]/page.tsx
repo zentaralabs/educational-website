@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CHINA_GUIDE_PATHS } from "@/features/international/china-planning-guide-data";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { PageJumpLinks } from "@/components/site/PageJumpLinks";
+import { CountryApplication } from "@/features/international/CountryApplication";
 import { Fact, FactBox, ProfileSection } from "@/components/site/ProfileSection";
 import { FaqSection } from "@/components/site/FaqSection";
 import { LastVerified } from "@/components/site/LastVerified";
@@ -18,6 +20,7 @@ import { getApplyGuide } from "@/lib/apply-guides";
 import { JsonLd } from "@/lib/json-ld";
 import { composeTitle, pageMetadata } from "@/lib/page-metadata";
 import { AUD_RATES, RATES_AS_OF, formatLocalRange } from "@/lib/fx";
+import { studentVisaBaseChargeForPassport, STUDENT_VISA_CHARGES_SOURCE, STUDENT_VISA_CHARGES_REVIEWED, STUDENT_VISA_PRICING_URL } from "@/lib/student-visa-charges";
 
 export const revalidate = 3600;
 
@@ -58,6 +61,9 @@ export default async function OriginCountryPage({
   if (!c) notFound();
 
   const hasApplyGuide = Boolean(getApplyGuide(country));
+  const isMyanmar = c.code === "MM";
+  const visaBaseCharge = studentVisaBaseChargeForPassport(c.code);
+  const formattedVisaCharge = "A$" + visaBaseCharge.toLocaleString("en-AU");
 
   // The same A$40,000 to A$80,000 first-year band shown in the fact box, in
   // the reader's own currency and counting unit. Null for a country with no
@@ -149,14 +155,23 @@ export default async function OriginCountryPage({
         ))}
       </div>
 
-      <ProfileSection title="At a glance">
+      <PageJumpLinks items={[
+        { id: "at-a-glance", label: "At a glance" },
+        { id: "applying", label: "How to apply" },
+        { id: "costs", label: "Costs" },
+        { id: "qualifications", label: "Entry requirements" },
+        { id: "student-visa", label: "Student visa" },
+        c.faq.length > 0 && { id: "common-questions", label: "Common questions" },
+      ]} />
+
+      <ProfileSection id="at-a-glance" title="At a glance">
         <FactBox>
-          <Fact label="First-year budget" value="A$40,000 to A$80,000" />
-          <Fact label="Tuition (per year)" value="A$28,000 to A$55,000" />
+          <Fact label="First-year budget" value={isMyanmar ? "Calculate for your course" : "A$40,000 to A$80,000"} />
+          <Fact label="Tuition (per year)" value={isMyanmar ? "Check university quote" : "A$28,000 to A$55,000"} />
           <Fact label="Living costs (visa minimum)" value="A$29,710 / 12 months" />
-          <Fact label="Student visa (500) fee" value="A$2,500" />
+          <Fact label="Student visa (500) base charge" value={formattedVisaCharge} />
           <Fact label="Work rights" value="48 hrs / fortnight in session" />
-          <Fact label="Health cover (OSHC)" value="Required, full visa period" />
+          <Fact label="Health cover (OSHC)" value="Required unless exempt" />
         </FactBox>
         {localBudget && (
           <p className="mt-3 font-body text-sm text-ink">
@@ -173,18 +188,18 @@ export default async function OriginCountryPage({
           </p>
         )}
         <p className="mt-2 font-body text-xs text-slate">
-          Living costs and the visa fee are set by the Australian Government and
-          are the same for every nationality. Tuition varies widely by
-          university and course.
+          Base charge shown for a main applicant using a valid {c.name} passport, with
+          the ordinary higher education course assumption. Concessions, waivers and
+          additional charges may apply; fees and application eligibility are separate.
+          Visa pricing checked <time dateTime={STUDENT_VISA_CHARGES_REVIEWED}>25 December 2026</time>.
+          {" "}<a href={STUDENT_VISA_PRICING_URL} className="text-brand underline">Check your visa fee</a>{" "}
+          (<a href={STUDENT_VISA_CHARGES_SOURCE} className="text-brand underline">official legislation</a>).
+          The visa living-cost benchmark is not your actual living budget.
         </p>
       </ProfileSection>
 
-      <ProfileSection narrow title={`Applying from ${c.name}`}>
-        <div className="flow-copy">
-          {c.applying.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
-        </div>
+      <ProfileSection id="applying" narrow title={`Applying from ${c.name}`}>
+        <CountryApplication country={c} />
         {hasApplyGuide && (
           <Link
             href={`/international/${country}/how-to-apply`}
@@ -213,28 +228,38 @@ export default async function OriginCountryPage({
         </ProfileSection>
       )}
 
-      <ProfileSection narrow title="What it costs">
+      <ProfileSection id="costs" narrow title="What it costs">
         <div className="flow-copy">
           {localBudget && (
             <p>
               A first year in Australia costs roughly {localBudget} for a
               student from {c.name}, converted from A$40,000 to A$80,000 at the
-              rate above. Tuition is the part that moves: the rest (living
-              costs, the visa, health cover) is fixed by the Australian
-              Government and identical for every nationality.
+              rate above. This is a planning illustration, not a quote. Actual tuition,
+              living costs and health cover vary, and the visa charge depends on your
+              application circumstances.
+            </p>
+          )}
+          {isMyanmar ? (
+            <p>
+              Price your studies using the university&apos;s actual AUD tuition quote and
+              your expected living expenses. Myanmar&apos;s exchange rates can differ
+              substantially between reference and transaction rates. Obtain a
+              current lawful payment quote from an authorised bank; do not use a
+              generic kyat currency conversion as the amount you can transfer.
+            </p>
+          ) : (
+            <p>
+              Tuition runs from the low A$30,000s at regional and newer
+              universities to the high A$40,000s and beyond at the Group of Eight.
+              Living costs depend on the city: budget around A$30,000 a year, more
+              in Sydney and Melbourne, less in Adelaide, Perth, and regional
+              centres.
             </p>
           )}
           <p>
-            Tuition runs from the low A$30,000s at regional and newer
-            universities to the high A$40,000s and beyond at the Group of Eight.
-            Living costs depend on the city: budget around A$30,000 a year, more
-            in Sydney and Melbourne, less in Adelaide, Perth, and regional
-            centres.
-          </p>
-          <p>
-            On top of that: the A$2,500 student visa, roughly A$500 to A$700 a
-            year for single Overseas Student Health Cover, flights, and initial
-            setup. See the{" "}
+            Add the {formattedVisaCharge} student visa base charge (subject to your
+            circumstances), a current Overseas Student Health Cover quote, flights,
+            and initial setup. See the{" "}
             <Link
               href="/cost-of-living"
               className="font-medium text-status-open underline underline-offset-2"
@@ -293,7 +318,7 @@ export default async function OriginCountryPage({
         </ProfileSection>
       )}
 
-      <ProfileSection title="Your qualifications and English">
+      <ProfileSection id="qualifications" title="Your qualifications and English">
         <div className="flow-copy">
           {c.credentials.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
@@ -336,7 +361,7 @@ export default async function OriginCountryPage({
         )}
       </ProfileSection>
 
-      <ProfileSection narrow title="The student visa">
+      <ProfileSection id="student-visa" narrow title="The student visa">
         <div className="flow-copy">
           <p>
             International students hold the subclass 500 student visa. You apply
@@ -365,16 +390,17 @@ export default async function OriginCountryPage({
       <ProfileSection narrow title="After you graduate">
         <div className="flow-copy">
           <p>
-            Most bachelor&rsquo;s and master&rsquo;s graduates qualify for a{" "}
+            Eligible graduates of Australian degrees may apply for a{" "}
             <Link
               href="/visas/temporary-graduate-485"
               className="font-medium text-status-open underline underline-offset-2"
             >
               Temporary Graduate visa (subclass 485)
             </Link>
-            , which gives two to three years of full work rights. That skilled
-            work is the usual step toward permanent residence through the
-            points-tested visas.
+            , if they meet the age, qualification, study, English and other
+            requirements that apply when they lodge. Temporary work rights and
+            future skilled migration or permanent residence are not guaranteed.
+            {isMyanmar && " Australia Awards recipients must leave Australia for at least two years after completing the scholarship; check your individual award and visa conditions."}
           </p>
           <p>
             Check where you stand with the{" "}
@@ -396,7 +422,7 @@ export default async function OriginCountryPage({
         </div>
       </ProfileSection>
 
-      <ProfileSection narrow title={`Popular fields for ${c.demonym} students`}>
+      <ProfileSection narrow title={isMyanmar ? "Fields to explore" : `Popular fields for ${c.demonym} students`}>
         <ul className="flex flex-col gap-1.5">
           {c.popularFields.map((f) => (
             <li key={f} className="flex gap-2 font-body text-base text-ink">
@@ -413,18 +439,17 @@ export default async function OriginCountryPage({
           >
             programs by subject
           </Link>{" "}
-          to see entry requirements, the cheapest options, and the
-          skilled-migration angle for each field.
+          to compare entry requirements, courses and fees.
         </p>
       </ProfileSection>
 
-      <FaqSection heading={`Studying in Australia from ${c.name}: common questions`} items={c.faq} />
+      <FaqSection id="common-questions" heading={`Studying in Australia from ${c.name}: common questions`} items={c.faq} />
 
       <ProfileSection narrow title="Applying from another country">
         <p className="mb-3 font-body text-sm text-slate">
           The generic steps are the same everywhere. What changes by country is
-          agent-versus-direct application, how your qualifications convert, and
-          how closely the student visa evidence is checked.
+          agent-versus-direct application, how your qualifications convert,
+          and the evidence required for your individual application.
         </p>
         <ul className="flex flex-wrap gap-2">
           {otherCountries.map((o) => (

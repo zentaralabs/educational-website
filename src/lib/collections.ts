@@ -1283,13 +1283,14 @@ export const COLLECTIONS: Collection[] = [
     shortTitle: "Regional universities",
     category: "migration",
     metaDescription:
-      "Australian universities in designated regional areas, where studying earns extra points toward the 491 and 190 skilled visas and living costs are lower.",
+      "Compare Australian universities in locations that may qualify for regional study points. Check the actual campus postcode and visa requirements.",
     intro: [
-      "For skilled migration, \"regional\" means everywhere in Australia except Greater Sydney, Greater Melbourne, and Greater Brisbane. Studying at a regional campus is worth 5 extra points on the skilled points test, opens the Skilled Work Regional (491) visa, and often comes with easier state nomination criteria.",
-      "Perth, Adelaide, Canberra, Hobart, the Gold Coast, Newcastle, and Wollongong all count as regional, and none of them are small towns. Living costs at these universities are also consistently below Sydney and Melbourne.",
+      "Under the current skilled points test, eligible applicants may claim 5 regional study points for completing a qualification that meets the Australian study requirement while living and studying at an eligible regional campus, without distance education. Study alone does not establish eligibility for subclass 491: state or territory nomination or eligible family sponsorship and other visa requirements still apply.",
+      "Perth, Adelaide, Canberra, Hobart, the Gold Coast, Newcastle and Wollongong are among designated major regional centres. Check individual campus postcodes. Living costs vary by city, accommodation and campus.",
+      "Home Affairs announced on 15 December 2026 that a new points test begins on 1 July 2027. Eligible state- or territory-nominated applicants can continue claiming regional study points under the new test. Current-test invitees must lodge within 60 days of invitation and by 30 June 2027 to be assessed under the current test. Check the published transition guidance before relying on today’s points.",
     ],
     methodology:
-      "We flagged universities whose main campus city sits in a designated regional area. Multi-campus universities that also operate in Sydney or Melbourne are excluded here even if they have regional campuses, since your points depend on where you actually study. Check the current designated postcode list before relying on this.",
+      "This shortlist uses the listed institution location as an indicator, not verified individual course-campus eligibility. Check the exact campus postcode, study mode and residence requirements against Home Affairs before relying on migration points.",
     relatedGuide: {
       href: "/guides/choosing-a-regional-area-to-study-in-australia",
       label: "Studying in regional Australia: what counts and what you gain",
@@ -1307,7 +1308,7 @@ export const COLLECTIONS: Collection[] = [
             u.firstYearBudget
               ? `Around ${formatCurrency(u.firstYearBudget, "AUD")} for the first year. `
               : ""
-          }Studying here earns the regional study points and access to the 491 visa.`,
+          }Check the actual campus postcode and regional study eligibility before relying on migration points.`,
         })),
   },
   {

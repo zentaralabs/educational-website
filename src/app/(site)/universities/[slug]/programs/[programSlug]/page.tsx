@@ -8,6 +8,7 @@ import { VerifiedInline } from "@/components/site/VerifiedInline";
 import { WhyTrust } from "@/components/site/WhyTrust";
 import { ProgramAdmissionsBlock } from "@/components/site/ProgramAdmissionsBlock";
 import { ProgramOverview } from "@/features/universities/ProgramOverview";
+import { getPriorityCourseSearchDetails, PRIORITY_COURSE_DEADLINE_NOTE } from "@/features/universities/priority-course-search";
 import { CourseCareerPathways } from "@/features/universities/CourseCareerPathways";
 import { ProgramSidebar } from "@/components/site/ProgramSidebar";
 import { OutboundLink } from "@/components/site/OutboundLink";
@@ -95,14 +96,17 @@ export async function generateMetadata({
     return {};
   }
 
-  const title = composeProgramTitle(program.name, program.university!.name, { year: SITE_YEAR });
   const internationalUnverified = needsInternationalConfirmation(program.university!.country?.code, program.tuition_international, program.cricos_code);
   const standalone = standaloneUnconfirmed(program.id);
+  const priorityCourseSearch = !standalone && !internationalUnverified
+    ? getPriorityCourseSearchDetails(slug, program, SITE_YEAR)
+    : null;
+  const title = composeProgramTitle(program.name, program.university!.name, { year: priorityCourseSearch?.year ?? SITE_YEAR });
   const description = standalone
     ? `${STANDALONE_UNCONFIRMED_LABEL}. ${program.name} at ${program.university!.name}: confirm current registration and direct entry with the provider.`
     : internationalUnverified
     ? `International entry and fees not confirmed. ${program.name} at ${program.university!.name}: check current course details and availability.`
-    : `${program.name} at ${program.university!.name}${program.university!.city ? ` in ${program.university!.city}` : ""}${program.subject?.name ? `, a ${program.subject.name} degree` : ""} for international students: tuition fees, entry requirements, English score and duration.`;
+    : priorityCourseSearch?.description ?? `${program.name} at ${program.university!.name}${program.university!.city ? ` in ${program.university!.city}` : ""}${program.subject?.name ? `, a ${program.subject.name} degree` : ""} for international students: tuition fees, entry requirements, English score and duration.`;
 
   return pageMetadata({
     title,
@@ -205,6 +209,9 @@ export default async function ProgramDetailPage({
 
   const university = program.university!;
   const internationalUnverified = needsInternationalConfirmation(university.country?.code, program.tuition_international, program.cricos_code);
+  const priorityCourseSearch = !internationalUnverified
+    ? getPriorityCourseSearchDetails(slug, program, SITE_YEAR)
+    : null;
   const cricos = recognizableCricosCode(program.cricos_code);
   const providerActionUrl = internationalUnverified
     ? program.source_url ?? program.application_url ?? university.apply_url
@@ -388,6 +395,18 @@ export default async function ProgramDetailPage({
         {hasAdmissionDetails && <a href="#admissions" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm font-semibold text-status-open hover:underline">Check entry requirements</a>}
         <a href="#about-program" className="text-sm font-medium text-status-open underline underline-offset-2">Explore this course ↓</a>
       </div>
+      {priorityCourseSearch && (
+        <section aria-label="Plan your application" className="mt-4 rounded-xl border border-line bg-mist/30 px-4 py-3 text-sm">
+          <h2 className="font-semibold text-ink">Plan your application</h2>
+          <Link href={priorityCourseSearch.deadlineHref} prefetch={false} className="mt-1 inline-block font-medium text-status-open underline underline-offset-2">
+            {priorityCourseSearch.deadlineLabel}
+          </Link>
+          <p className="mt-1 text-slate">
+            {PRIORITY_COURSE_DEADLINE_NOTE}{" "}
+            <a href={priorityCourseSearch.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">official course page</a>.
+          </p>
+        </section>
+      )}
       <PageJumpLinks items={[
         { id: "course-facts", label: "Fees & entry scores" },
         { id: "about-program", label: "About this course" },

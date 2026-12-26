@@ -171,12 +171,12 @@ export function QuizForm({
       />
 
       <OptionGroup
-        label="Regional campus (extra migration points)"
+        label="Regional location preference (check campus eligibility)"
         value={regional}
         onChange={setRegional}
         options={[
           { label: "No preference", value: "" },
-          { label: "Prefer a regional campus", value: "1" },
+          { label: "Prefer a listed regional location", value: "1" },
         ]}
       />
 
