@@ -2,6 +2,7 @@ import { Children, isValidElement, type ComponentPropsWithoutRef, type ReactNode
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { headingText, slugifyHeading } from "@/lib/toc";
+import styles from "./GuideContent.module.css";
 
 /** h2/h3 get slug ids (so the "On this page" rail can deep-link to them)
  *  plus scroll-margin, so the sticky header doesn't cover a jumped-to
@@ -98,29 +99,42 @@ function Table({ children, ...props }: ComponentPropsWithoutRef<"table">) {
 export function GuideContent({
   content,
   variant = "compact",
+  scanLists = false,
+  readingPace = false,
 }: {
   content: string;
   /** `article` is the rich long-form treatment (guides, blog, comparisons);
    *  `compact` is the quieter style for sub-sections and legal copy. */
   variant?: "compact" | "article" | "section" | "steps";
+  /** Opt-in presentation for explicit unordered Markdown lists, without
+   *  implying a completed requirement or changing ordered steps. */
+  scanLists?: boolean;
+  /** Opt-in layout for explanatory long-form articles. */
+  readingPace?: boolean;
 }) {
   const article = variant === "article" || variant === "section";
+  const components = article
+    ? { h2: H2, h3: H3, p: P, li: Li, td: Td, table: Table }
+    : variant === "steps"
+      ? { h2: H2, h3: H3, ol: ({ children, start }: ComponentPropsWithoutRef<"ol">) => <ol role="list" start={start}>{children}</ol> }
+      : { h2: H2, h3: H3 };
   return (
     <div
       className={`prose-guide font-body text-base leading-relaxed text-ink${
         article ? " prose-article" : ""
       }${variant === "section" ? " prose-section" : ""
-      }${variant === "steps" ? " prose-steps" : ""}`}
+      }${variant === "steps" ? " prose-steps" : ""}${scanLists ? ` ${styles.scanLists}` : ""}${article && readingPace ? ` ${styles.readingPace}` : ""}`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        components={
-          article
-            ? { h2: H2, h3: H3, p: P, li: Li, td: Td, table: Table }
-            : variant === "steps"
-              ? { h2: H2, h3: H3, ol: ({ children, start }: ComponentPropsWithoutRef<"ol">) => <ol role="list" start={start}>{children}</ol> }
-              : { h2: H2, h3: H3 }
-        }
+        components={{
+          ...components,
+          ...(scanLists
+            ? { ul: ({ children, className }: ComponentPropsWithoutRef<"ul">) => (
+                <ul role="list" className={className}>{children}</ul>
+              ) }
+            : {}),
+        }}
       >
         {content}
       </ReactMarkdown>

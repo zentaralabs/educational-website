@@ -242,19 +242,8 @@ export default async function VisaPage({
           the visa actually has streams to show alongside; otherwise the
           checklist runs in the contained reading column. */}
       {(() => {
-        const hasChecklist = Boolean(
-          visa.eligibility && visa.eligibility.includes("\n- "),
-        );
-        const eligibilityBlock = hasChecklist ? (
-          <EligibilityChecklist
-            content={visa.eligibility as string}
-            heading="Who it's for"
-          />
-        ) : visa.eligibility ? (
-          <section>
-            <SectionHeading>Who it&rsquo;s for</SectionHeading>
-            <GuideContent content={visa.eligibility} />
-          </section>
+        const eligibilityBlock = visa.eligibility ? (
+          <EligibilityChecklist content={visa.eligibility} heading="Who it's for" />
         ) : null;
 
         if (streams && streams.length > 0) {
@@ -285,14 +274,14 @@ export default async function VisaPage({
 
       {visa.content && (
         <section id="jump-visa-guide" className="mt-8 max-w-2xl scroll-mt-6">
-          <GuideContent content={visa.content} variant="steps" />
+          <GuideContent content={visa.content} variant="steps" scanLists />
         </section>
       )}
 
       {visa.conditions && (
         <section id="jump-conditions" className="mt-8 max-w-2xl scroll-mt-6">
           <SectionHeading>Visa conditions</SectionHeading>
-          <GuideContent content={visa.conditions} />
+          <GuideContent content={visa.conditions} scanLists />
         </section>
       )}
 

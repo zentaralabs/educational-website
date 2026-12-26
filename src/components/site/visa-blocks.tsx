@@ -1,41 +1,9 @@
-import type { ComponentPropsWithoutRef } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { GuideContent } from "@/components/site/GuideContent";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
-/**
- * Structured blocks for the /visas/[slug] layout. All styling derives from the
- * design tokens in globals.css (ink / slate / mist / line / status-open,
- * font-display / font-body / font-utility) — no new colours or fonts.
- */
-
-/** Inline markdown (bold, links) with no block wrapper, for list-item text. */
-function Inline({ children }: { children: string }) {
-  return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      components={{
-        p: ({ children }: ComponentPropsWithoutRef<"p">) => <>{children}</>,
-        a: ({ children, href }: ComponentPropsWithoutRef<"a">) => (
-          <a
-            href={href}
-            className="text-status-open underline underline-offset-2"
-          >
-            {children}
-          </a>
-        ),
-      }}
-    >
-      {children}
-    </ReactMarkdown>
-  );
-}
-
-/**
- * Splits an eligibility / conditions markdown string into a leading prose
- * paragraph and its bullet list, then renders the bullets as numbered cards.
- * Falls back to nothing if there are no bullets to show.
- */
+/** Eligibility rules remain ordinary reference information, not completed
+ *  checks. Render the existing Markdown as-is, including any caveats or
+ *  links following a list. */
 export function EligibilityChecklist({
   content,
   heading = "Eligibility checklist",
@@ -43,39 +11,10 @@ export function EligibilityChecklist({
   content: string;
   heading?: string;
 }) {
-  const lines = content.split("\n");
-  const items: string[] = [];
-  const intro: string[] = [];
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (line.startsWith("- ")) {
-      items.push(line.slice(2).trim());
-    } else if (line && items.length === 0) {
-      intro.push(line);
-    }
-  }
-
-  if (items.length === 0) {
-    return null;
-  }
-
   return (
     <section>
       <SectionHeading>{heading}</SectionHeading>
-      {intro.length > 0 && (
-        <p className="mb-4 font-body text-base leading-relaxed text-ink/90">
-          <Inline>{intro.join(" ")}</Inline>
-        </p>
-      )}
-      <div className="prose-guide prose-steps">
-        <ol role="list">
-          {items.map((item, i) => (
-            <li key={i} className="font-body text-base leading-relaxed text-ink">
-              <Inline>{item}</Inline>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <GuideContent content={content} scanLists />
     </section>
   );
 }

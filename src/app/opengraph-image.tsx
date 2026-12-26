@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/lib/site-config";
+import { OgBrandMark } from "@/lib/og-card";
 
 export const alt =
   "Where To Apply: university deadlines, admissions requirements, and costs";
@@ -23,7 +24,8 @@ export default function Image() {
           fontFamily: "Georgia, serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34, letterSpacing: 1, color: "#9db3c9" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 34, letterSpacing: 1, color: "#9db3c9" }}>
+          <OgBrandMark />
           {SITE_NAME.toUpperCase()}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

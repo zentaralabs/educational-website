@@ -23,34 +23,33 @@ function VisaCard({ v }: { v: BrowserVisa }) {
   return (
     <Link
       href={`/visas/${v.slug}`}
-      className="group flex flex-col gap-1.5 rounded-2xl border border-line bg-mist p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-status-open/30 hover:shadow-[0_14px_36px_-18px_rgba(22,35,63,0.28)] sm:p-6"
+      className="group flex h-full flex-col gap-1.5 rounded-xl border border-line bg-paper p-4 hover:border-status-open" prefetch={false}
     >
-      <span className="flex items-center gap-2 font-utility text-xs font-semibold tracking-wide text-status-open uppercase">
-        <span className="inline-block h-1.5 w-1.5 rounded-full bg-status-open" />
+      <span className="font-body text-xs font-semibold text-status-open break-words">
         Subclass {v.code}
         {v.stream && ` · ${v.stream}`}
       </span>
-      <span className="flex items-start justify-between gap-3">
-        <h3 className="font-display text-lg font-semibold text-ink text-balance group-hover:underline">
+      <div className="flex items-start justify-between gap-3">
+        <h4 className="min-w-0 font-body text-base leading-snug font-semibold text-ink group-hover:underline">
           {v.name}
-        </h3>
+        </h4>
         <ArrowUpRightIcon className="mt-1 h-4 w-4 flex-shrink-0 text-slate transition-colors duration-150 group-hover:text-status-open" />
-      </span>
+      </div>
       {v.short_description && (
-        <p className="font-body text-base text-slate">{v.short_description}</p>
+        <p className="font-body text-sm leading-relaxed text-slate">{v.short_description}</p>
       )}
-      <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-utility text-xs text-slate">
+      <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-body text-xs text-slate">
         {v.stay_period && <span>Stay: {v.stay_period}</span>}
         {v.is_points_tested && v.min_points != null && <span>Points floor: {v.min_points}</span>}
-        <span>{v.leads_to_pr ? "Pathway to PR" : "Not a PR visa"}</span>
+        {v.leads_to_pr && <span>PR or potential pathway</span>}
       </span>
     </Link>
   );
 }
 
 /**
- * Tabbed browser for the /visas index — same pattern as GuidesBrowser.
- * All visas render up front (crawlable, works without JS); the tabs
+ * Category browser for the /visas index.
+ * All visas render up front (crawlable, works without JS); the category buttons
  * filter what's visible. "All" keeps the grouped view.
  */
 export function VisasBrowser({
@@ -65,37 +64,35 @@ export function VisasBrowser({
   const countFor = (key: string) =>
     key === "all" ? visas.length : visas.filter((v) => v.category === key).length;
 
-  const tabs = [{ key: "all", label: "All" }, ...groups.filter((g) => countFor(g.key) > 0)];
+  const filters = [{ key: "all", label: "All" }, ...groups.filter((g) => countFor(g.key) > 0)];
 
   return (
-    <div className="mt-10">
-      <div
-        role="tablist"
-        aria-label="Visa categories"
-        className="-mx-6 flex gap-6 overflow-x-auto border-b border-line px-6"
-      >
-        {tabs.map((tab) => {
+    <section id="visa-directory" aria-labelledby="visa-directory-title" className="mt-6 scroll-mt-6">
+      <h2 id="visa-directory-title" className="font-body text-[1.35rem] leading-snug font-semibold text-ink">Find visas by purpose</h2>
+      <p className="mt-1 font-body text-sm text-slate">Choose a category to narrow the published visa directory.</p>
+      <div role="group" aria-label="Filter visa categories" className="mt-3 flex flex-wrap gap-2">
+        {filters.map((tab) => {
           const selected = active === tab.key;
           return (
             <button
               key={tab.key}
-              role="tab"
-              aria-selected={selected}
+              type="button"
+              aria-pressed={selected}
               onClick={() => setActive(tab.key)}
-              className={`-mb-px flex flex-shrink-0 items-center gap-2 border-b-2 py-3.5 font-body text-base font-medium whitespace-nowrap transition-colors duration-150 ${
-                selected
-                  ? "border-status-open text-ink"
-                  : "border-transparent text-slate hover:border-ink/20 hover:text-ink"
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-2 text-left font-body text-sm font-medium transition-colors ${selected
+                ? "border-status-open bg-status-open text-white"
+                : "border-line bg-paper text-ink hover:border-status-open"
               }`}
             >
               {tab.label}
-              <span className="font-utility text-sm text-slate">{countFor(tab.key)}</span>
+              <span className={selected ? "text-white" : "text-slate"}>{countFor(tab.key)}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-8 flex flex-col gap-12">
+      <p role="status" className="mt-3 font-body text-xs text-slate">Showing {countFor(active)} of {visas.length} published visas</p>
+      <div className="mt-4 flex flex-col gap-7">
         {groups
           .filter((group) => active === "all" || active === group.key)
           .map((group) => {
@@ -104,12 +101,12 @@ export function VisasBrowser({
             return (
               <section key={group.key}>
                 <div className="mb-4 flex items-baseline gap-3 border-b border-line pb-2">
-                  <h2 className="font-display text-xl font-semibold text-ink">{group.label}</h2>
-                  <span className="font-utility text-xs text-slate">
+                  <h3 className="font-body text-lg font-semibold text-ink">{group.label}</h3>
+                  <span className="font-body text-xs text-slate">
                     {items.length} {items.length === 1 ? "visa" : "visas"}
                   </span>
                 </div>
-                <ul className="flex flex-col gap-4">
+                <ul className="grid gap-3 sm:grid-cols-2">
                   {items.map((v) => (
                     <li key={v.slug}>
                       <VisaCard v={v} />
@@ -120,6 +117,6 @@ export function VisasBrowser({
             );
           })}
       </div>
-    </div>
+    </section>
   );
 }

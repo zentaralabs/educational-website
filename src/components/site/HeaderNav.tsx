@@ -116,7 +116,7 @@ function isLink(item: NavItem): item is NavLink {
   return "href" in item;
 }
 
-const currentClass = "bg-[#edf5ee] ring-1 ring-inset ring-status-open/20";
+const currentClass = "bg-brand/10 ring-1 ring-inset ring-status-open/20";
 
 function matchesSection(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);

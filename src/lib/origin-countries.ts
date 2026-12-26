@@ -9,6 +9,7 @@
  */
 
 import { studentVisaBudgetAnswer, STUDENT_VISA_CHARGES_SOURCE } from "@/lib/student-visa-charges";
+import { nepalCostAnswer, NEPAL_GRANT_RATE_REPORT, NEPAL_NOC_SOURCE, NEPAL_FX, STUDENT_FINANCIAL_CAPACITY_SOURCE, SCU_NEPALESE_EQUIVALENCE, DEAKIN_NEPAL_MQP } from "@/lib/country-study-costs";
 
 export type OriginCountry = {
   slug: string;
@@ -169,23 +170,23 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     demonym: "Nepali",
     currency: "NPR",
     intro: [
-      "Nepal is one of the largest sources of international students in Australia relative to its population. You can study at any Australian university. A first year costs roughly AUD 40,000 to 70,000 all in, and the visa is the subclass 500.",
+      "If you are applying from Nepal, start with the actual course and provider requirements, your offer and a realistic budget. Entry and international availability vary by course. Use the first-year cost illustration below and the subclass 500 student visa checklist, rather than relying on a fixed price or a promise of admission.",
       "A Nepal-specific step is obtaining a No Objection Certificate from the Ministry of Education before remitting tuition from Nepal. It is not a general Australian student visa requirement. Visa document requirements depend on your passport and education provider.",
     ],
     applying: [
       "Apply through the university's international portal or an authorised agent. Several universities only accept applications from Nepali citizens through an agent, so check each university's how-to-apply page. Where direct application is allowed, it is free at many universities.",
-      "You need a No Objection Certificate (NOC) from Nepal's Ministry of Education, Science and Technology. It is issued online at noc.moest.gov.np and is required for education remittances under Nepal Rastra Bank rules; check the portal and bank for current processing details. Apply for it once you have your offer letter. It is a direct application you lodge yourself; no agent needs to charge an extra fee to process or speed it up.",
+      "Apply for the Ministry of Education, Science and Technology No Objection Certificate (NOC) online after receiving your offer. The official portal lists citizenship, academic records, admission or offer documentation and an invoice among its requirements; equivalence or additional documents depend on the qualification. Nepal Rastra Bank requires relevant education and NOC paperwork for education remittances. Check the current portal requirements and your bank before paying.",
       "Deadlines are earlier at universities that apply their higher-scrutiny country dates to Nepal (Western Australia especially). Apply three to four months before your intake. Most universities run February and July intakes and assess on a rolling basis.",
       "Nepal's education-consultancy sector is only loosely licensed, and that is where most of the scam risk sits, not with the Australian universities themselves. Of the roughly 5,000 consultancies operating in the Kathmandu Valley, only about 900 hold a current operating permit from the Ministry of Education, Science and Technology; the rest work without one. In May 2026 the Kathmandu Valley Crime Investigation Office raided 95 consultancies across Kathmandu, Lalitpur, and Bhaktapur and detained 69 operators, seizing fake government seals used to forge documents. Before you pay anyone, confirm the agent is on your target university's own published list of authorised agents, and that the consultancy itself holds a current MoEST permit.",
       "The Australian Embassy in Nepal warns against a specific set of tactics: an agent who guarantees you a visa outcome for a fee, one who asks you to hand over your passport, or one who tells you that you can switch from a visitor visa to a student visa after you arrive (you cannot, and attempting it damages your immigration record). An agent working in Australia should be registered with the Office of Migration Agents Registration Authority (OMARA) and able to give you a Migration Agent Registration Number you can check yourself on the OMARA website.",
     ],
     visaNote: [
-      "In January 2026 the Australian Government moved Nepal to student-visa Evidence Level 3, the highest tier, alongside India, Bangladesh, and Bhutan. Home Affairs calculates a country's evidence level from a weighted index of visa cancellations, refusals, and overstay rates, and the rate of refusals for a fraud reason carries the single largest weight (40 percent) in that index; a score above 2.7 places a country at Level 3. Sector reporting at the time linked the move to a rise in forged bank guarantees and fraudulent academic documents detected during the November to December 2025 lodgement peak. For your actual application, use the Home Affairs Document Checklist Tool with your passport and education provider. Evidence levels can change, and the required documents and processing time vary.",
-      "Home Affairs does not publish a Nepal-specific grant or refusal rate, so treat the exact percentages you see quoted on education-consultancy websites with caution; figures in circulation range from roughly 25 percent to 85 percent because they measure different things (lodged versus decided applications, onshore versus offshore, and an unfiltered pool versus a 'decision-ready' subset). What Home Affairs does publish is volume: in the 2025-26 program year to 31 December 2025, Nepal was Australia's third largest source of student visa lodgements (23,072, up 54.6 percent on the same period the year before) and the third largest by visas granted (18,744, up 40.5 percent), behind only China and India in both counts.",
-      "The usual reasons Nepali applications are refused are funds that appear shortly before applying with no history, loans that are approved in principle rather than disbursed, and a course that does not follow on from previous study. Show a savings pattern that predates your decision to study abroad.",
+      "January 2026 sector reporting placed Nepal at Evidence Level 3. It is a historical report, not a live eligibility or document checklist. For your actual application, use the Home Affairs Document Checklist Tool with your passport and chosen provider. Required documents can change, and processing times vary.",
+      "Home Affairs publishes student visa grant rates by citizenship and client location. In its December 2025 program report, table 3.03, 67.1% of decisions for Nepali citizens outside Australia in October to December 2025 were grants, down from 90.5% in July to September 2025. For Nepali citizens in Australia, the October to December 2025 figure was 79.3%. These are historical decisions across student visa applications, not just new university applicants or people physically in Nepal. The rate is grants divided by grants plus refusals; it is not a prediction for your application. More recent decision data was not independently verified here.",
+      "The grant-rate data do not identify individual refusal reasons. Prepare truthful documentation demonstrating genuine access to funds and explain your course choice in the Genuine Student responses. If relying on a loan or sponsor, check the current Home Affairs evidence requirements and document the actual arrangement.",
     ],
     credentials: [
-      "For undergraduate entry, universities take the NEB Grade 12 (10+2) result or A-Levels. A three-year Nepali bachelor's is generally accepted for master's entry, though some universities and competitive courses want a four-year degree or strong marks.",
+      "Undergraduate requirements depend on the exact school-leaving credential and course. A three-year bachelor from Nepal is assessed individually, not automatically equivalent to an Australian bachelor. Southern Cross University’s prior-learning table maps a three-year Nepal bachelor to associate-degree comparability; Deakin College publishes a Masters Qualifying Program route for a three-year bachelor with 50%. Neither is a guarantee of direct master's entry. Check the specific provider, the course requirements and the qualification named in the source.",
       "You may need an equivalence or verification of your qualifications. Universities publish Nepal-specific entry tables; confirm the aggregate percentage or GPA your course wants.",
       "English is usually shown with IELTS or PTE. Some universities accept English-medium study, but the student visa has its own English rule, so confirm what the university and the visa each require.",
     ],
@@ -214,11 +215,11 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       },
       {
         q: "How much does it cost to study in Australia from Nepal?",
-        a: "Budget AUD 40,000 to 70,000 for the first year: roughly AUD 28,000 to 45,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional and newer universities and cities like Adelaide and Perth are at the lower end.",
+        a: nepalCostAnswer(),
       },
       {
         q: "Can I get PR in Australia after studying from Nepal?",
-        a: "It is a common goal, not automatic. After graduating you can usually move to a Temporary Graduate visa (subclass 485) for two to three years of work rights, then compete for a points-tested skilled visa. Whether it works depends on your occupation, points, and the invitation rounds.",
+        a: "Permanent residence is not automatic. Some graduates may be eligible for a Temporary Graduate visa (subclass 485), depending on the age, qualifying study, visa history and relevant stream. Skilled migration and nomination have separate occupation, points and invitation requirements; check the rules that apply to your circumstances.",
       },
       {
         q: "Do Nepali students need to apply through an agent?",
@@ -237,7 +238,13 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
       "https://thepienews.com/sector-unmoved-after-australia-revises-student-risk-ratings-again/",
       "https://www.studyaustralia.gov.au/",
       "https://immi.homeaffairs.gov.au/what-we-do/education-program/what-we-do/evidence-levels",
-      "https://www.homeaffairs.gov.au/research-and-stats/files/student-temporary-grad-program-report-dec-2025.pdf",
+      NEPAL_GRANT_RATE_REPORT,
+      NEPAL_NOC_SOURCE,
+      NEPAL_FX.source,
+      STUDENT_FINANCIAL_CAPACITY_SOURCE,
+      SCU_NEPALESE_EQUIVALENCE,
+      DEAKIN_NEPAL_MQP,
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
       "https://nepal.embassy.gov.au/kmdu/Stay_safe_from_visa_scams.html",
       "https://kathmandupost.com/national/2026/05/16/arrests-device-seizures-in-crackdown-on-consultancies-over-shady-student-migration-process",
       "https://english.onlinekhabar.com/over-4100-education-consultancies-operating-without-registration-across-nepal.html",

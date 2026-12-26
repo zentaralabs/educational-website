@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2e5bea"/>
-      <stop offset="55%" stop-color="#0e9f8e"/>
-      <stop offset="100%" stop-color="#f5a524"/>
-    </linearGradient>
-  </defs>
-  <path d="M18 4 C41 4 60 23 60 46 Q60 60 46 60 C23 60 4 41 4 18 Q4 4 18 4Z" fill="url(#mark)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="166" viewBox="0 0 166 166">
+  <rect width="166" height="166" rx="26" fill="#16233f"/>
+  <g transform="translate(0 27)">
+    <polygon points="7,14 31,14 54,67 77,14 94,14 68,101 42,101" fill="#ffffff"/>
+    <polygon points="88,39 108,70 132,14 156,14 120,101 95,101 79,67" fill="#A8D7B1"/>
+  </g>
 </svg>

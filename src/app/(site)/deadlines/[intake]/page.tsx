@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FaqSection } from "@/components/site/FaqSection";
+import { IntakeDeadlineFinder } from "@/components/site/IntakeDeadlineFinder";
 import { LastVerified } from "@/components/site/LastVerified";
 import { ProfileSection } from "@/components/site/ProfileSection";
 import { RelatedLinks } from "@/components/site/RelatedLinks";
@@ -162,6 +163,11 @@ export default async function IntakeDeadlinePage({
           Australian universities, undergraduate and postgraduate. Courses in
           this intake typically start in {hub.startWindow}.
         </p>
+        {groups.length > 0 && (
+          <a href="#intake-deadlines" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-ink px-4 py-2 font-body text-sm font-semibold text-paper">
+            Find university deadlines ↓
+          </a>
+        )}
         <p className="mt-4 font-utility text-xs text-slate">
           Published and recommended dates are distinguished below; each row shows its verification date and source when available. Guidance around the table last
           reviewed{" "}
@@ -241,7 +247,7 @@ export default async function IntakeDeadlinePage({
         </ProfileSection>
       )}
 
-      <ProfileSection title="Application deadlines by university">
+      <ProfileSection id="intake-deadlines" title="Application deadlines by university">
         <p className="mb-4 font-body text-sm text-slate">
           Each row is either a firm international closing date or, where a
           university assesses applications on a rolling basis, the recommended
@@ -257,101 +263,88 @@ export default async function IntakeDeadlinePage({
           for those.
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-line">
-          <table className="w-full min-w-[36rem] border-collapse text-left font-body text-sm">
-<caption className="sr-only">{hub.intakeName} intake application deadlines by university</caption>
-            <thead>
-              <tr className="border-b border-line bg-mist">
-                <th scope="col" className="px-3 py-2.5 font-semibold text-ink">University</th>
-                <th scope="col" className="px-3 py-2.5 font-semibold text-ink">Level</th>
-                <th scope="col" className="px-3 py-2.5 font-semibold text-ink">
-                  Apply by
-                </th>
-                <th scope="col" className="px-3 py-2.5 font-semibold text-ink">
-                  Last checked
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {groups.map((group) =>
-                group.rows.map((row, rowIndex) => {
-                  const status = deadlineBadgeStatus(
-                    row.deadline_date,
-                    row.is_rolling,
-                  );
-                  return (
-                    <tr
-                      key={row.id}
-                      className="border-b border-line/60 last:border-b-0 align-top"
-                    >
-                      <td className="px-3 py-2.5">
-                        {rowIndex === 0 ? (
-                          <Link
-                            href={universityDeadlineHref(group.slug)}
-                            className="font-medium text-status-open underline underline-offset-2"
-                          >
-                            {group.name}
-                          </Link>
-                        ) : (
-                          <span className="text-slate/60">&nbsp;</span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2.5 text-slate">
-                        {row.degree_level?.name ?? "All"}
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <span className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={
-                              row.date_kind === "closing_date"
-                                ? "font-utility text-ink"
-                                : "font-utility text-slate"
-                            }
-                          >
-                            {formatDeadlineDate(
-                              row.deadline_date,
-                              row.date_kind,
-                            )}
-                          </span>
-                          {row.date_kind === "closing_date" ? (
-                            <StatusBadge status={status} />
-                          ) : (
-                            <span className="font-body text-xs text-slate">
-                              Recommended
-                            </span>
+        <IntakeDeadlineFinder
+          intakeName={hub.intakeName}
+          groups={groups.map((group) => ({
+            slug: group.slug,
+            name: group.name,
+            rowCount: group.rows.length,
+            rows: group.rows.map((row, rowIndex) => {
+                const status = deadlineBadgeStatus(
+                  row.deadline_date,
+                  row.is_rolling,
+                );
+                return (
+                  <tr
+                    key={row.id}
+                    className="border-b border-line/60 last:border-b-0 align-top"
+                  >
+                    <td className="px-3 py-2.5">
+                      {rowIndex === 0 ? (
+                        <Link
+                          href={universityDeadlineHref(group.slug)}
+                          className="font-medium text-status-open underline underline-offset-2"
+                        >
+                          {group.name}
+                        </Link>
+                      ) : (
+                        <span className="sr-only">{group.name}</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 text-slate">
+                      {row.degree_level?.name ?? "All"}
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={
+                            row.date_kind === "closing_date"
+                              ? "font-utility text-ink"
+                              : "font-utility text-slate"
+                          }
+                        >
+                          {formatDeadlineDate(
+                            row.deadline_date,
+                            row.date_kind,
                           )}
                         </span>
-                        {row.notes ? (
-                          <span className="mt-1 block font-body text-xs leading-snug text-slate">
-                            {row.notes}
+                        {row.date_kind === "closing_date" ? (
+                          <StatusBadge status={status} />
+                        ) : (
+                          <span className="font-body text-xs text-slate">
+                            Recommended
                           </span>
-                        ) : null}
-                      </td>
-                      <td className="px-3 py-2.5 font-utility text-xs text-slate">
-                        {row.last_verified_at
-                          ? shortDate(row.last_verified_at)
-                          : "not recorded"}
-                        {row.source_url ? (
-                          <>
-                            {" "}
-                            <a
-                              href={row.source_url}
-                              target="_blank"
-                              rel="noopener noreferrer nofollow"
-                              className="underline decoration-slate/40 underline-offset-2 hover:text-ink"
-                            >
-                              source
-                            </a>
-                          </>
-                        ) : null}
-                      </td>
-                    </tr>
-                  );
-                }),
-              )}
-            </tbody>
-          </table>
-        </div>
+                        )}
+                      </span>
+                      {row.notes ? (
+                        <span className="mt-1 block font-body text-xs leading-snug text-slate">
+                          {row.notes}
+                        </span>
+                      ) : null}
+                    </td>
+                    <td className="px-3 py-2.5 font-utility text-xs text-slate">
+                      {row.last_verified_at
+                        ? shortDate(row.last_verified_at)
+                        : "not recorded"}
+                      {row.source_url ? (
+                        <>
+                          {" "}
+                          <a
+                            href={row.source_url}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            className="underline decoration-slate/40 underline-offset-2 hover:text-ink"
+                          >
+                            source
+                          </a>
+                        </>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              }),
+          }))}
+        />
 
         {groups.length === 0 && (
           <p className="mt-4 font-body text-sm text-slate">

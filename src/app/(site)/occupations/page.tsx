@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { OccupationFinder } from "@/components/site/OccupationFinder";
 import { RelatedLinks } from "@/components/site/RelatedLinks";
 import { WhyTrust } from "@/components/site/WhyTrust";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
@@ -18,19 +19,13 @@ export const metadata = pageMetadata({
   type: "website",
 });
 
-function listBadges(o: { mltssl: boolean; stsol: boolean; rol: boolean; csol: boolean }) {
-  return [o.mltssl && "MLTSSL", o.stsol && "STSOL", o.rol && "ROL", o.csol && "CSOL"].filter(
-    Boolean,
-  ) as string[];
-}
-
 export default async function OccupationsIndexPage() {
   const occupations = await listPublishedOccupations();
 
   const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Occupations" }];
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16">
+    <main className="mx-auto w-full max-w-7xl px-6 pt-8 pb-16">
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       {occupations.length > 0 && (
         <JsonLd
@@ -43,60 +38,30 @@ export default async function OccupationsIndexPage() {
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="page-title">
-        Skilled occupations: which degree leads where
-      </h1>
-      <p className="mt-3 max-w-2xl font-body text-base text-slate">
-        Every occupation below carries its ANZSCO code, current skilled-migration
-        list status (MLTSSL, STSOL, ROL, CSOL), and the assessing authority that
-        checks it. Each occupation page also lists the real, published degree
-        programs at Australian universities whose graduates typically pursue it,
-        so you can work backwards from a career target to an actual course.
-      </p>
-      <p className="mt-2 max-w-2xl font-body text-sm text-slate">
-        New to the list names?{" "}
-        <Link
-          href="/guides/skilled-occupation-lists-explained"
-          className="text-status-open underline underline-offset-2"
-        >
-          Read what MLTSSL, STSOL, ROL, and CSOL each mean
-        </Link>{" "}
-        before you dig into occupations.
-      </p>
+      <header className="rounded-2xl border border-line bg-mist/45 p-4 sm:p-7">
+        <p className="mb-2 font-body text-xs font-semibold tracking-wide text-status-open uppercase">Work and career pathways</p>
+        <h1 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">Skilled occupations in Australia</h1>
+        <p className="mt-3 max-w-3xl font-body text-sm leading-relaxed text-slate sm:text-base">
+          Find an occupation by name or ANZSCO code. Its profile covers the assessing authority where available and published degree pathways.
+        </p>
+        <p className="mt-2 max-w-3xl font-body text-sm text-slate">
+          List membership alone does not establish visa eligibility.{" "}
+          <Link prefetch={false} href="/guides/skilled-occupation-lists-explained" className="text-brand underline underline-offset-2">
+            Understand the lists
+          </Link>
+        </p>
+      </header>
 
-      {occupations.length === 0 ? (
-        <p className="mt-8 font-body text-base text-slate">No occupations published yet.</p>
-      ) : (
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {occupations.map((o) => (
-            <Link
-              key={o.slug}
-              href={`/occupations/${o.slug}`}
-              className="rounded-xl border border-line bg-mist p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-status-open/30 hover:shadow-[0_14px_36px_-18px_rgba(22,35,63,0.28)]"
-            >
-              <p className="font-body text-sm font-semibold text-ink">
-                {o.name}
-                <span className="ml-2 font-utility text-[11px] font-normal text-slate">
-                  ANZSCO {o.anzsco_code}
-                </span>
-              </p>
-              {o.summary && (
-                <p className="mt-1 font-body text-sm text-slate">{o.summary}</p>
-              )}
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {listBadges(o).map((list) => (
-                  <span
-                    key={list}
-                    className="rounded-full bg-ink/[0.05] px-2 py-0.5 font-utility text-[10px] text-slate"
-                  >
-                    {list}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
+      <OccupationFinder rows={occupations.map((o) => ({
+        slug: o.slug,
+        name: o.name,
+        anzscoCode: o.anzsco_code,
+        summary: o.summary,
+        mltssl: o.mltssl,
+        stsol: o.stsol,
+        rol: o.rol,
+        csol: o.csol,
+      }))} />
 
       <RelatedLinks
         className="mt-12 border-t border-ink/10 pt-6"

@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { load as parseHtml } from "cheerio";
 import ts from "typescript";
 import vm from "node:vm";
+import { dirname, resolve } from "node:path";
 
 const require = createRequire(import.meta.url);
 const cache = new Map();
@@ -14,6 +15,7 @@ const mocks = {
   "next/navigation": { notFound: () => { throw new Error("not found"); } },
 };
 const compile = file => {
+  file = resolve(file);
   if (cache.has(file)) return cache.get(file);
   const exports = {};
   cache.set(file, exports);
@@ -27,6 +29,12 @@ const compile = file => {
         const base = "src/" + specifier.slice(2);
         const target = [base + ".ts", base + ".tsx", base + "/index.ts"].find(existsSync);
         assert.ok(target, "Missing source " + specifier);
+        return compile(target);
+      }
+      if (specifier.startsWith(".")) {
+        const base = resolve(dirname(file), specifier);
+        const target = [base + ".ts", base + ".tsx", base + "/index.ts"].find(existsSync);
+        assert.ok(target, "Missing relative source " + specifier);
         return compile(target);
       }
       return require(specifier);
@@ -43,6 +51,12 @@ const {
 } = compile("src/lib/student-visa-charges.ts");
 const { ORIGIN_COUNTRIES } = compile("src/lib/origin-countries.ts");
 const { formatLocalRange } = compile("src/lib/fx.ts");
+const { studyCostIllustration, NEPAL_COST_EXAMPLE, NEPAL_FX, nepalExampleLakh, NEPAL_GRANT_RATE_REPORT } = compile("src/lib/country-study-costs.ts");
+assert.equal(NEPAL_COST_EXAMPLE.subtotalAud, 64210);
+assert.equal(NEPAL_FX.rate, 97.20);
+assert.equal(nepalExampleLakh(), "62.4");
+assert.equal(studyCostIllustration({passportCode:"VN",tuitionAud:30000,livingAud:29710,travelAud:2000}).subtotalAud,63760);
+assert.throws(()=>studyCostIllustration({passportCode:"NP",tuitionAud:NaN,livingAud:29710,travelAud:2000}));
 const { default: HubPage, generateMetadata } = compile("src/app/(site)/international/[country]/page.tsx");
 
 const asean = ["BN", "KH", "ID", "LA", "MY", "MM", "PH", "SG", "TH", "VN"];
@@ -86,6 +100,15 @@ for (const [country, c] of Object.entries(ORIGIN_COUNTRIES)) {
     assert.match(answer.a, /AUD 2,050/);
     assert.doesNotMatch(answer.a, /AUD 2,500/);
     assert.doesNotMatch(text, /A\$2,500/);
+  }
+  if (country === "nepal") {
+    for (const value of ["A$64,210", "NPR 62.4 lakh", "67.1%", "90.5%", "79.3%", "October to December 2025", "Compare your score privately"]) assert.ok(text.includes(value), value);
+    assert.doesNotMatch(text, /Home Affairs does not publish a Nepal-specific|A\$40,000 to A\$80,000|AUD 40,000 to 70,000|generally accepted for master/);
+    assert.ok($(`a[href="${NEPAL_GRANT_RATE_REPORT}"]`).length);
+    assert.equal($("#academic-entry-evidence-heading").length,1);
+    assert.equal($("#academic-rule option").length,4);
+  } else {
+    assert.equal($("#academic-entry-evidence-heading").length,0);
   }
   if (country !== "myanmar") assert.equal(c.lastVerified, "2026-09-13", country);
   if (country === "myanmar") {

@@ -53,15 +53,16 @@ function effectiveLabel(effective: string | null): string | null {
     : `In effect since ${fmtDate(effective)}`;
 }
 
-/* One colour per policy area, so the log is scannable at a glance. */
+/* Category names carry meaning; a consistent accent keeps the timeline
+ * cohesive. Estimates and warnings retain their separately labelled states. */
 const CATEGORY_COLOR: Record<PolicyUpdateCategory, string> = {
   "student-visa": "var(--color-brand)",
-  "post-study-work": "var(--color-teal)",
-  "fees-and-charges": "var(--color-sun)",
-  "english-language": "var(--color-violet)",
-  "pr-pathway": "var(--color-coral)",
-  "university-sector": "var(--color-slate)",
-  other: "var(--color-slate)",
+  "post-study-work": "var(--color-brand)",
+  "fees-and-charges": "var(--color-brand)",
+  "english-language": "var(--color-brand)",
+  "pr-pathway": "var(--color-brand)",
+  "university-sector": "var(--color-brand)",
+  other: "var(--color-brand)",
 };
 
 const faq: FaqItem[] = [
