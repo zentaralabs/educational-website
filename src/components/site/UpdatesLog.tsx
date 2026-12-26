@@ -106,7 +106,7 @@ export function UpdatesLog({ items }: { items: UpdateItem[] }) {
                           {u.categoryLabel}
                         </span>
                         {u.isNewest && (
-                          <span className="rounded-full bg-coral px-3 py-0.5 font-utility text-xs font-semibold tracking-wide text-white uppercase">
+                          <span className="rounded-full bg-brand px-3 py-0.5 font-utility text-xs font-semibold tracking-wide text-white uppercase">
                             Newest
                           </span>
                         )}
@@ -147,8 +147,8 @@ export function UpdatesLog({ items }: { items: UpdateItem[] }) {
                       </p>
 
                       {u.impact && (
-                        <p className="mt-4 rounded-xl border border-teal/30 bg-teal/[0.08] px-4 py-3 font-body text-base leading-relaxed text-ink">
-                          <span className="font-semibold text-teal">What to do: </span>
+                        <p className="mt-4 rounded-xl border border-brand/30 bg-mist px-4 py-3 font-body text-base leading-relaxed text-ink">
+                          <span className="font-semibold text-brand">What to do: </span>
                           {u.impact}
                         </p>
                       )}

@@ -68,6 +68,10 @@ export default async function GuidePage({
   // twice (once as an H2 in the article, once again in a card grid).
   const faqItems = extractFaqItems(guide.content).map((f) => ({ q: f.question, a: f.answer }));
   const toc = extractToc(guide.content);
+  // A targeted treatment for English-test guidance; no content transformation.
+  const englishReading = guide.category === "test-prep" ||
+    guide.slug === "ielts-vs-pte-for-australian-university-admission" ||
+    guide.slug === "studying-in-australia-without-ielts";
 
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -156,7 +160,7 @@ export default async function GuidePage({
           </>
         }
       >
-        <GuideContent content={guide.content} variant="article" />
+        <GuideContent content={guide.content} variant="article" readingPace={englishReading} scanLists={englishReading} />
       </ArticleShell>
     </>
   );

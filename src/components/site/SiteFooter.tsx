@@ -54,7 +54,9 @@ export function SiteFooter() {
     <footer className="site-footer mt-16 text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-lg font-semibold text-white">
+          <p className="flex items-center gap-2 font-display text-lg font-semibold text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/mark-reverse.svg" alt="" width={30} height={20} className="h-5 w-[1.875rem] shrink-0" />
             Where To Apply
           </p>
           <p className="mt-2 max-w-xs font-body text-sm text-white/75">

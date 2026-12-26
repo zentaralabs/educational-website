@@ -78,8 +78,8 @@ const JOURNEYS = [
   {
     title: "Study in Australia",
     description: "Find courses and plan your application.",
-    tone: "bg-[#edf5ee] border-[#cfdfd1]",
-    iconTone: "bg-white/80 text-[#35674b]",
+    tone: "bg-mist border-line",
+    iconTone: "bg-white/80 text-brand",
     href: "/universities",
     action: "Explore universities",
     links: [
@@ -91,8 +91,8 @@ const JOURNEYS = [
   {
     title: "Work & career pathways",
     description: "Explore occupations and qualifications.",
-    tone: "bg-[#eef2fa] border-[#d5def0]",
-    iconTone: "bg-white/80 text-[#344d78]",
+    tone: "bg-mist border-line",
+    iconTone: "bg-white/80 text-brand",
     href: "/occupations",
     action: "Explore occupations",
     links: [
@@ -104,8 +104,8 @@ const JOURNEYS = [
   {
     title: "Australian visas",
     description: "Understand visa options and requirements.",
-    tone: "bg-[#f5f1e7] border-[#e5ddc8]",
-    iconTone: "bg-white/80 text-[#85652d]",
+    tone: "bg-mist border-line",
+    iconTone: "bg-white/80 text-brand",
     href: "/visas",
     action: "Browse visa types",
     links: [
@@ -188,7 +188,7 @@ export default async function Home() {
   const roundedCourses = Math.floor(stats.programCount / 100) * 100;
 
   return (
-    <main className="w-full">
+    <main className="natural-home w-full">
       <JsonLd data={websiteJsonLd} />
 
       <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
@@ -298,7 +298,7 @@ export default async function Home() {
               {[...PRIMARY_TASKS, ...SECONDARY_TASKS.map((task) => ({ ...task, desc: task.href === "/study" ? "Explore fields of study." : "Find guidance for your country." }))].map(({ label, href, desc, Icon }) => (
                 <li key={href} className="min-w-0 border-b border-line/60 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
                   <Link prefetch={false} href={href} className="group flex min-h-[4.5rem] items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-mist/65 sm:px-3">
-                    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf5ee] text-status-open"><Icon className="h-5 w-5" /></span>
+                    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-status-open"><Icon className="h-5 w-5" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-body text-sm font-semibold text-ink group-hover:underline">{label}</span>
                       <span className="mt-0.5 block font-body text-xs text-slate">{desc}</span>
@@ -426,7 +426,7 @@ export default async function Home() {
                       href={`/universities/${u.slug}`}
                       className="group flex h-full items-center gap-3 rounded-xl border border-line px-4 py-3 hover:bg-mist/35"
                     >
-                      <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf5ee] text-status-open"><BuildingIcon className="h-5 w-5" /></span>
+                      <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-status-open"><BuildingIcon className="h-5 w-5" /></span>
                       <span className="min-w-0 flex-1">
                       <span className="block font-body text-[0.98rem] font-semibold text-ink group-hover:underline">{u.name}</span>
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-utility text-xs text-slate">
@@ -461,7 +461,7 @@ export default async function Home() {
                   </div>
                   <ul>
                     {recentGuides.map((g, index) => (
-                      <li key={g.slug} className={index === 0 ? "border-l-4 border-status-open bg-[#edf5ee]" : "border-b border-line"}>
+                      <li key={g.slug} className={index === 0 ? "border-l-4 border-status-open bg-brand/10" : "border-b border-line"}>
                         <Link prefetch={false} href={`/guides/${g.slug}`} className={index === 0 ? "group block p-4 sm:p-5 hover:underline focus-visible:outline-2" : "group flex min-h-12 items-center gap-3 py-3 focus-visible:outline-2"}>
                           <span className="min-w-0 flex-1">
                             {g.country && <span className="mb-1 block font-utility text-xs font-medium text-status-open">{g.country.name}</span>}

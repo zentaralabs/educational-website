@@ -17,20 +17,22 @@
 
   /* Recessed surface + a visible-but-soft hairline. Introduced to give the
      UI depth — bg-ink/[0.02] and border-ink/10 were near-invisible. */
-  --color-mist: #eef3ff;
-  --color-line: #d6e0f5;
+  --color-mist: #f3f6f2;
+  --color-line: #d2ddd4;
 
-  /* Accent palette (2026-10-03): the original navy/sage/amber read as pale.
-     These carry decoration only (hero washes, tile edges, chapter numbers);
-     status-* stays the semantic open/pending/closed set. */
-  --color-brand: #2e5bea;
-  --color-teal: #0e9f8e;
-  --color-sun: #f5a524;
-  --color-coral: #ef5b6b;
-  --color-violet: #7c4dde;
+  /* Brand palette: the existing navy ink, muted green for actions,
+     and restrained gold for detail. Legacy decorative accent names
+     resolve to this palette rather than creating separate themes. */
+  --color-brand: #35674b;
+  --color-teal: var(--color-brand);
+  --color-sun: #d6b56d;
+  --color-coral: var(--color-brand);
+  --color-violet: var(--color-ink);
 
+  /* Semantic state colors remain distinct; labels must convey state.
+     Darker pending amber meets AA for small status text on white. */
   --color-status-open: #3f6b4f;
-  --color-status-pending: #b8823d;
+  --color-status-pending: #8b5c25;
   --color-status-closed: #8b3a3a;
 
   --shadow-card: 0 1px 2px rgba(22, 35, 63, 0.04),
@@ -116,7 +118,7 @@ h3.font-display,
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-status-pending);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
@@ -837,7 +839,7 @@ h3.font-display,
   height: 4px;
   margin-top: 0.9rem;
   border-radius: 99px;
-  background: var(--color-status-pending);
+  background: var(--color-sun);
 }
 
 
@@ -846,7 +848,7 @@ h3.font-display,
 /* Keep decorative accents consistent. Status colours still communicate
    actual states such as open/closed deadlines; they are not a colour cycle. */
 .page-title::after {
-  background: var(--color-status-pending) !important;
+  background: var(--color-sun) !important;
   border-radius: 0 !important;
 }
 .section-bar {
@@ -893,13 +895,13 @@ h3.font-display,
 
 .lead-card {
   border: 0;
-  border-left: 3px solid var(--color-status-pending);
+  border-left: 3px solid var(--color-sun);
   border-radius: 0;
   background: var(--color-paper);
 }
 
 .reading-progress > span {
-  background: linear-gradient(90deg, var(--color-brand), var(--color-teal), var(--color-sun));
+  background: var(--color-brand);
 }
 
 /* Cards get a coloured edge on hover. */
@@ -908,7 +910,7 @@ h3.font-display,
 }
 .prose-article ul > li::before {
   background-color: color-mix(in srgb, var(--color-teal) 16%, white);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230e9f8e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2335674b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5'/%3E%3C/svg%3E");
 }
 .prose-article li ul > li::before {
   background-image: none;
@@ -917,10 +919,7 @@ h3.font-display,
 
 /* ---- Colour pass 2: homepage + chrome ----------------------------------- */
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-brand), var(--color-teal) 60%, var(--color-sun));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-brand);
 }
 .home-glow {
   position: relative;
@@ -932,15 +931,8 @@ h3.font-display,
   inset: -2rem -1rem;
   z-index: -1;
   background:
-    radial-gradient(28rem 14rem at 15% 20%, color-mix(in srgb, var(--color-brand) 16%, transparent), transparent 70%),
-    radial-gradient(26rem 14rem at 85% 30%, color-mix(in srgb, var(--color-sun) 22%, transparent), transparent 70%),
-    radial-gradient(24rem 12rem at 50% 100%, color-mix(in srgb, var(--color-teal) 16%, transparent), transparent 70%);
-}
-.logo-mark {
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 0.35rem 0.9rem 0.35rem 0.9rem;
-  background: linear-gradient(135deg, var(--color-brand), var(--color-teal) 55%, var(--color-sun));
+    radial-gradient(28rem 14rem at 15% 20%, color-mix(in srgb, var(--color-brand) 10%, transparent), transparent 70%),
+    radial-gradient(24rem 12rem at 50% 100%, color-mix(in srgb, var(--color-brand) 6%, transparent), transparent 70%);
 }
 .section-title {
   position: relative;
@@ -974,9 +966,10 @@ h3.font-display,
 }
 .site-footer {
   background: var(--color-ink);
-  border-top: 3px solid var(--color-status-pending);
+  border-top: 3px solid var(--color-sun);
 }
 .site-footer .font-display { color: white; }
+.site-footer :focus-visible { outline-color: var(--color-sun); }
 
 /* Reference lists use a quiet, consistent rule rather than a decorative
    rainbow. The individual components still own semantic status indicators. */
@@ -1035,3 +1028,69 @@ a[aria-current="page"][class*="rounded-full"] {
 .rail-detail { display: block; }
 .rail-full { display: inline; }
 .rail-short { display: none; }
+
+/* Typography pilot: use the existing human-designed Public Sans for page
+   content, reserving Fraunces for the Forward Fold brand wordmark. These
+   opt-in scopes deliberately leave other routes, dates and numeric data alone. */
+.natural-home .font-display,
+.natural-article .page-title,
+.natural-article .prose-guide h1,
+.natural-article .prose-guide h2,
+.natural-article .prose-guide h3,
+.natural-article .prose-article > p:first-child {
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+  letter-spacing: normal;
+}
+
+.natural-home #home-title,
+.natural-article .page-title {
+  font-size: clamp(1.8rem, 3.1vw, 2.3rem);
+  line-height: 1.22;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.natural-home .section-title,
+.natural-home #journeys-title {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.natural-home h3.font-display {
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+/* Decorative labels read like text rather than machine metadata. Do not
+   alter the underlying words, datetime attributes, status or score cells. */
+.natural-home .font-utility.uppercase,
+.natural-home .font-utility > button[aria-pressed],
+.natural-article .page-eyebrow,
+.natural-article :is(summary,p).uppercase {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.natural-article.natural-article .prose-article > p:first-child {
+  font-size: clamp(1.12rem, 1.8vw, 1.25rem);
+  line-height: 1.7;
+  font-weight: 400;
+}
+.natural-article.natural-article .prose-article > h2:not(.is-question) {
+  font-size: clamp(1.35rem, 2.15vw, 1.65rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.natural-article .prose-article > h2:not(.is-question)::before {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+}
+.natural-article.natural-article .prose-article > h3 {
+  font-size: 1.18rem;
+  line-height: 1.4;
+}

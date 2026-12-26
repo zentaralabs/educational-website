@@ -1,5 +1,8 @@
 import Link from "next/link";
+import styles from "./print.module.css";
 import { notFound } from "next/navigation";
+import { ApplicationDocumentsChecklist } from "@/components/site/ApplicationDocumentsChecklist";
+import { PageJumpLinks } from "@/components/site/PageJumpLinks";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FaqSection } from "@/components/site/FaqSection";
 import { LastVerified } from "@/components/site/LastVerified";
@@ -80,7 +83,7 @@ export default async function HowToApplyPage({
   ];
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 pt-8 pb-16">
+    <main className={`${styles.guide} mx-auto w-full max-w-4xl px-6 pt-8 pb-16`}>
       {jsonLd.map((block, i) => (
         <JsonLd key={i} data={block} />
       ))}
@@ -114,10 +117,33 @@ export default async function HowToApplyPage({
         </p>
       </div>
 
-      <ProfileSection narrow title="The steps, in order">
+      <section aria-labelledby="journey-title" className="mt-8 rounded-2xl border border-line bg-mist p-4 sm:p-6 print:bg-white">
+        <h2 id="journey-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">Your application journey</h2>
+        <p className="mt-1 font-body text-sm text-slate">See the steps at a glance, then open the details or prepare your documents.</p>
+        <ol className="mt-4 grid gap-2 sm:grid-cols-2">
+          {guide.steps.map((step, i) => (
+            <li key={step.title}>
+              <a href={`#application-step-${i + 1}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm font-medium leading-snug text-ink hover:border-status-open hover:underline">
+                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink font-utility text-xs font-semibold text-paper">{i + 1}</span>
+                {step.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div className="print:hidden">
+          <PageJumpLinks items={[
+            { id: "application-documents", label: "Documents checklist" },
+            { id: "application-timeline", label: "Application timeline" },
+            { id: "application-pitfalls", label: "Common mistakes" },
+            { id: "application-questions", label: "Common questions" },
+          ]} />
+        </div>
+      </section>
+
+      <ProfileSection narrow id="application-steps" title="The steps, in order">
         <ol className="flex flex-col gap-6">
           {guide.steps.map((step, i) => (
-            <li key={step.title} className="flex gap-4">
+            <li key={step.title} id={`application-step-${i + 1}`} className="flex scroll-mt-24 gap-4 print:break-inside-avoid">
               <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-ink font-utility text-xs font-semibold text-paper">
                 {i + 1}
               </span>
@@ -139,33 +165,11 @@ export default async function HowToApplyPage({
         </ol>
       </ProfileSection>
 
-      <ProfileSection title="Documents checklist">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {guide.documents.map((group) => (
-            <div
-              key={group.group}
-              className="rounded-xl border border-line bg-mist p-4"
-            >
-              <p className="font-utility text-xs font-semibold tracking-wide text-slate uppercase">
-                {group.group}
-              </p>
-              <ul className="mt-2 flex flex-col gap-1.5">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-2 font-body text-sm text-ink"
-                  >
-                    <span className="text-status-open">·</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <ProfileSection id="application-documents" title="Documents checklist">
+        <ApplicationDocumentsChecklist country={country} countryName={c.name} groups={guide.documents} />
       </ProfileSection>
 
-      <ProfileSection narrow title="A working timeline for a February intake">
+      <ProfileSection narrow id="application-timeline" title="A working timeline for a February intake">
         <p className="mb-4 font-body text-sm text-slate">
           Semester 1 courses start in late February or early March. Working back
           from that, and allowing for the checks specific to {c.name}:
@@ -195,7 +199,7 @@ export default async function HowToApplyPage({
         </p>
       </ProfileSection>
 
-      <ProfileSection narrow title={`Where ${c.demonym} applications go wrong`}>
+      <ProfileSection narrow id="application-pitfalls" title={`Where ${c.demonym} applications go wrong`}>
         <ul className="flex flex-col gap-2">
           {guide.pitfalls.map((p) => (
             <li key={p.slice(0, 24)} className="flex gap-2 font-body text-sm text-ink">
@@ -207,6 +211,7 @@ export default async function HowToApplyPage({
       </ProfileSection>
 
       <FaqSection
+        id="application-questions"
         heading={`Applying from ${c.name}: common questions`}
         items={guide.faq}
       />

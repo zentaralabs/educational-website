@@ -13,6 +13,16 @@ export const OG_CONTENT_TYPE = "image/png";
 const OG_CACHE_CONTROL =
   "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
 
+/** The approved Forward Fold geometry, rendered as inline vector for Satori. */
+export function OgBrandMark() {
+  return (
+    <svg width="52" height="35" viewBox="0 0 166 112">
+      <polygon points="7,14 31,14 54,67 77,14 94,14 68,101 42,101" fill="#ffffff" />
+      <polygon points="88,39 108,70 132,14 156,14 120,101 95,101 79,67" fill="#A8D7B1" />
+    </svg>
+  );
+}
+
 export function ogCard(opts: { eyebrow: string; title: string }) {
   const title =
     opts.title.length > 110
@@ -43,7 +53,7 @@ export function ogCard(opts: { eyebrow: string; title: string }) {
             color: "#9db3c9",
           }}
         >
-          <span>{SITE_NAME.toUpperCase()}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}><OgBrandMark />{SITE_NAME.toUpperCase()}</div>
           <span>{opts.eyebrow.toUpperCase()}</span>
         </div>
         <div

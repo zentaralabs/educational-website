@@ -1,0 +1,23 @@
+@media print {
+  :global(body):has(.guide) :global(header),
+  :global(body):has(.guide) :global(footer),
+  :global(body):has(.guide) :global(.house-rail),
+  :global(body):has(.guide) :global([aria-label="Cookie consent"]),
+  .guide :global(nav[aria-label="Breadcrumb"]) {
+    display: none !important;
+  }
+
+  .guide {
+    max-width: none;
+    padding: 0;
+  }
+
+  .guide :global(h2) {
+    break-after: avoid;
+  }
+
+  .guide :global(input[type="checkbox"]) {
+    appearance: auto;
+    print-color-adjust: exact;
+  }
+}

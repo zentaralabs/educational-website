@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageJumpLinks } from "@/components/site/PageJumpLinks";
 import { CountryApplication } from "@/features/international/CountryApplication";
+import { AcademicEntryEvidence } from "@/features/international/AcademicEntryEvidence";
 import { Fact, FactBox, ProfileSection } from "@/components/site/ProfileSection";
 import { FaqSection } from "@/components/site/FaqSection";
 import { LastVerified } from "@/components/site/LastVerified";
@@ -21,6 +22,7 @@ import { JsonLd } from "@/lib/json-ld";
 import { composeTitle, pageMetadata } from "@/lib/page-metadata";
 import { AUD_RATES, RATES_AS_OF, formatLocalRange } from "@/lib/fx";
 import { studentVisaBaseChargeForPassport, STUDENT_VISA_CHARGES_SOURCE, STUDENT_VISA_CHARGES_REVIEWED, STUDENT_VISA_PRICING_URL } from "@/lib/student-visa-charges";
+import { NEPAL_COST_EXAMPLE, NEPAL_DATA_REVIEWED, NEPAL_FX, NEPAL_GRANT_RATE_REPORT, STUDENT_FINANCIAL_CAPACITY_SOURCE, formatAud, nepalExampleLakh } from "@/lib/country-study-costs";
 
 export const revalidate = 3600;
 
@@ -62,13 +64,14 @@ export default async function OriginCountryPage({
 
   const hasApplyGuide = Boolean(getApplyGuide(country));
   const isMyanmar = c.code === "MM";
+  const nepalExample = c.code === "NP" ? NEPAL_COST_EXAMPLE : null;
   const visaBaseCharge = studentVisaBaseChargeForPassport(c.code);
   const formattedVisaCharge = "A$" + visaBaseCharge.toLocaleString("en-AU");
 
   // The same A$40,000 to A$80,000 first-year band shown in the fact box, in
   // the reader's own currency and counting unit. Null for a country with no
   // rate on file, in which case the block simply does not render.
-  const localBudget = c.currency
+  const localBudget = c.currency && !nepalExample
     ? formatLocalRange(40_000, 80_000, c.currency)
     : null;
 
@@ -166,13 +169,23 @@ export default async function OriginCountryPage({
 
       <ProfileSection id="at-a-glance" title="At a glance">
         <FactBox>
-          <Fact label="First-year budget" value={isMyanmar ? "Calculate for your course" : "A$40,000 to A$80,000"} />
-          <Fact label="Tuition (per year)" value={isMyanmar ? "Check university quote" : "A$28,000 to A$55,000"} />
+          <Fact label={nepalExample ? "Illustrative first-year subtotal" : "First-year budget"} value={nepalExample ? `${formatAud(nepalExample.subtotalAud)} + extras` : isMyanmar ? "Calculate for your course" : "A$40,000 to A$80,000"} />
+          <Fact label={nepalExample ? "Illustrative tuition (year one)" : "Tuition (per year)"} value={nepalExample ? formatAud(nepalExample.tuitionAud) : isMyanmar ? "Check university quote" : "A$28,000 to A$55,000"} />
           <Fact label="Living costs (visa minimum)" value="A$29,710 / 12 months" />
           <Fact label="Student visa (500) base charge" value={formattedVisaCharge} />
           <Fact label="Work rights" value="48 hrs / fortnight in session" />
           <Fact label="Health cover (OSHC)" value="Required unless exempt" />
         </FactBox>
+        {nepalExample && (
+          <p className="mt-3 text-sm text-ink">
+            <strong>About NPR {nepalExampleLakh()} lakh before extras</strong> at
+            Nepal Rastra Bank&apos;s indicative AUD selling rate of NPR {NEPAL_FX.rate.toFixed(2)} on{" "}
+            <time dateTime={NEPAL_FX.date}>26 December 2026</time>.{" "}
+            <a href={NEPAL_FX.source} className="font-medium text-status-open underline underline-offset-2">NRB exchange rates</a>.
+            Your bank&apos;s actual rate and fees may differ.{" "}
+            <a href="#costs" className="font-medium text-status-open underline underline-offset-2">See the assumptions below</a>.
+          </p>
+        )}
         {localBudget && (
           <p className="mt-3 font-body text-sm text-ink">
             <span className="font-semibold">In {c.currency}:</span> a first year
@@ -229,6 +242,33 @@ export default async function OriginCountryPage({
       )}
 
       <ProfileSection id="costs" narrow title="What it costs">
+        {nepalExample ? (
+          <div className="space-y-4">
+            <p className="text-slate">This is an illustrative subtotal for one student applying from Nepal, not a quote or fixed national price. Replace the assumed amounts with your actual course fees, travel and living budget.</p>
+            <dl className="overflow-hidden rounded-xl border border-line bg-paper divide-y divide-line">
+              {[
+                ["First-year tuition (example)", nepalExample.tuitionAud],
+                ["Living costs (example uses visa evidence benchmark)", nepalExample.livingAud],
+                ["Travel (example)", nepalExample.travelAud],
+                ["Ordinary offshore student visa base charge", nepalExample.visaAud],
+              ].map(([label, amount]) => (
+                <div key={label} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
+                  <dt className="text-sm text-slate">{label}</dt>
+                  <dd className="font-semibold text-ink">{formatAud(Number(amount))}</dd>
+                </div>
+              ))}
+              <div className="flex flex-wrap items-baseline justify-between gap-2 bg-status-open/5 px-4 py-3">
+                <dt className="font-semibold text-ink">Example subtotal before extras</dt>
+                <dd className="font-semibold text-status-open">{formatAud(nepalExample.subtotalAud)}</dd>
+              </div>
+            </dl>
+            <p className="text-sm text-slate">Add actual Overseas Student Health Cover, any medical or document charges, setup costs and other expenses. The visa financial-capacity evidence requirement is separate from total spending.{" "}
+              <a href={STUDENT_FINANCIAL_CAPACITY_SOURCE} className="font-medium text-status-open underline underline-offset-2">Official financial-capacity instrument</a>.
+              Budget and example assumptions checked <time dateTime={NEPAL_DATA_REVIEWED}>26 December 2026</time>.
+            </p>
+            <Link href="/cost-calculator" prefetch={false} className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-3 font-semibold text-paper">Build your own cost estimate <span aria-hidden="true">→</span></Link>
+          </div>
+        ) : (
         <div className="flow-copy">
           {localBudget && (
             <p>
@@ -276,6 +316,7 @@ export default async function OriginCountryPage({
             .
           </p>
         </div>
+        )}
       </ProfileSection>
 
       {c.scholarships && c.scholarships.items.length > 0 && (
@@ -359,6 +400,7 @@ export default async function OriginCountryPage({
             )}
           </div>
         )}
+        <AcademicEntryEvidence countryCode={c.code} />
       </ProfileSection>
 
       <ProfileSection id="student-visa" narrow title="The student visa">
@@ -373,6 +415,11 @@ export default async function OriginCountryPage({
           {c.visaNote.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
+          {nepalExample && (
+            <p className="text-sm text-slate">
+              Historical figures:{" "}<a href={NEPAL_GRANT_RATE_REPORT} className="font-medium text-status-open underline underline-offset-2">Home Affairs December 2025 report, table 3.03</a> (source checked <time dateTime={NEPAL_DATA_REVIEWED}>26 December 2026</time>). Newer decision counts not independently verified.
+            </p>
+          )}
           <p>
             Full detail on the visa itself, conditions, and family members is on
             the{" "}

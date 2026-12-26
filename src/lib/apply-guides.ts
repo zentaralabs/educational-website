@@ -67,7 +67,7 @@ const NEPAL: ApplyGuide = {
       title: "Shortlist courses and confirm you are eligible",
       body: [
         "Use the universities directory to filter by state, tuition, English requirement, and intake. Confirm each course is open to international students for your intake and has an active CRICOS code, which the student visa requires.",
-        "Check the specific course's academic entry requirement against your qualification, and confirm whether it treats a three-year Nepali bachelor's as sufficient for master's entry or wants a four-year degree or strong marks.",
+        "Check the course's academic entry and international availability against your exact qualification. A three-year Nepali bachelor is not automatically equivalent to an Australian bachelor; some institutions publish a qualifying-program pathway or require a recognised four-year degree. Ask admissions when your qualification is not specifically listed.",
       ],
     },
     {
@@ -95,7 +95,7 @@ const NEPAL: ApplyGuide = {
     {
       title: "Apply for your No Objection Certificate",
       body: [
-        "Once you hold an offer, apply for the No Objection Certificate (NOC) online at noc.moest.gov.np. It is issued by Nepal's Ministry of Education, Science and Technology. Check its portal for current fees, documents and processing arrangements.",
+        "Once you hold an offer, apply online for the NOC at noc.moest.gov.np. The Ministry of Education, Science and Technology portal lists identity, academic and offer documentation, including invoices and equivalence documents where applicable. Check the current qualification-specific list, fees and processing arrangements.",
         "Nepal Rastra Bank lists the NOC and supporting education documents among the requirements for remitting tuition and living expenses abroad. Confirm the current paperwork and applicable limits with your bank before arranging payment.",
       ],
     },
@@ -109,8 +109,8 @@ const NEPAL: ApplyGuide = {
     {
       title: "Arrange and evidence your finances",
       body: [
-        "You must show funds for first-year tuition (or the balance after the deposit), twelve months of living costs (AUD 29,710, set by the Australian Government), and travel of roughly AUD 2,000 to 2,500. Show a margin above the minimum.",
-        "The money has to look genuine. A savings history that predates your decision to study abroad is far stronger than a large deposit that lands just before you apply. If you are using an education loan it must be sanctioned and disbursed or ready to disburse, not approved in principle. A parent or close relative can be a sponsor if you document the relationship and their income.",
+        "Under the funds method for a single offshore student applying from Nepal, plan for the applicable first-year tuition balance after documented payments, 12 months of student living-cost evidence (AUD 29,710) and the Home Affairs travel estimate of AUD 2,000. The financial evidence figure is not your total spending budget; additional requirements depend on your circumstances.",
+        "Demonstrate genuine access to the funds. If relying on savings, a loan or financial support, document the actual arrangement and use the current Home Affairs checklist for the evidence required in your circumstances.",
         "Keep every exchange voucher and remittance form. Ask your bank about any requirements for subsequent education-related transfers.",
       ],
     },
@@ -150,7 +150,7 @@ const NEPAL: ApplyGuide = {
       group: "Financial",
       items: [
         "Bank statements showing a genuine savings history, ideally three to six months",
-        "Source-of-funds evidence: salary slips, property sale deed, or a disbursed loan letter",
+        "Source-of-funds evidence appropriate to the actual arrangement, including loan documentation if relevant",
         "Sponsor's income and employment proof plus a document proving the relationship",
         "Tuition deposit receipt and OSHC policy document",
       ],
@@ -173,8 +173,8 @@ const NEPAL: ApplyGuide = {
   ],
   pitfalls: [
     "Funds that appear in an account only days before applying, with no history behind them.",
-    "An education loan that is approved in principle rather than actually disbursed.",
-    "Money held in a distant relative's or a family friend's account rather than a parent's.",
+    "Relying on tentative financing without evidence of genuine access to the required funds.",
+    "Relying on another person's funds without documenting your genuine access or the support arrangement.",
     "A course that does not build on your previous study, with no explanation in the Genuine Student answers.",
     "Leaving the NOC to the last minute, which can delay tuition payment and consequently the enrolment and visa process.",
   ],
@@ -193,7 +193,7 @@ const NEPAL: ApplyGuide = {
     },
     {
       q: "Is a 3-year bachelor's degree from Nepal enough for a master's in Australia?",
-      a: "Usually yes. Most Australian universities accept a three-year Nepali bachelor's for postgraduate entry. Some competitive courses and a few universities want a four-year degree or strong marks, so check the specific course.",
+      a: "Not automatically. Australian providers assess the exact credential and course. Southern Cross University’s Nepal prior-learning table maps a three-year bachelor to associate-degree comparability, while Deakin College publishes a Masters Qualifying Program pathway for a three-year bachelor with 50%. A pathway or comparability statement is not direct master's admission. Check your exact course and ask admissions if your qualification is not listed.",
     },
     {
       q: "When should I lodge my student visa for a February intake?",
@@ -202,7 +202,10 @@ const NEPAL: ApplyGuide = {
   ],
   sources: [
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
-    "https://noc.moest.gov.np/",
+    "https://noc.moest.gov.np/noc/apply-otp/",
+    "https://www.legislation.gov.au/F2019L01366/latest/details",
+    "https://www.scu.edu.au/media/scu-dep/study/pathways-to-scu/main-reports/Comparable-prior-learning---Nepal.pdf",
+    "https://www.deakincollege.edu.au/how-apply/international/academic-entry-requirements/",
     "https://www.nrb.org.np/category/faqs/faq_fxm/faq_fxm-exchange/",
     "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement",

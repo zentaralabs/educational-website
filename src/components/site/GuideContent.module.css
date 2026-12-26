@@ -1,0 +1,104 @@
+/* Explicit, top-level unordered lists only. Ordered steps, nested lists,
+   tables and genuine GFM task items retain their existing presentation. */
+.scanLists.scanLists > ul:not(:global(.contains-task-list)) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.scanLists.scanLists > ul:not(:global(.contains-task-list)) > li {
+  position: relative;
+  min-width: 0;
+  padding: 0.65rem 0 0.65rem 1.65rem;
+  overflow-wrap: anywhere;
+}
+
+.scanLists.scanLists > ul:not(:global(.contains-task-list)) > li + li {
+  margin-top: 0;
+  border-top: 1px dashed var(--color-line);
+}
+
+/* Ring rather than a tick: these are facts to read, not requirements
+   the visitor has fulfilled. Empty CSS decoration adds no accessible text. */
+.scanLists.scanLists > ul:not(:global(.contains-task-list)) > li::before {
+  position: absolute;
+  content: "";
+  top: 1.05rem;
+  left: 0.1rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  box-sizing: border-box;
+  border: 2px solid var(--color-status-open);
+  border-radius: 50%;
+  background: none;
+}
+
+/* Calmer long-form reading for English-test guides. Preserve markdown blocks,
+   heading ids, document order, and the existing numbered chapter semantics. */
+.readingPace.readingPace {
+  max-width: 66ch;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.readingPace.readingPace > * + * {
+  margin-top: 1.4em;
+}
+
+.readingPace.readingPace > p:first-child {
+  font-size: 1.25rem;
+  line-height: 1.65;
+}
+
+.readingPace.readingPace > h2:not(:global(.is-question)) {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.readingPace.readingPace > h2:not(:global(.is-question))::before {
+  color: var(--color-status-open);
+  margin-bottom: 0.4rem;
+}
+
+.readingPace.readingPace > h2:not(:global(.is-question))::after,
+.readingPace.readingPace > h3::before {
+  background: var(--color-status-open);
+}
+
+.readingPace.readingPace > h3 {
+  margin-top: 2.25rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.readingPace.readingPace > :global(.is-question) {
+  color: var(--color-ink);
+  background: var(--color-mist);
+  border-color: var(--color-line);
+}
+
+.readingPace.readingPace > :global(.is-question)::before,
+.readingPace.readingPace > ol > li::before {
+  background: var(--color-status-open);
+}
+
+/* Retain the continuous FAQ frame rather than separate orphaned boxes. */
+.readingPace.readingPace > :global(.is-question) + p {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) {
+  .readingPace.readingPace {
+    font-size: 1.125rem;
+  }
+  .readingPace.readingPace > p:first-child {
+    font-size: 1.375rem;
+  }
+  .readingPace.readingPace > h2:not(:global(.is-question)) {
+    margin-top: 3.75rem;
+    padding-top: 1.8rem;
+    font-size: 1.85rem;
+  }
+}

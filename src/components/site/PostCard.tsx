@@ -28,16 +28,16 @@ export function PostCard({
     <Link
       href={href}
       prefetch={prefetch}
-      className={`group flex flex-col gap-2 rounded-2xl border transition-all duration-150 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_36px_-18px_rgba(46,91,234,0.35)] ${
+      className={`group flex flex-col gap-2 rounded-2xl border transition-all duration-150 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[var(--shadow-card-hover)] ${
         featured
-          ? "border-brand/25 bg-gradient-to-br from-brand/[0.08] to-teal/[0.08] p-6 sm:p-8"
+          ? "border-brand/25 bg-mist p-6 sm:p-8"
           : "post-card border-line bg-paper p-5 sm:p-6"
       }`}
     >
       {(eyebrow || isNew) && (
         <span className="flex items-center gap-2 font-utility text-xs font-semibold tracking-wide uppercase">
           {isNew && (
-            <span className="rounded-full bg-coral px-2 py-0.5 text-white">
+            <span className="rounded-full bg-brand px-2 py-0.5 text-white">
               New
             </span>
           )}

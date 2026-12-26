@@ -28,7 +28,7 @@ export function ArticleShell({
   footer?: ReactNode;
 }) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16 lg:max-w-5xl">
+    <main className="natural-article mx-auto w-full max-w-3xl px-6 pt-8 pb-16 lg:max-w-5xl">
       <ReadingProgress />
       <Breadcrumbs items={breadcrumbs} />
 

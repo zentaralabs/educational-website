@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FaqSection } from "@/components/site/FaqSection";
-import { LastVerified } from "@/components/site/LastVerified";
 import { RelatedLinks } from "@/components/site/RelatedLinks";
 import { WhyTrust } from "@/components/site/WhyTrust";
 import { ArrowUpRightIcon } from "@/components/site/icons";
@@ -25,19 +24,14 @@ export const metadata = pageMetadata({
   type: "website",
 });
 
-// The visas that make up the standard study-to-stay sequence, in order. Codes
-// are resolved against the live dataset so a card only renders if that
-// subclass is published.
-const PATHWAY_STEPS: { code: string; role: string }[] = [
-  { code: "500", role: "Study" },
-  { code: "485", role: "Work after study" },
-  { code: "189", role: "Permanent residence (independent)" },
-];
-
-// The core visas an international student compares when planning ahead.
+// Existing comparison data stays available below the discovery directory.
 const COMPARISON_CODES = ["500", "485", "189", "190", "491"];
 const STUDENT_RULES_POST_SLUG = "student-visa-rules-changed-2-october-2026-whats-in-force";
 const STUDENT_VISA_SOURCE = "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500";
+const VISA_FINDER_SOURCE = "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder";
+const VISA_LIST_SOURCE = "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing";
+const GRADUATE_VISA_SOURCE = "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485";
+const SPONSORED_VISA_SOURCE = "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/learn-about-sponsoring/visa-options";
 const SKILLSELECT_ROUNDS_SOURCE = "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/rounds";
 
 function byCode(visas: PublicVisaListRow[], code: string) {
@@ -58,11 +52,11 @@ function hubFaq(student500: PublicVisaListRow | null): FaqItem[] {
     },
     {
       q: "Can I stay in Australia after I finish my degree?",
-      a: "Yes. The Temporary Graduate visa (subclass 485) lets recent graduates live and work in Australia temporarily after completing an eligible qualification. How long it lasts depends on your qualification level and, for some applicants, where you studied.",
+      a: "Some graduates may qualify for the Temporary Graduate visa (subclass 485). It allows eligible graduates to stay temporarily, subject to its stream-specific requirements. Completing a course alone does not establish eligibility or grant permission to stay.",
     },
     {
       q: "Which visa leads to permanent residence after studying?",
-      a: "The permanent options most graduates target are the points-tested skilled visas: subclass 189 (independent), 190 (state-nominated), and 491 (regional, a provisional visa that leads to the permanent 191). Employer sponsorship through subclass 482 to 186 is the other main route. All require a positive skills assessment and, for the points-tested visas, an invitation through SkillSelect.",
+      a: "There is no automatic or guaranteed route from study to permanent residence. Skilled independent (189) and state-nominated (190) visas are permanent options for eligible applicants. Subclass 491 is provisional and may be followed by a separate permanent visa application if its requirements are met. Employer-sponsored options include subclass 186; each visa and stream has separate criteria. You do not have to follow a single study-to-work sequence.",
     },
     {
       q: "Are student visas points-tested?",
@@ -87,16 +81,15 @@ export default async function VisasIndexPage() {
   const hasStudentRulesPost = blogSlugs.includes(STUDENT_RULES_POST_SLUG);
 
   const presentCategories = new Set(visas.map((v) => v.category));
+  const firstCategories = ["student", "graduate", "skilled", "employer-sponsored"];
   const groups = [
-    ...VISA_CATEGORY_ORDER.filter((c) => presentCategories.has(c)),
+    ...firstCategories.filter((c) => presentCategories.has(c)),
+    ...VISA_CATEGORY_ORDER.filter((c) => presentCategories.has(c) && !firstCategories.includes(c)),
     ...[...presentCategories].filter((c) => !VISA_CATEGORY_ORDER.includes(c)),
   ].map((key) => ({ key, label: VISA_CATEGORY_LABELS[key] ?? key }));
 
   const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Visas" }];
 
-  const pathway = PATHWAY_STEPS.map((s) => ({ ...s, visa: byCode(visas, s.code) })).filter(
-    (s) => s.visa,
-  );
   const comparison = COMPARISON_CODES.map((c) => byCode(visas, c)).filter(
     (v): v is PublicVisaListRow => v != null,
   );
@@ -109,7 +102,7 @@ export default async function VisasIndexPage() {
   const faqItems = hubFaq(byCode(visas, "500"));
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16">
+    <main className="mx-auto w-full max-w-5xl px-4 pt-6 pb-16 sm:px-6">
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       {visas.length > 0 && (
         <JsonLd data={itemListJsonLd({
@@ -121,170 +114,74 @@ export default async function VisasIndexPage() {
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="page-title">
-        Australian student and skilled visa subclasses
-      </h1>
-      <div className="mt-3 flex flex-col gap-3 font-body text-base text-slate">
-        <p>
-          Studying in Australia starts with one visa, the{" "}
-          <Link href="/visas/student-500" className="text-status-open underline underline-offset-2">
-            student visa (subclass 500)
-          </Link>
-          . If you decide to stay on after your course, a sequence of graduate
-          and skilled visas follows. This page maps that sequence and links each
-          subclass to a full breakdown of its eligibility, cost, and processing
-          time.
+      <header className="mt-4 rounded-xl border border-line bg-mist/40 p-4 sm:p-6">
+        <h1 className="font-body text-[1.8rem] leading-tight font-semibold tracking-tight text-ink sm:text-[2.3rem]">
+          Australian visas
+        </h1>
+        <p className="mt-2 max-w-[65ch] font-body text-base leading-relaxed text-slate">
+          Browse visas for study, work, family or visits to Australia.
         </p>
-        {hasStudentRulesPost && (
-          <p className="text-[0.95rem]">
-            Planning a student visa application? Read our{" "}
-            <Link
-              href={`/blog/${STUDENT_RULES_POST_SLUG}`}
-              prefetch={false}
-              className="text-status-open underline underline-offset-2"
-            >
-              guide to the student visa rules in force since 2 October 2026
-            </Link>
-            , including who can still apply from within Australia.
-          </p>
-        )}
-        <p className="text-[0.95rem]">
-          Immigration rules change often. Treat this page as orientation and
-          confirm current detail on each subclass page and its cited sources.
-          {lastVerified && (
-            <>
-              {" "}
-              Figures were last checked against official sources on{" "}
-              {new Date(lastVerified).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-              .
-            </>
-          )}
+        <p className="mt-3 max-w-[65ch] font-body text-sm text-ink">
+          Each visa has separate requirements. Study does not guarantee permanent residence.
         </p>
-      </div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-sm">
+          <a href={VISA_FINDER_SOURCE} className="font-semibold text-status-open underline underline-offset-2">Official visa finder ↗</a>
+          <a href={VISA_LIST_SOURCE} className="font-medium text-status-open underline underline-offset-2">Full Home Affairs visa list ↗</a>
+        </div>
+      </header>
 
-      {pathway.length > 1 && (
-        <section className="mt-10">
-          <h2 className="mb-1 font-display text-xl font-semibold text-ink">
-            The study-to-PR pathway
-          </h2>
-          <p className="mb-4 font-body text-[0.95rem] text-slate">
-            The standard route from arriving as a student to permanent residence.
-            Not everyone follows every step, and the employer-sponsored route
-            (subclass 482 to 186) is a common alternative.
-          </p>
-          <ol className="flex flex-col gap-3">
-            {pathway.map((step, i) => (
-              <li key={step.code}>
-                <Link
-                  href={`/visas/${step.visa!.slug}`}
-                  className="group flex items-start gap-4 rounded-2xl border border-line bg-mist p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-status-open/30 hover:shadow-[0_14px_36px_-18px_rgba(22,35,63,0.28)]"
-                >
-                  <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-status-open/10 font-utility text-sm font-semibold text-status-open">
-                    {i + 1}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="font-utility text-xs font-semibold tracking-wide text-status-open uppercase">
-                      {step.role}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <span className="font-display text-lg font-semibold text-ink group-hover:underline">
-                        {step.visa!.name}
-                      </span>
-                      <span className="font-utility text-xs text-slate">
-                        Subclass {step.code}
-                      </span>
-                    </span>
-                    {step.visa!.short_description && (
-                      <span className="mt-0.5 block font-body text-sm text-slate">
-                        {step.visa!.short_description}
-                      </span>
-                    )}
-                  </span>
-                  <ArrowUpRightIcon className="mt-1 h-4 w-4 flex-shrink-0 text-slate transition-colors duration-150 group-hover:text-status-open" />
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <Link
-            href="/guides/study-to-permanent-residence-pathway-australia"
-            className="mt-3 inline-flex items-center gap-1.5 font-body text-sm text-status-open underline underline-offset-2 hover:text-ink"
-          >
-            Read the full pathway guide, with timelines and a worked points example
-            <ArrowUpRightIcon className="h-3.5 w-3.5" />
+      <nav aria-label="Useful visa tools" className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-line bg-paper px-3 py-2.5 font-body text-sm">
+        <span className="font-semibold text-ink">Visa tools:</span>
+        {[
+          { href: "/visas/points-calculator", label: "Federal points calculator" },
+          { href: "/visas/victorian-points-calculator", label: "Victorian Points Test" },
+          { href: "/visas/invitation-rounds", label: "Invitation rounds" },
+        ].map((tool) => (
+          <Link key={tool.href} href={tool.href} prefetch={false} className="inline-flex min-h-10 items-center gap-1 font-medium text-status-open underline underline-offset-2">
+            {tool.label}<ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />
           </Link>
-        </section>
+        ))}
+      </nav>
+
+      {visas.length === 0 ? (
+        <p className="mt-8 font-body text-base text-slate">No visa subclasses published yet.</p>
+      ) : (
+        <VisasBrowser visas={visas} groups={groups} />
       )}
 
-      <div className="mt-10 grid gap-3 sm:grid-cols-2">
-        <Link
-          href="/visas/points-calculator"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-status-open/30 bg-status-open/5 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm"
-        >
-          <span>
-            <span className="font-display text-lg font-semibold text-ink">
-              Points calculator
-            </span>
-            <span className="mt-1 block font-body text-sm text-slate">
-              Estimate federal SkillSelect points for 189, 190 and 491.
-            </span>
-          </span>
-          <ArrowUpRightIcon className="h-4 w-4 flex-shrink-0 text-slate" />
-        </Link>
-        <Link
-          href="/visas/victorian-points-calculator"
-          prefetch={false}
-          className="flex items-center justify-between gap-3 border border-line bg-mist p-5 hover:border-status-open"
-        >
-          <span>
-            <span className="font-display text-lg font-semibold text-ink">Victorian Points Test</span>
-            <span className="mt-1 block font-body text-sm text-slate">Estimate the separate 2026–27 Victorian nomination ranking score.</span>
-          </span>
-          <ArrowUpRightIcon className="h-4 w-4 flex-shrink-0 text-slate" />
-        </Link>
-        <Link
-          href="/visas/invitation-rounds"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-status-pending/30 bg-status-pending/5 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm"
-        >
-          <span>
-            <span className="font-display text-lg font-semibold text-ink">
-              Invitation rounds
-            </span>
-            <span className="mt-1 block font-body text-sm text-slate">
-              Round-by-round history of invitations issued and points cut-offs.
-            </span>
-          </span>
-          <ArrowUpRightIcon className="h-4 w-4 flex-shrink-0 text-slate" />
-        </Link>
-      </div>
+      {hasStudentRulesPost && (
+        <p className="mt-6 rounded-lg border border-line bg-mist/40 p-3 font-body text-sm text-slate">
+          Planning a student visa application? Read our{" "}
+          <Link href={`/blog/${STUDENT_RULES_POST_SLUG}`} prefetch={false} className="text-status-open underline underline-offset-2">
+            guide to the student visa rules in force since 2 October 2026
+          </Link>
+          , including who can still apply from within Australia.
+        </p>
+      )}
 
       {comparison.length >= 2 && (
-        <section className="mt-10">
-          <h2 className="mb-3 font-display text-xl font-semibold text-ink">
-            The core visas at a glance
-          </h2>
+        <details className="mt-6 rounded-xl border border-line p-4 sm:p-5">
+          <summary className="cursor-pointer font-body text-lg font-semibold text-ink">Compare selected student, graduate and skilled visas</summary>
+          <p className="my-3 font-body text-sm text-slate">Recorded figures for selected subclasses. A points floor is not an invitation; any permanent residence pathway is conditional.</p>
           <div className="overflow-x-auto rounded-xl border border-line">
             <table className="w-full min-w-[40rem] border-collapse text-left font-body text-sm">
 <caption className="sr-only">Australian visa subclasses compared</caption>
               <thead>
                 <tr className="border-b border-line bg-mist">
-                  <th scope="col" className="px-4 py-3 font-utility text-xs font-semibold tracking-wide text-slate uppercase">
+                  <th scope="col" className="px-4 py-3 font-body text-xs font-semibold text-slate">
                     Visa
                   </th>
-                  <th scope="col" className="px-4 py-3 font-utility text-xs font-semibold tracking-wide text-slate uppercase">
+                  <th scope="col" className="px-4 py-3 font-body text-xs font-semibold text-slate">
                     Stay
                   </th>
-                  <th scope="col" className="px-4 py-3 font-utility text-xs font-semibold tracking-wide text-slate uppercase">
+                  <th scope="col" className="px-4 py-3 font-body text-xs font-semibold text-slate">
                     Points-tested
                   </th>
-                  <th scope="col" className="px-4 py-3 font-utility text-xs font-semibold tracking-wide text-slate uppercase">
+                  <th scope="col" className="px-4 py-3 font-body text-xs font-semibold text-slate">
                     Base charge
                   </th>
-                  <th scope="col" className="px-4 py-3 font-utility text-xs font-semibold tracking-wide text-slate uppercase">
-                    Leads to PR
+                  <th scope="col" className="px-4 py-3 font-body text-xs font-semibold text-slate">
+                    PR or potential pathway
                   </th>
                 </tr>
               </thead>
@@ -314,26 +211,15 @@ export default async function VisasIndexPage() {
                       {v.base_application_charge ?? "—"}
                     </td>
                     <td className="px-4 py-3 text-slate">
-                      {v.leads_to_pr ? "Yes" : "No"}
+                      {v.leads_to_pr ? "PR or potential pathway; check criteria" : "Not marked as a pathway"}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 font-utility text-xs text-slate">
-            Charges re-index on 1 July each year. Figures on each subclass page
-            carry their own source and verification date.
-          </p>
-        </section>
-      )}
-
-      {visas.length === 0 ? (
-        <p className="mt-8 font-body text-base text-slate">
-          No visa subclasses published yet.
-        </p>
-      ) : (
-        <VisasBrowser visas={visas} groups={groups} />
+          <p className="mt-2 font-body text-xs text-slate">Check current charges, sources and verification dates on each subclass page.</p>
+        </details>
       )}
 
       <FaqSection heading="Australian visas: common questions" items={faqItems} />
@@ -346,7 +232,10 @@ export default async function VisasIndexPage() {
         <a href={SKILLSELECT_ROUNDS_SOURCE} className="text-status-open underline underline-offset-2">
           SkillSelect invitation rounds
         </a>
-        .
+        {" · "}
+        <a href={GRADUATE_VISA_SOURCE} className="text-status-open underline underline-offset-2">Temporary Graduate visa</a>
+        {" · "}
+        <a href={SPONSORED_VISA_SOURCE} className="text-status-open underline underline-offset-2">Employer-sponsored visa options</a>.
       </p>
 
       <RelatedLinks
@@ -354,7 +243,7 @@ export default async function VisasIndexPage() {
         items={[
           {
             href: "/guides/study-to-permanent-residence-pathway-australia",
-            label: "The study-to-PR pathway, step by step",
+            label: "Explore possible study-to-PR pathways",
           },
           {
             href: "/guides/proving-funds-for-an-australian-student-visa",
@@ -380,9 +269,14 @@ export default async function VisasIndexPage() {
       />
 
       <WhyTrust className="mt-10" />
-      <div className="mt-6">
-        <LastVerified date={lastVerified} />
-      </div>
+      {lastVerified && (
+        <p className="mt-6 font-body text-xs text-slate">
+          Most recent recorded subclass verification:{" "}
+          <time dateTime={lastVerified}>{new Date(lastVerified).toLocaleDateString("en-US", {
+            year: "numeric", month: "long", day: "numeric",
+          })}</time>. Individual pages have their own verification dates and sources.
+        </p>
+      )}
     </main>
   );
 }
