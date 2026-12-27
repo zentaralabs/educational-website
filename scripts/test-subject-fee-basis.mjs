@@ -91,7 +91,11 @@ try {
   const search = section.getByRole("searchbox", {name:"Search courses"});
   const scoped = async () => (await (await fetch(fixture + "/metrics")).json()).filter(r=>r.subject==="eq.information-technology").length;
   const before = await scoped();
-  assert.equal(await cards.count(),60);
+  assert.equal(await cards.count(),12);
+  assert.ok(await section.locator(".subject-nojs-directory a").count() > 0);
+  assert.equal(await section.locator(".subject-nojs-directory").isVisible(),false);
+  await section.getByRole("button",{name:/Show 12 more programs/}).click();
+  assert.equal(await cards.count(),24);
   await search.fill("Fixture Range Course");
   assert.equal(await cards.count(),1);
   assert.match(await cards.first().innerText(), /Listed tuition[\s\S]*A\$15,000[\s\S]*A\$32,000[\s\S]*Fee period may vary/);
@@ -129,5 +133,15 @@ try {
   assert.equal(await scoped(),before,"Client comparisons or filters caused no new subject query");
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
+  const nojs = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  const nojsPage = await nojs.newPage();
+  await nojs.route("**/*", route => route.request().url().startsWith(base + "/") ? route.continue() : route.abort());
+  await nojsPage.goto(base + subject);
+  const remaining = nojsPage.locator("#compare-programs .subject-nojs-directory");
+  assert.ok(await remaining.isVisible());
+  assert.equal(await remaining.locator("li > a").count(),54);
+  assert.equal(await nojsPage.locator("#compare-programs > ul > li h3 a").count(),12);
+  assert.equal(await nojsPage.locator("#compare-programs").getByRole("searchbox").count(),0);
+  await nojs.close();
   console.log("Both layouts: raw listed range, noncomparable-fee caution, 5 exact excluded records, missing fee, upper-range/AUD filter, catalogue link, shortlist, responsive/no extra data or runtime errors passed.");
 } finally { await browser.close(); }

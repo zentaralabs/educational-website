@@ -3,7 +3,7 @@ import { CHINA_GUIDE_PATHS } from "@/features/international/china-planning-guide
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageJumpLinks } from "@/components/site/PageJumpLinks";
-import { CountryApplication } from "@/features/international/CountryApplication";
+import { CountryApplication, CountryGuideParagraphs } from "@/features/international/CountryApplication";
 import { AcademicEntryEvidence } from "@/features/international/AcademicEntryEvidence";
 import { Fact, FactBox, ProfileSection } from "@/components/site/ProfileSection";
 import { FaqSection } from "@/components/site/FaqSection";
@@ -234,9 +234,7 @@ export default async function OriginCountryPage({
       {c.pathways && c.pathways.length > 0 && (
         <ProfileSection narrow title="Pathway and twinning programs">
           <div className="flow-copy">
-            {c.pathways.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+            <CountryGuideParagraphs country={c} section="pathways" />
           </div>
         </ProfileSection>
       )}
@@ -361,9 +359,7 @@ export default async function OriginCountryPage({
 
       <ProfileSection id="qualifications" title="Your qualifications and English">
         <div className="flow-copy">
-          {c.credentials.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
+          <CountryGuideParagraphs country={c} section="credentials" />
         </div>
         {c.qualificationTable && (
           <div className="mt-5">
@@ -412,9 +408,7 @@ export default async function OriginCountryPage({
             requirement, which replaced the Genuine Temporary Entrant test in
             March 2024, and show genuine access to funds.
           </p>
-          {c.visaNote.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
+          <CountryGuideParagraphs country={c} section="visaNote" />
           {nepalExample && (
             <p className="text-sm text-slate">
               Historical figures:{" "}<a href={NEPAL_GRANT_RATE_REPORT} className="font-medium text-status-open underline underline-offset-2">Home Affairs December 2025 report, table 3.03</a> (source checked <time dateTime={NEPAL_DATA_REVIEWED}>26 December 2026</time>). Newer decision counts not independently verified.

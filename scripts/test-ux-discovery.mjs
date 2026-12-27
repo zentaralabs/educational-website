@@ -40,9 +40,9 @@ async function measure(path) {
     assert.equal($('footer a[href="/photo-credits"]').length, 1);
   } else {
     assert.notEqual($("meta[name=robots]").attr("content"), "noindex, follow");
-    const links = $("#compare-programs > ul > li h3 a").map((_, node) => $(node).attr("href")).get();
-    assert.equal(links.length, 60);
-    assert.ok(links.includes("/universities/fixture-university-1#programs"));
+    const links = $("#compare-programs > ul > li h3 a, #compare-programs .subject-nojs-directory li > a").map((_, node) => $(node).attr("href")).get();
+    assert.equal(links.length, 66);
+    assert.ok(links.some(link => link.endsWith("#programs")));
     assert.ok(links.some(link => link.includes("/programs/fixture-course-")));
   }
   console.log(JSON.stringify({ route: path, htmlRaw: Buffer.byteLength(html), htmlGzip: gzipBytes(html), scripts: scripts.length, jsRaw, jsGzip }));
@@ -156,11 +156,14 @@ try {
   await page.goto(base + subject, { waitUntil: "networkidle" });
   const section = page.locator("#compare-programs");
   const cards = section.locator(":scope > ul > li");
-  assert.equal(await cards.count(), 60);
+  assert.equal(await cards.count(), 12);
+  await section.getByRole("searchbox",{name:"Search courses"}).fill("Fixture Range Course");
   assert.ok(await cards.filter({hasText:"Fixture Range Course"}).isVisible());
+  await section.getByRole("searchbox",{name:"Search courses"}).fill("Fixture Catalogue Course");
   assert.ok(await cards.filter({hasText:"Fixture Catalogue Course"}).getByRole("link", { name: /University catalogue/ }).isVisible());
-  await section.getByRole("button", { name: /Show more programs/ }).click();
-  assert.equal(await cards.count(), 66);
+  await section.getByRole("button",{name:"Clear filters"}).click();
+  await section.getByRole("button", { name: /Show 12 more programs/ }).click();
+  assert.equal(await cards.count(), 24);
   const beforeInteraction = (await (await fetch(fixture + "/metrics")).json()).filter(r=>r.subject==="eq.information-technology").length;
   const buttons = section.getByRole("button", {name:/Add to comparison:/});
   for(let i=0;i<4;i++) await buttons.first().click();
@@ -190,7 +193,7 @@ try {
   assert.match(await cards.first().innerText(), /Fixture Catalogue Course/);
   await section.getByRole("button",{name:"Clear filters"}).click();
   await section.getByLabel("Degree level").selectOption("Postgraduate");
-  assert.ok((await cards.count()) < 60);
+  assert.ok((await cards.count()) <= 12);
   await section.getByRole("button",{name:"Clear filters"}).click();
   await fit(page);
   if (screenshots) await cards.first().screenshot({path: screenshots + "/mobile-course-card.png"});

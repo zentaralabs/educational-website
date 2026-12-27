@@ -129,7 +129,7 @@ export default async function BlogPostPage({
                   <Link
                     key={t}
                     href={`/blog?tag=${encodeURIComponent(t)}`}
-                    className="rounded-full border border-ink/15 px-2.5 py-0.5 font-utility text-xs text-slate transition-colors duration-150 hover:border-status-open/40 hover:text-ink"
+                    className="rounded-full border border-ink/15 px-2.5 py-1 font-body text-xs text-slate transition-colors duration-150 hover:border-status-open/40 hover:text-ink"
                   >
                     {t.replace(/-/g, " ")}
                   </Link>
@@ -182,7 +182,7 @@ export default async function BlogPostPage({
           </>
         }
       >
-        <GuideContent content={post.content} variant="article" />
+        <GuideContent content={post.content} variant="article" readingPace scanLists />
       </ArticleShell>
     </>
   );

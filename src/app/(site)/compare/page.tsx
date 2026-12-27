@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SavedComparisons } from "@/components/site/SavedComparisons";
 import { UniversityPicker } from "@/components/site/UniversityPicker";
 import { COMPARISON_PAIRS, vsSlug } from "@/lib/comparisons";
 import { listPublishedGuides } from "@/lib/queries/public-guides";
@@ -57,43 +57,16 @@ export default async function CompareIndexPage() {
         <UniversityPicker universities={options} />
       </div>
 
-      <h2 className="mt-10 font-display text-lg font-semibold text-ink">
-        Popular head-to-heads
-      </h2>
-      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-        {COMPARISON_PAIRS.map(([a, b]) => (
-          <li key={vsSlug(a, b)}>
-            <Link
-              href={`/compare/${vsSlug(a, b)}`}
-              className="block rounded-xl border border-line bg-mist px-4 py-3 font-body text-sm font-medium text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-status-open/30 hover:underline"
-            >
-              {nameBySlug.get(a) ?? a} vs {nameBySlug.get(b) ?? b}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {comparisons.length > 0 && (
-        <>
-          <h2 className="mt-10 font-display text-lg font-semibold text-ink">
-            Written comparisons
-          </h2>
-          <ul className="mt-6 flex flex-col gap-4">
-            {comparisons.map((c) => (
-            <li key={c.slug} className="border-b border-ink/10 pb-4">
-              <Link href={`/compare/${c.slug}`} className="group">
-                <h3 className="font-display text-lg font-semibold text-ink group-hover:underline">
-                  {c.title}
-                </h3>
-                {c.excerpt && (
-                  <p className="mt-1 font-body text-base text-slate">{c.excerpt}</p>
-                )}
-              </Link>
-            </li>
-          ))}
-          </ul>
-        </>
-      )}
+      <SavedComparisons
+        pairs={COMPARISON_PAIRS.map(([a, b]) => ({
+          href: `/compare/${vsSlug(a, b)}`,
+          title: `${nameBySlug.get(a) ?? a} vs ${nameBySlug.get(b) ?? b}`,
+          universities: [nameBySlug.get(a) ?? a, nameBySlug.get(b) ?? b],
+        }))}
+        articles={comparisons.map((c) => ({
+          href: `/compare/${c.slug}`, title: c.title, excerpt: c.excerpt,
+        }))}
+      />
     </main>
   );
 }

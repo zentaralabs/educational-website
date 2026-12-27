@@ -17,7 +17,7 @@ export function SiteHeader() {
         >
           {/* Decorative mark: the adjacent text remains the accessible name. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/mark-positive.svg" alt="" width={30} height={20} className="h-5 w-[1.875rem] shrink-0" />
+          <img src="/brand/mark-positive.svg" alt="" width={36} height={24} className="h-[1.4375rem] w-[2.125rem] shrink-0 sm:h-6 sm:w-9" />
           <span>Where To Apply</span>
           <span className="ml-1 hidden border-l border-line pl-3 font-utility sm:inline text-xs font-medium tracking-wide text-slate uppercase">Australia</span>
         </Link>

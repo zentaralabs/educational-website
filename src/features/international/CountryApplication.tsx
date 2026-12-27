@@ -1,4 +1,5 @@
 import type { OriginCountry } from "@/lib/origin-countries";
+import { readingRow, type ReadingSection } from "./country-guide-reading";
 
 /** The Bangladesh source paragraphs deliberately have editorial breakpoints.
  * If a later fact update changes the copy, render its entire original paragraph
@@ -43,8 +44,29 @@ export function CountryApplication({ country }: { country: OriginCountry }) {
 
   if (!hasBangladeshLayout) {
     return (
-      <div className="flow-copy">
-        {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+      <div className="divide-y divide-line">
+        {paragraphs.map((p, i) => {
+          const { label, pieces } = readingRow(country.slug, "applying", i, p);
+          return (
+            <div key={i} className="py-4 first:pt-0 last:pb-0">
+              {label && (
+                <h3 className="mb-2 flex items-center gap-2 font-body text-base font-semibold text-ink">
+                  <span aria-hidden="true" className="h-5 w-1 shrink-0 rounded bg-status-open/70" />
+                  {label}
+                </h3>
+              )}
+              {country.slug === "nepal" && i === 1 && pieces.length > 1 ? (
+                <ul className="list-disc space-y-2 pl-5 marker:text-status-open font-body text-base leading-relaxed text-ink/85">
+                  {pieces.map((piece, j) => <li key={j}>{piece}</li>)}
+                </ul>
+              ) : (
+                <div className="space-y-2 font-body text-base leading-relaxed text-ink/85">
+                  {pieces.map((piece, j) => <p key={j}>{piece}</p>)}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     );
   }
@@ -100,4 +122,11 @@ export function CountryApplication({ country }: { country: OriginCountry }) {
       </div>
     </div>
   );
+}
+
+/** Preserve the original source prose; only use reviewed editorial breaks. */
+export function CountryGuideParagraphs({ country, section }: { country: OriginCountry; section: Exclude<ReadingSection, "applying"> }) {
+  return <>{(country[section] ?? []).flatMap((paragraph, index) =>
+    readingRow(country.slug, section, index, paragraph).pieces.map((piece, pieceIndex) =>
+      <p key={`${index}-${pieceIndex}`}>{piece}</p>))}</>;
 }
