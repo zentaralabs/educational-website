@@ -1,0 +1,51 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import ts from "typescript";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { load } from "cheerio";
+const require=createRequire(import.meta.url);
+let states=[];
+const source=fs.readFileSync("src/components/site/UniversityDirectory.tsx","utf8");
+const output=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+const m={exports:{}};
+new Function("require","module","exports",output)(id=>{
+ if(id==="next/link")return{default:({href,prefetch,children,...props})=>React.createElement("a",{href,"data-prefetch":String(prefetch),...props},children)};
+ if(id==="react")return{...React,useState:(initial)=>[states.length?states.shift():initial,()=>{}],useMemo:(fn)=>fn()};
+ if(id==="@/components/site/icons")return{ArrowUpRightIcon:props=>React.createElement("svg",props)};
+ if(id==="@/lib/australia")return{AU_STATES:[{code:"NSW",name:"New South Wales"},{code:"VIC",name:"Victoria"}]};
+ if(id==="@/lib/format")return{formatCurrency:(n,c)=>`${c} ${n.toLocaleString("en-US")}`};
+ return require(id);
+},m,m.exports);
+const rows=Array.from({length:56},(_,i)=>({
+ slug:"fixture-university-"+i,name:"Fixture University "+String(i).padStart(2,"0"),city:i%2?"Sydney, NSW":"Melbourne, VIC",states:[i%2?"NSW":"VIC"],type:i%3?"public":"private",isGo8:i===0,isRegional:i%4===0,minTuition:i===55?null:20000+i*1000,ielts:i===54?null:5.5+i%3*.5,hasJulyIntake:i%2===0,intakeCount:2
+}));
+const base=["",false,"","",false,false,false,false,"any","name",12];
+function render(overrides={}){states=base.map((v,i)=>Object.hasOwn(overrides,i)?overrides[i]:v);return load(renderToStaticMarkup(React.createElement(m.exports.UniversityDirectory,{universities:rows})));}
+const anchors=$=>$("a[href^='/universities/fixture-university-']");
+const visible=$=>anchors($).filter((_,e)=>!$(e).closest("li").hasClass("hidden"));
+let $=render();
+assert.equal(anchors($).length,56);assert.equal(anchors($).filter("[data-prefetch=false]").length,56);assert.equal(visible($).length,12);
+assert.equal($(".university-over-limit").length,44);assert.match($("noscript").html(),/university-over-limit\{display:list-item!important\}/);
+assert.match($.root().text(),/Lowest listed course fee/);assert.match($.root().text(),/From AUD 20,000\/yr/);assert.match($.root().text(),/IELTS not listed/);assert.equal($('a[href="/compare/universities"]').length,1);
+assert.equal(visible(render({10:24})).length,24);
+assert.equal(anchors(render({0:"University 03"})).length,1);
+assert.equal(anchors(render({2:"NSW"})).length,28);
+assert.equal(anchors(render({3:"private"})).length,19);
+assert.equal(anchors(render({4:true})).length,1);
+assert.equal(anchors(render({5:true})).length,14);
+assert.equal(anchors(render({6:true})).length,28);
+assert.equal(anchors(render({7:true})).length,37);
+assert.equal(anchors(render({8:"lt30"})).length,10);
+assert.equal(anchors(render({8:"30to45"})).length,15);
+assert.equal(anchors(render({8:"gte45"})).length,30);
+const allFilters=render({2:"VIC",3:"private",4:true,5:true,6:true,7:true,8:"lt30"});
+assert.equal(anchors(allFilters).length,1);
+const sorted=render({9:"tuition"});
+assert.match(anchors(sorted).last().attr("href"),/55$/);assert.match(sorted.root().text(),/Clear filters/);
+const ielts=render({9:"ielts"});assert.match(anchors(ielts).last().attr("href"),/54$/);
+const none=render({0:"No matching institution"});assert.equal(anchors(none).length,0);assert.match(none.root().text(),/No universities match/);
+const page=fs.readFileSync("src/app/(site)/universities/page.tsx","utf8");
+assert.equal((page.match(/await listCollectionUniversities\(/g)||[]).length,1);assert.match(page,/ItemList/);assert.match(page,/datasetJsonLd/);assert.match(page,/path: "\/universities"/);assert.match(page,/comparison tool/);
+console.log("University finder regression: 56 SSR links, noJS reveal, all original filters and combined filters, fee brackets, name/tuition/IELTS sort with null last, reveal/reset, comparison and metadata passed.");

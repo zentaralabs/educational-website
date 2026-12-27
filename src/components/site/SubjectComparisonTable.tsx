@@ -6,6 +6,8 @@ import { formatCurrency, formatTuitionRange, tuitionFitsBudget } from "@/lib/for
 import { standaloneUnconfirmed, STANDALONE_UNCONFIRMED_LABEL } from "@/lib/course-registration";
 import type { SubjectProgram } from "@/lib/queries/public-subjects";
 
+const PAGE_SIZE = 12;
+
 function formatDuration(years: number | null): string {
   if (years == null || years <= 0) return "—";
   // Whole or half years read naturally as years; the odd accelerated
@@ -40,7 +42,7 @@ export function SubjectComparisonTable({
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState("");
   const [maxListedFee, setMaxListedFee] = useState("");
-  const [limit, setLimit] = useState(60);
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const [view, setView] = useState<"cards" | "table">("cards");
   const [selected, setSelected] = useState<string[]>([]);
   const [showComparison, setShowComparison] = useState(false);
@@ -71,7 +73,7 @@ export function SubjectComparisonTable({
       aria-label={`${checked ? "Remove from comparison" : "Add to comparison"}: ${p.name}, ${p.universityName}`}
       disabled={!checked && selected.length >= 4}
       onClick={() => toggleCourse(p.id)}
-      className="min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-sm font-semibold text-brand hover:bg-mist focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50">
+      className="subject-js-only min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-sm font-semibold text-brand hover:bg-mist focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50">
       {checked ? "✓ Selected" : "+ Compare"}
     </button>;
   }
@@ -95,29 +97,30 @@ export function SubjectComparisonTable({
 
   return (
     <section id="compare-programs" className="mt-6 scroll-mt-6">
-      <h2 className="mb-2 font-display text-xl font-semibold text-ink">Compare {subjectName} programs</h2>
-      <p className="mb-4 text-sm text-slate">Explore catalogued courses across Australian institutions. Select up to four to review listed course-level figures side by side.</p>
-      <div className="grid gap-3 rounded-xl border border-line bg-mist/50 p-4 sm:grid-cols-3">
+      <h2 className="mb-2 font-body text-xl font-semibold text-ink">Compare {subjectName} programs</h2>
+      <p className="mb-4 text-sm text-slate">Explore catalogued courses across Australian institutions. <span className="subject-js-only">Select up to four to review listed course-level figures side by side.</span></p>
+      <noscript><style>{".subject-nojs-directory{display:block!important}.subject-js-only{display:none!important}"}</style></noscript>
+      <div className="subject-js-only grid gap-3 rounded-xl border border-line bg-mist/50 p-4 sm:grid-cols-3">
         <label className="grid gap-1 text-sm font-medium text-ink">Search courses
-          <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(60); }} placeholder="Course, university or city" className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm" />
+          <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(PAGE_SIZE); }} placeholder="Course, university or city" className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm" />
         </label>
         <label className="grid gap-1 text-sm font-medium text-ink">Degree level
-          <select value={level} onChange={(e) => { setLevel(e.target.value); setLimit(60); }} className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
+          <select value={level} onChange={(e) => { setLevel(e.target.value); setLimit(PAGE_SIZE); }} className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
             <option value="">All levels</option>{levels.map((v) => <option key={v}>{v}</option>)}
           </select>
         </label>
         <label className="grid gap-1 text-sm font-medium text-ink">Maximum listed fee (AUD)
-          <select value={maxListedFee} onChange={(e) => { setMaxListedFee(e.target.value); setLimit(60); }} className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
+          <select value={maxListedFee} onChange={(e) => { setMaxListedFee(e.target.value); setLimit(PAGE_SIZE); }} className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
             <option value="">Any listed fee</option>{[20000, 30000, 40000, 50000, 60000].map((v) => <option key={v} value={v}>{formatCurrency(v, "AUD")}</option>)}
           </select>
         </label>
       </div>
-      <div className="my-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div className="subject-js-only my-4 flex flex-wrap items-center justify-between gap-3 text-sm">
         <p aria-live="polite" className="text-slate">Showing {rows.length} of {filtered.length} matching programs ({programs.length} catalogued).</p>
-        {(query || level || maxListedFee) && <button className="shrink-0 text-brand underline" onClick={() => { setQuery(""); setLevel(""); setMaxListedFee(""); setLimit(60); }}>Clear filters</button>}
+        {(query || level || maxListedFee) && <button className="shrink-0 text-brand underline" onClick={() => { setQuery(""); setLevel(""); setMaxListedFee(""); setLimit(PAGE_SIZE); }}>Clear filters</button>}
       </div>
       <p className="mb-3 text-xs text-slate">Listed tuition may cover a year, study period or the whole course. Confirm the fee period with the provider; the figures are not directly comparable as annual costs. The maximum listed fee filter uses the upper end of a recorded AUD range, excluding unavailable or non-AUD amounts. It is not a budget estimate. IELTS means recorded course-specific overall scores only.</p>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="subject-js-only mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-lg border border-line bg-mist p-1" role="group" aria-label="Results layout">
           {(["cards", "table"] as const).map((choice) => (
             <button type="button" key={choice} aria-pressed={view === choice} onClick={() => setView(choice)}
@@ -176,7 +179,7 @@ export function SubjectComparisonTable({
                   <p className="text-xs text-slate">{p.universityCity ?? "Location not listed"}</p>
                 </div>
               </div>
-              <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
+              <h3 className="mt-3 font-body text-base font-semibold leading-snug text-ink">
                 <Link prefetch={false} href={programHref(p)} className="hover:text-brand hover:underline">{p.name}</Link>
               </h3>
               {standaloneUnconfirmed(p.id) && <p className="mt-1 text-sm text-slate">{STANDALONE_UNCONFIRMED_LABEL}</p>}
@@ -202,7 +205,7 @@ export function SubjectComparisonTable({
             may vary), and recorded IELTS requirement, sorted by institution.
           </caption>
           <thead>
-            <tr className="bg-mist font-utility text-xs font-semibold tracking-wide text-slate uppercase">
+            <tr className="bg-mist font-body text-xs font-semibold text-slate">
               <th scope="col" className="px-3 py-2.5">University</th>
               <th scope="col" className="px-3 py-2.5">Program</th>
               <th scope="col" className="px-3 py-2.5">Level</th>
@@ -266,7 +269,24 @@ export function SubjectComparisonTable({
       </div>
       )}
 
-      {capped && <button type="button" onClick={() => setLimit((n) => n + 60)} className="mt-3 w-full rounded-lg border border-line bg-paper px-4 py-3 text-sm font-semibold text-brand">Show more programs ({sorted.length - rows.length} remaining)</button>}
+      {capped && <button type="button" onClick={() => setLimit((n) => n + PAGE_SIZE)} className="subject-js-only mt-3 w-full rounded-lg border border-line bg-paper px-4 py-3 text-sm font-semibold text-brand">Show {Math.min(PAGE_SIZE, sorted.length - rows.length)} more programs ({sorted.length - rows.length} remaining)</button>}
+      {/* A useful, compact no-JS continuation keeps every course discoverable
+          in the HTML without rendering hundreds of full comparison cards.
+          No-JS visitors can open course details but cannot use client filters. */}
+      {capped && (
+        <section className="subject-nojs-directory hidden mt-4" aria-label="Remaining course links">
+          <h3 className="font-body text-base font-semibold text-ink">More courses</h3>
+          <p className="mt-1 text-sm text-slate">Browse the remaining {sorted.length - rows.length} catalogued programs. Open a course or its university catalogue for details.</p>
+          <ul className="mt-2 divide-y divide-line border-y border-line">
+            {sorted.slice(limit).map((p) => (
+              <li key={p.id} className="py-2.5 font-body text-sm">
+                <Link prefetch={false} href={programHref(p)} className="font-semibold text-brand underline underline-offset-2 break-words">{p.name}</Link>
+                <span className="block text-xs text-slate"><Link prefetch={false} href={`/universities/${p.universitySlug}`} className="underline underline-offset-2">{p.universityName}</Link>{!p.hasOwnPage && " · University catalogue"}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="mt-2 font-body text-xs text-slate">
         Figures are drawn from this site&rsquo;s catalogue and may change. A dash
         means the information is unavailable or unconfirmed. Confirm current

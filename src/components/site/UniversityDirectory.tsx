@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { formatCurrency } from "@/lib/format";
 import { AU_STATES } from "@/lib/australia";
+import { ArrowUpRightIcon } from "@/components/site/icons";
 
 export type DirectoryUniversity = {
   slug: string;
@@ -21,6 +22,7 @@ export type DirectoryUniversity = {
 
 type TuitionBand = "any" | "lt30" | "30to45" | "gte45";
 type SortKey = "name" | "tuition" | "ielts";
+const INITIAL_LIMIT = 12;
 
 const TUITION_BANDS: { key: TuitionBand; label: string; test: (n: number) => boolean }[] = [
   { key: "lt30", label: "Under A$30k", test: (n) => n < 30_000 },
@@ -48,6 +50,7 @@ export function UniversityDirectory({
   const [ielts60, setIelts60] = useState(false);
   const [band, setBand] = useState<TuitionBand>("any");
   const [sort, setSort] = useState<SortKey>("name");
+  const [limit, setLimit] = useState(INITIAL_LIMIT);
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -85,7 +88,7 @@ export function UniversityDirectory({
   }, [universities, q, state, type, go8, regional, july, ielts60, band, sort]);
 
   const anyFilter =
-    q || state || type || go8 || regional || july || ielts60 || band !== "any";
+    q || state || type || go8 || regional || july || ielts60 || band !== "any" || sort !== "name";
 
   const advancedCount = [Boolean(type), go8, regional, july, ielts60].filter(Boolean).length;
 
@@ -99,25 +102,30 @@ export function UniversityDirectory({
     setIelts60(false);
     setBand("any");
     setSort("name");
+    setLimit(INITIAL_LIMIT);
   }
 
   return (
     <div className="mt-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-3 sm:p-4">
+      <noscript>
+        <style>{".university-over-limit{display:list-item!important}.university-js-only{display:none!important}"}</style>
+        <p className="mb-3 font-body text-sm text-slate">Browse all universities and colleges below. Search, filters and sorting require JavaScript.</p>
+      </noscript>
+      <div className="university-js-only flex flex-col gap-3 rounded-xl border border-line bg-paper p-3 sm:p-4">
         <div className="grid grid-cols-2 items-center gap-2 sm:grid-cols-[1.5fr_1fr_1fr]">
           <input
             type="search"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => { setQ(e.target.value); setLimit(INITIAL_LIMIT); }}
             aria-label="Search universities by name"
             placeholder="Search by name"
-            className="col-span-2 min-w-0 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50 sm:col-span-1"
+            className="col-span-2 min-w-0 rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand sm:col-span-1"
           />
           <select
             aria-label="Filter by state"
             value={state}
-            onChange={(e) => setState(e.target.value)}
-            className="rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
+            onChange={(e) => { setState(e.target.value); setLimit(INITIAL_LIMIT); }}
+            className="min-w-0 max-w-full rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
           >
             <option value="">All states</option>
             {AU_STATES.map((s) => (
@@ -126,7 +134,7 @@ export function UniversityDirectory({
               </option>
             ))}
           </select>
-          <select aria-label="Filter by annual tuition" value={band} onChange={(e) => setBand(e.target.value as TuitionBand)} className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink">
+          <select aria-label="Filter by annual tuition" value={band} onChange={(e) => { setBand(e.target.value as TuitionBand); setLimit(INITIAL_LIMIT); }} className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink">
             <option value="any">Any tuition</option>
             {TUITION_BANDS.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
           </select>
@@ -135,8 +143,8 @@ export function UniversityDirectory({
           <select
             aria-label="Sort universities"
             value={sort}
-            onChange={(e) => setSort(e.target.value as SortKey)}
-            className="rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
+            onChange={(e) => { setSort(e.target.value as SortKey); setLimit(INITIAL_LIMIT); }}
+            className="min-w-0 max-w-full rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
           >
             <option value="name">Sort: name</option>
             <option value="tuition">Sort: tuition (low to high)</option>
@@ -156,8 +164,8 @@ export function UniversityDirectory({
           <select
             aria-label="Filter by institution type"
             value={type}
-            onChange={(e) => setType(e.target.value as "" | "public" | "private")}
-            className="rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink outline-none focus:border-status-open/50"
+            onChange={(e) => { setType(e.target.value as "" | "public" | "private"); setLimit(INITIAL_LIMIT); }}
+            className="min-w-0 max-w-full rounded-lg border border-line bg-paper px-3 py-2 font-body text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
           >
             <option value="">Public &amp; private</option>
             <option value="public">Public</option>
@@ -166,7 +174,7 @@ export function UniversityDirectory({
           <button
             type="button"
             aria-pressed={go8}
-            onClick={() => setGo8((v) => !v)}
+            onClick={() => { setGo8((v) => !v); setLimit(INITIAL_LIMIT); }}
             className={`${chip} ${go8 ? chipOn : chipOff}`}
           >
             Group of Eight
@@ -174,7 +182,7 @@ export function UniversityDirectory({
           <button
             type="button"
             aria-pressed={regional}
-            onClick={() => setRegional((v) => !v)}
+            onClick={() => { setRegional((v) => !v); setLimit(INITIAL_LIMIT); }}
             className={`${chip} ${regional ? chipOn : chipOff}`}
           >
             Regional location
@@ -182,7 +190,7 @@ export function UniversityDirectory({
           <button
             type="button"
             aria-pressed={july}
-            onClick={() => setJuly((v) => !v)}
+            onClick={() => { setJuly((v) => !v); setLimit(INITIAL_LIMIT); }}
             className={`${chip} ${july ? chipOn : chipOff}`}
           >
             Mid-year (July) intake
@@ -190,7 +198,7 @@ export function UniversityDirectory({
           <button
             type="button"
             aria-pressed={ielts60}
-            onClick={() => setIelts60((v) => !v)}
+            onClick={() => { setIelts60((v) => !v); setLimit(INITIAL_LIMIT); }}
             className={`${chip} ${ielts60 ? chipOn : chipOff}`}
           >
             Institutional IELTS ≤ 6.0
@@ -199,61 +207,64 @@ export function UniversityDirectory({
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3 font-body text-sm text-slate">
-        <span aria-live="polite">
-          {filtered.length} of {universities.length} universities
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <span aria-live="polite" aria-atomic="true" className="university-js-only font-body text-sm font-semibold text-ink">
+          {filtered.length} of {universities.length} universities{filtered.length > limit ? ` · showing ${limit}` : ""}
         </span>
-        {anyFilter && (
-          <button
-            type="button"
-            onClick={reset}
-            className="underline underline-offset-2 hover:text-ink"
-          >
-            Clear filters
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {anyFilter && (
+            <button type="button" onClick={reset} className="university-js-only min-h-10 font-body text-sm font-semibold text-brand underline underline-offset-2">
+              Clear filters
+            </button>
+          )}
+          <Link href="/compare/universities" prefetch={false} className="inline-flex min-h-10 items-center font-body text-sm font-semibold text-brand underline underline-offset-2">
+            Compare universities →
+          </Link>
+        </div>
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-line bg-mist p-6 font-body text-base text-slate">
-          No universities match those filters. Try removing one.
-        </p>
+        <div className="mt-4 rounded-xl border border-line bg-mist/45 p-5 text-center font-body text-sm text-slate">
+          No universities match those filters. <button type="button" onClick={reset} className="university-js-only font-semibold text-brand underline">Clear filters</button>
+        </div>
       ) : (
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {filtered.map((u) => (
-            <li key={u.slug}>
-              <Link
-                href={`/universities/${u.slug}`}
-                className="card card-hover group flex h-full flex-col gap-2 p-4"
-              >
-                <span className="flex items-start justify-between gap-2">
-                  <span className="font-display text-[1.05rem] font-semibold text-ink group-hover:underline">
+        <ul id="university-directory-results" className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((u, index) => (
+            <li key={u.slug} className={index >= limit ? "hidden university-over-limit" : ""}>
+              <Link prefetch={false} href={`/universities/${u.slug}`} className="group flex h-full min-w-0 flex-col gap-2 rounded-xl border border-line bg-paper p-4 transition-colors hover:border-brand/50 hover:bg-mist/45 focus-visible:outline-2 focus-visible:outline-brand">
+                <div className="flex items-start justify-between gap-2">
+                  <h2 className="min-w-0 break-words font-body text-base leading-snug font-semibold text-ink group-hover:underline">
                     {u.name}
+                  </h2>
+                  <ArrowUpRightIcon className="mt-1 h-4 w-4 shrink-0 text-slate" />
+                </div>
+                <span className="font-body text-sm leading-snug text-slate">
+                  {u.city || "Location not listed"}{u.type && <> · <span className="capitalize">{u.type}</span></>}
+                </span>
+                <span className="rounded-md bg-mist/65 px-2.5 py-2 font-body text-xs text-slate">
+                  Lowest listed course fee
+                  <span className="mt-0.5 block font-body text-base font-semibold leading-snug text-status-open">
+                    {u.minTuition != null ? `From ${formatCurrency(u.minTuition, "AUD")}/yr` : "Not listed"}
                   </span>
-                  {u.isGo8 && (
-                    <span className="flex-shrink-0 rounded-full bg-ink/[0.06] px-2 py-0.5 font-utility text-[10px] font-semibold tracking-wide text-slate uppercase">
-                      Go8
-                    </span>
-                  )}
                 </span>
-                <span className="font-utility text-xs text-slate">
-                  {u.city}
-                  {u.type ? ` · ${u.type}` : ""}
-                  {u.isRegional ? " · regional" : ""}
-                </span>
-                <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-0.5 font-utility text-xs text-slate">
-                  {u.minTuition != null && (
-                    <span className="text-status-open">
-                      from {formatCurrency(u.minTuition, "AUD")}/yr
-                    </span>
-                  )}
-                  {u.ielts != null && <span>IELTS {u.ielts.toFixed(1)}</span>}
+                <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-xs text-slate">
+                  {u.ielts != null ? <span>Institutional IELTS {u.ielts.toFixed(1)}</span> : <span>IELTS not listed</span>}
                   {u.hasJulyIntake && <span>July intake listed</span>}
+                  {u.isGo8 && <span className="rounded-md border border-line px-2 py-1">Group of Eight</span>}
+                  {u.isRegional && <span className="rounded-md border border-line px-2 py-1">Regional location</span>}
                 </span>
+                <span className="font-body text-xs font-semibold text-brand">View university →</span>
               </Link>
             </li>
           ))}
         </ul>
+      )}
+      {filtered.length > limit && (
+        <div className="university-js-only mt-6 flex justify-center">
+          <button type="button" onClick={() => setLimit((n) => n + INITIAL_LIMIT)} className="min-h-11 rounded-lg border border-brand/50 bg-paper px-5 py-2 font-body text-sm font-semibold text-brand hover:bg-mist focus-visible:outline-2 focus-visible:outline-brand">
+            Show {Math.min(INITIAL_LIMIT, filtered.length - limit)} more universities
+          </button>
+        </div>
       )}
     </div>
   );

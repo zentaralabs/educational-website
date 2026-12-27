@@ -8,7 +8,7 @@ export function EditorialTeamNote({ variant }: { variant: "listing" | "article" 
     <aside
       aria-label="AI-assisted editorial team"
       className={isListing
-        ? "mt-5 rounded-xl border border-line bg-mist/40 px-4 py-3.5 font-body text-sm leading-relaxed text-slate"
+        ? "mt-4 rounded-xl border border-line bg-mist/40 px-3.5 py-2.5 font-body text-sm leading-snug text-slate"
         : "mt-4 border-l-2 border-line pl-3 font-body text-xs leading-relaxed text-slate"}
     >
       <p className="font-semibold text-ink">

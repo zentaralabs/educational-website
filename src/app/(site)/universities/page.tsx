@@ -94,25 +94,28 @@ export default async function UniversitiesIndexPage() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16">
+    <main className="mx-auto w-full max-w-7xl px-6 pt-8 pb-16">
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <JsonLd data={itemListJsonLd} />
       <JsonLd data={datasetLd} />
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="page-title">
-        Australian universities for international students
-      </h1>
+      <header className="rounded-2xl border border-line bg-mist/45 p-4 sm:p-7">
+        <p className="mb-2 font-body text-xs font-semibold text-status-open">Study in Australia</p>
+        <h1 className="font-body text-[1.8rem] font-semibold leading-tight tracking-tight text-ink sm:text-[2.3rem]">
+          Australian universities for international students
+        </h1>
+        <p className="mt-3 max-w-3xl font-body text-sm leading-relaxed text-slate sm:text-base">
+          Explore {universities.length} universities and colleges. Filter by location, cost and entry requirements.
+        </p>
+        <p className="mt-2 max-w-3xl font-body text-sm text-slate">Tuition is the lowest listed course fee; English and intake requirements vary by course.</p>
+      </header>
 
-      <p className="mt-3 font-body text-base text-slate">
-        Explore {universities.length} universities and colleges. Filter by location, cost and entry requirements.
-      </p>
-      <p className="mt-2 text-sm text-slate">Tuition is the lowest listed course fee; English and intake requirements vary by course.</p>
       <UniversityDirectory universities={universities} />
       <details className="mt-6 rounded-lg border border-line p-4">
         <summary className="cursor-pointer font-semibold text-ink">How to compare university options</summary>
-      <div className="mt-3 space-y-3 font-body text-sm leading-relaxed text-slate">
+      <div className="mt-3 max-w-3xl space-y-3 font-body text-sm leading-relaxed text-slate">
         <p>
           All {universities.length} universities and colleges in Australia that
           enrol international students, with the numbers that actually decide

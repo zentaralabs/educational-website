@@ -101,7 +101,7 @@ export default async function BlogIndexPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="page-title">
+      <h1 className="mt-4 font-body text-[1.8rem] leading-tight font-semibold tracking-tight text-ink sm:text-[2.3rem]">
         Study in Australia: news and analysis
       </h1>
       <p className="mt-2 max-w-2xl font-body text-base text-slate">
@@ -115,11 +115,9 @@ export default async function BlogIndexPage({
         RSS feed
       </a>
 
-      <EditorialTeamNote variant="listing" />
-
       <BlogIndexSearch posts={allPosts}>
       {tags.length > 0 && (
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {[
             { key: "", label: "All posts", href: "/blog", active: !tag },
             ...tags.map((t) => ({
@@ -132,7 +130,8 @@ export default async function BlogIndexPage({
             <Link
               key={pill.key}
               href={pill.href}
-              className={`rounded-full px-3.5 py-1.5 font-body text-sm transition-colors duration-150 ${
+              aria-current={pill.active ? "page" : undefined}
+              className={`inline-flex min-h-10 items-center rounded-full border border-line px-3 py-2 font-body text-sm transition-colors duration-150 ${
                 pill.active
                   ? "bg-ink font-medium text-paper"
                   : "bg-mist text-slate hover:bg-ink/[0.06] hover:text-ink"
@@ -177,7 +176,7 @@ export default async function BlogIndexPage({
         </div>
       ) : (
         <>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {featured && (
               <BlogCard
                 href={`/blog/${featured.slug}`}
@@ -218,7 +217,7 @@ export default async function BlogIndexPage({
               ) : (
                 <span />
               )}
-              <span className="font-utility text-xs text-slate">
+              <span className="font-body text-xs text-slate">
                 Page {page} of {totalPages}
               </span>
               {page < totalPages ? (
@@ -236,6 +235,7 @@ export default async function BlogIndexPage({
         </>
       )}
       </BlogIndexSearch>
+      <EditorialTeamNote variant="listing" />
     </main>
   );
 }

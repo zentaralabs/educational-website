@@ -14,6 +14,7 @@ export function PostCard({
   featured = false,
   isNew = false,
   prefetch,
+  compact = false,
 }: {
   href: string;
   eyebrow?: string;
@@ -23,6 +24,8 @@ export function PostCard({
   isNew?: boolean;
   /** Home chooses on-demand navigation for below-fold cards. */
   prefetch?: boolean;
+  /** Opt-in compact catalogue styling; existing blog/home cards unchanged. */
+  compact?: boolean;
 }) {
   return (
     <Link
@@ -31,7 +34,7 @@ export function PostCard({
       className={`group flex flex-col gap-2 rounded-2xl border transition-all duration-150 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[var(--shadow-card-hover)] ${
         featured
           ? "border-brand/25 bg-mist p-6 sm:p-8"
-          : "post-card border-line bg-paper p-5 sm:p-6"
+          : compact ? "post-card border-line bg-paper h-full p-3 sm:p-4" : "post-card border-line bg-paper p-5 sm:p-6"
       }`}
     >
       {(eyebrow || isNew) && (
@@ -47,7 +50,7 @@ export function PostCard({
       <span className="flex items-start justify-between gap-3">
         <span
           className={`font-display font-semibold text-ink text-balance group-hover:underline ${
-            featured ? "text-xl sm:text-2xl" : "text-lg"
+            featured ? "text-xl sm:text-2xl" : compact ? "text-base leading-snug" : "text-lg"
           }`}
         >
           {title}
@@ -56,7 +59,7 @@ export function PostCard({
       </span>
       {excerpt && (
         <span
-          className={`font-body text-slate ${featured ? "text-base" : "text-[0.95rem]"}`}
+          className={`font-body text-slate ${featured ? "text-base" : compact ? "text-sm leading-relaxed" : "text-[0.95rem]"}`}
         >
           {excerpt}
         </span>

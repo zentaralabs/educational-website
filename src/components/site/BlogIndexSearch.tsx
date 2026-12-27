@@ -42,20 +42,20 @@ export function BlogIndexSearch({
 
   return (
     <div>
-      <label className="relative mt-6 block">
+      <label className="relative mt-4 block">
         <span className="sr-only">Search the blog</span>
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search the blog"
-          className="w-full rounded-xl border border-line bg-paper px-4 py-2.5 font-body text-sm text-ink placeholder:text-slate focus-visible:border-status-open focus-visible:outline-none"
+          className="min-h-11 w-full rounded-lg border border-line bg-paper px-4 py-2.5 font-body text-sm text-ink placeholder:text-slate focus-visible:outline-2 focus-visible:outline-status-open"
         />
       </label>
 
       {q ? (
-        <div className="mt-8">
-          <p className="mb-5 font-body text-sm text-slate">
+        <div className="mt-5">
+          <p className="mb-3 font-body text-sm text-slate">
             {matches.length === 0
               ? `No posts match "${query.trim()}".`
               : `${matches.length} ${matches.length === 1 ? "post" : "posts"} matching "${query.trim()}"`}
@@ -65,9 +65,10 @@ export function BlogIndexSearch({
               <li key={p.slug}>
                 <Link
                   href={`/blog/${p.slug}`}
-                  className="group flex flex-col gap-1 rounded-2xl border border-line bg-paper p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-status-open/40"
+                  prefetch={false}
+                  className="group flex min-w-0 flex-col gap-1 rounded-xl border border-line bg-paper p-4 transition-colors hover:border-status-open/60"
                 >
-                  <span className="font-display text-lg font-semibold text-ink group-hover:underline">
+                  <span className="font-body text-base leading-snug font-semibold text-ink group-hover:underline break-words">
                     {p.title}
                   </span>
                   <span className="font-body text-sm font-semibold text-ink">
@@ -75,7 +76,7 @@ export function BlogIndexSearch({
                   </span>
                   <BlogListDates published={p.published_at} checked={p.last_verified_at} />
                   {p.excerpt && (
-                    <span className="font-body text-[0.95rem] text-slate">{p.excerpt}</span>
+                    <span className="font-body text-sm text-slate">{p.excerpt}</span>
                   )}
                 </Link>
               </li>
