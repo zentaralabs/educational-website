@@ -32,13 +32,11 @@ export const revalidate = 21600; // 6h, same cadence as the children
 const CHILDREN = ["/sitemap-pages.xml", "/sitemap-programs.xml"];
 
 export async function GET() {
-  // The children carry per-URL `lastmod` from their own rows; the index only
-  // needs to say when the set itself last changed.
-  const lastmod = new Date().toISOString();
-
+  // Child sitemap file modification times are not known here. Omit the
+  // optional index lastmod rather than treating each cache render as a change.
   const body = CHILDREN.map(
     (path) =>
-      `  <sitemap>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`,
+      `  <sitemap>\n    <loc>${SITE_URL}${path}</loc>\n  </sitemap>`,
   ).join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

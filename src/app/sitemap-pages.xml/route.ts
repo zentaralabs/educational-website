@@ -8,14 +8,16 @@ import { listAllBlogPostSlugsForSitemap } from "@/lib/queries/public-blog-posts"
 import { listPublishedGuideSlugsForSitemap } from "@/lib/queries/public-guides";
 import { AU_STATES } from "@/lib/australia";
 import { DEADLINE_PAGE_INDEXED } from "@/lib/deadline-detail";
-import { INTAKE_HUB_SLUGS } from "@/lib/intakes";
-import { APPLY_GUIDE_SLUGS } from "@/lib/apply-guides";
-import { ORIGIN_COUNTRY_SLUGS } from "@/lib/origin-countries";
+import { INTAKE_HUBS } from "@/lib/intakes";
+import { APPLY_GUIDES, APPLY_GUIDE_SLUGS } from "@/lib/apply-guides";
+import { ORIGIN_COUNTRIES, ORIGIN_COUNTRY_SLUGS } from "@/lib/origin-countries";
 import { listPublishedScholarshipSlugsForSitemap } from "@/lib/queries/public-scholarships";
 import { listPublishedSubjects } from "@/lib/queries/public-subjects";
 import { listPublishedUniversitySlugsForSitemap } from "@/lib/queries/public-universities";
 import { listPublishedVisaSlugsForSitemap } from "@/lib/queries/public-visas";
 import { listPublishedOccupationSlugsForSitemap } from "@/lib/queries/public-occupations";
+import { listPublishedDeadlineSitemapDates } from "@/lib/queries/public-deadlines";
+import { editorialSitemapLastmod, latestSitemapLastmod, sitemapLastmod, sitemapXmlEscape } from "@/lib/sitemap-dates";
 
 /**
  * The site's primary sitemap — everything but program pages (those live in
@@ -44,11 +46,9 @@ import { listPublishedOccupationSlugsForSitemap } from "@/lib/queries/public-occ
 export const revalidate = 21600; // 6h, same cadence as the other sitemaps
 export const maxDuration = 60;
 
-const CONFIG_LAST_MODIFIED = new Date("2026-09-16T00:00:00Z");
-
 type Entry = {
   loc: string;
-  lastmod: Date;
+  lastmod?: string;
   changefreq: string;
   priority: number;
 };
@@ -99,13 +99,13 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: st
 const staticEntries: Entry[] = [
   ...STATIC_ROUTES.map((route) => ({
     loc: `${SITE_URL}${route.path}`,
-    lastmod: CONFIG_LAST_MODIFIED,
+    lastmod: editorialSitemapLastmod(route.path),
     changefreq: route.changeFrequency,
     priority: route.priority,
   })),
   ...Object.values(CHINA_GUIDE_PATHS).map((path) => ({
     loc: `${SITE_URL}${path}`,
-    lastmod: new Date(`${CHINA_GUIDE_LAST_VERIFIED}T00:00:00Z`),
+    lastmod: sitemapLastmod(CHINA_GUIDE_LAST_VERIFIED),
     changefreq: "monthly",
     priority: 0.7,
   })),
@@ -121,6 +121,7 @@ async function buildDynamicEntries(): Promise<Entry[]> {
     occupations,
     scholarships,
     subjects,
+    deadlineDates,
   ] = await Promise.all([
     safe("universities", listPublishedUniversitySlugsForSitemap),
     safe("guides", () =>
@@ -134,18 +135,23 @@ async function buildDynamicEntries(): Promise<Entry[]> {
     safe("occupations", listPublishedOccupationSlugsForSitemap),
     safe("scholarships", listPublishedScholarshipSlugsForSitemap),
     safe("subjects", listPublishedSubjects),
+    safe("deadline revision dates", listPublishedDeadlineSitemapDates),
   ]);
 
-  const modOr = (updatedAt: string | null) =>
-    updatedAt ? new Date(updatedAt) : CONFIG_LAST_MODIFIED;
-
-  const universityDate = new Map(
-    universities.map((u) => [u.slug, modOr(u.updatedAt)]),
-  );
+  const deadlineDatesByUniversity = new Map<string, string>();
+  const deadlineDatesByType = new Map<string, string>();
+  for (const row of deadlineDates) {
+    const universityDate = latestSitemapLastmod(deadlineDatesByUniversity.get(row.universitySlug), row.lastVerified);
+    if (universityDate) deadlineDatesByUniversity.set(row.universitySlug, universityDate);
+    if (row.deadlineType) {
+      const typeDate = latestSitemapLastmod(deadlineDatesByType.get(row.deadlineType), row.lastVerified);
+      if (typeDate) deadlineDatesByType.set(row.deadlineType, typeDate);
+    }
+  }
 
   const universityEntries: Entry[] = universities.map((u) => ({
     loc: `${SITE_URL}/universities/${u.slug}`,
-    lastmod: modOr(u.updatedAt),
+    lastmod: latestSitemapLastmod(u.updatedAt, deadlineDatesByUniversity.get(u.slug)),
     changefreq: "weekly",
     priority: 0.8,
   }));
@@ -154,21 +160,21 @@ async function buildDynamicEntries(): Promise<Entry[]> {
     .filter((u) => DEADLINE_PAGE_INDEXED.has(u.slug))
     .map((u) => ({
       loc: `${SITE_URL}/universities/${u.slug}/deadlines`,
-      lastmod: universityDate.get(u.slug) ?? CONFIG_LAST_MODIFIED,
+      lastmod: deadlineDatesByUniversity.get(u.slug),
       changefreq: "weekly",
       priority: 0.7,
     }));
 
-  const intakeHubEntries: Entry[] = INTAKE_HUB_SLUGS.map((slug) => ({
-    loc: `${SITE_URL}/deadlines/${slug}`,
-    lastmod: CONFIG_LAST_MODIFIED,
+  const intakeHubEntries: Entry[] = INTAKE_HUBS.map((hub) => ({
+    loc: `${SITE_URL}/deadlines/${hub.slug}`,
+    lastmod: latestSitemapLastmod(hub.lastVerified, ...hub.deadlineTypes.map((type) => deadlineDatesByType.get(type))),
     changefreq: "weekly",
     priority: 0.8,
   }));
 
   const guideEntries: Entry[] = guides.map((g) => ({
     loc: `${SITE_URL}/guides/${g.slug}`,
-    lastmod: modOr(g.updatedAt),
+    lastmod: sitemapLastmod(g.updatedAt),
     changefreq: "monthly",
     priority: 0.6,
   }));
@@ -176,52 +182,53 @@ async function buildDynamicEntries(): Promise<Entry[]> {
   const comparisonEntries: Entry[] = [
     ...comparisonGuides.map((g) => ({
       loc: `${SITE_URL}/compare/${g.slug}`,
-      lastmod: modOr(g.updatedAt),
+      lastmod: sitemapLastmod(g.updatedAt),
     })),
     ...COMPARISON_PAIRS.map(([a, b]) => ({
       loc: `${SITE_URL}/compare/${vsSlug(a, b)}`,
-      lastmod: CONFIG_LAST_MODIFIED,
+      // #206 added substantive, useful adjacent comparison links to every
+      // generated pair. Take the latest verified university data update too.
+      lastmod: latestSitemapLastmod("2026-12-26", universities.find((u) => u.slug === a)?.updatedAt, universities.find((u) => u.slug === b)?.updatedAt),
     })),
   ].map((e) => ({ ...e, changefreq: "monthly", priority: 0.6 }));
 
   const blogEntries: Entry[] = blogPosts.map((p) => ({
     loc: `${SITE_URL}/blog/${p.slug}`,
-    lastmod: modOr(p.updatedAt),
+    lastmod: sitemapLastmod(p.updatedAt),
     changefreq: "monthly",
     priority: 0.5,
   }));
 
   const visaEntries: Entry[] = visas.map((v) => ({
     loc: `${SITE_URL}/visas/${v.slug}`,
-    lastmod: modOr(v.updatedAt),
+    lastmod: sitemapLastmod(v.updatedAt),
     changefreq: "monthly",
     priority: 0.7,
   }));
 
   const occupationEntries: Entry[] = occupations.map((o) => ({
     loc: `${SITE_URL}/occupations/${o.slug}`,
-    lastmod: modOr(o.updatedAt),
+    lastmod: sitemapLastmod(o.updatedAt),
     changefreq: "monthly",
     priority: 0.6,
   }));
 
   const scholarshipEntries: Entry[] = scholarships.map((s) => ({
     loc: `${SITE_URL}/scholarships/${s.slug}`,
-    lastmod: modOr(s.updatedAt),
+    lastmod: sitemapLastmod(s.updatedAt),
     changefreq: "monthly",
     priority: 0.6,
   }));
 
   const collectionEntries: Entry[] = COLLECTIONS.map((c) => ({
     loc: `${SITE_URL}/best/${c.slug}`,
-    lastmod: CONFIG_LAST_MODIFIED,
+    lastmod: editorialSitemapLastmod(`/best/${c.slug}`),
     changefreq: "weekly",
     priority: 0.6,
   }));
 
   const cityEntries: Entry[] = CITY_COSTS.map((c) => ({
     loc: `${SITE_URL}/cost-of-living/${c.slug}`,
-    lastmod: CONFIG_LAST_MODIFIED,
     changefreq: "monthly",
     priority: 0.6,
   }));
@@ -230,28 +237,26 @@ async function buildDynamicEntries(): Promise<Entry[]> {
     .filter((s) => SUBJECT_CONTENT[s.slug])
     .map((s) => ({
       loc: `${SITE_URL}/study/${s.slug}`,
-      lastmod: CONFIG_LAST_MODIFIED,
       changefreq: "weekly",
       priority: 0.7,
     }));
 
   const originCountryEntries: Entry[] = ORIGIN_COUNTRY_SLUGS.map((slug) => ({
     loc: `${SITE_URL}/international/${slug}`,
-    lastmod: CONFIG_LAST_MODIFIED,
+    lastmod: sitemapLastmod(ORIGIN_COUNTRIES[slug]?.lastVerified),
     changefreq: "monthly",
     priority: 0.7,
   }));
 
   const applyGuideEntries: Entry[] = APPLY_GUIDE_SLUGS.map((slug) => ({
     loc: `${SITE_URL}/international/${slug}/how-to-apply`,
-    lastmod: CONFIG_LAST_MODIFIED,
+    lastmod: sitemapLastmod(APPLY_GUIDES[slug]?.lastVerified),
     changefreq: "monthly",
     priority: 0.7,
   }));
 
   const stateEntries: Entry[] = AU_STATES.map((s) => ({
     loc: `${SITE_URL}/universities/in/${s.slug}`,
-    lastmod: CONFIG_LAST_MODIFIED,
     changefreq: "weekly",
     priority: 0.7,
   }));
@@ -279,7 +284,7 @@ function toXml(entries: Entry[]): string {
   const body = entries
     .map(
       (e) =>
-        `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod.toISOString()}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${sitemapXmlEscape(e.loc)}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ""}\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
     )
     .join("\n");
 
