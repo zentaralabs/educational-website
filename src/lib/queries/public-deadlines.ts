@@ -189,3 +189,44 @@ export async function listDeadlineFilterOptions() {
     deadlineTypes: [...new Set(rows.map((r) => r.deadline_type?.name).filter(Boolean))].sort() as string[],
   };
 }
+
+/** The same published verification dates shown on the deadline and intake pages.
+ * Fetch in stable, bounded pages rather than one request per university.
+ */
+export async function listPublishedDeadlineSitemapDates(): Promise<{
+  universitySlug: string;
+  deadlineType: string | null;
+  lastVerified: string;
+}[]> {
+  const supabase = createPublicClient(["deadlines:list"]);
+  const pageSize = 1000;
+  const rows: { universitySlug: string; deadlineType: string | null; lastVerified: string }[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from("deadlines")
+      .select("id, last_verified_at, university:universities!inner(slug, status, country:countries!inner(is_launched)), deadline_type:deadline_types(name)")
+      .eq("status", "published")
+      .eq("university.status", "published")
+      .eq("university.country.is_launched", true)
+      .neq("university.slug", VU_POLYTECHNIC_SLUG)
+      .order("id")
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    const batch = (data ?? []) as unknown as {
+      last_verified_at: string | null;
+      university: { slug: string } | null;
+      deadline_type: { name: string } | null;
+    }[];
+    for (const row of batch) {
+      if (row.university?.slug && row.last_verified_at) {
+        rows.push({
+          universitySlug: row.university.slug,
+          deadlineType: row.deadline_type?.name ?? null,
+          lastVerified: row.last_verified_at,
+        });
+      }
+    }
+    if (batch.length < pageSize) break;
+  }
+  return rows;
+}
