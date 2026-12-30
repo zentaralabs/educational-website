@@ -14,6 +14,8 @@ const mocks = {
     { slug: "university-of-sydney", updatedAt: "2026-09-27" },
     { slug: "monash-university", updatedAt: "2026-12-18" },
     { slug: "unsw-sydney", updatedAt: null },
+    { slug: "university-of-western-australia", updatedAt: "2026-12-26" },
+    { slug: "flinders-university", updatedAt: "2026-08-29" },
   ] },
   "@/lib/queries/public-deadlines": { listPublishedDeadlineSitemapDates: async () => {
     if (deadlineFailure) throw Error("fixture upstream failure");
@@ -85,6 +87,9 @@ expectDate("/deadlines/february-2027-intake", "2026-12-26");
 expectDate("/deadlines/july-2027-intake", "2026-12-27");
 expectDate("/compare/monash-university-vs-unsw-sydney", "2026-12-26");
 expectDate("/best/cheapest-universities-in-perth-for-international-students", "2026-12-23");
+expectDate("/best/private-universities-in-australia-for-international-students", "2026-12-30");
+expectDate("/universities/university-of-western-australia/deadlines", "2026-12-30");
+expectDate("/universities/flinders-university/deadlines", "2026-12-30");
 expectDate("/guides/dated-record", "2026-12-22");
 assert.equal(get("/guides/undated-record"), "");
 assert.equal(get("/guides/bad-record"), "");

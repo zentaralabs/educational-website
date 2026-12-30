@@ -28,6 +28,12 @@ import { composeTitle, pageMetadata } from "@/lib/page-metadata";
 
 export const revalidate = 3600;
 
+const FLINDERS_SLUG = "flinders-university";
+const FLINDERS_APPLY_SOURCE = "https://www.flinders.edu.au/international/apply/how-to-apply";
+const FLINDERS_AGENT_SOURCE = "https://www.flinders.edu.au/international/apply/how-to-apply/apply-through-registered-agent";
+const FLINDERS_RESEARCH_SOURCE = "https://www.flinders.edu.au/international/apply/apply-research-degree/how-to-apply";
+const FLINDERS_SCHOLARSHIP_SOURCE = "https://www.flinders.edu.au/international/apply/scholarships/academic";
+const FLINDERS_AGENT_ANSWER = "Flinders requires applicants who are citizens of listed countries, including Nepal, India, Bangladesh and Pakistan, and who are applying from outside Australia, to submit through a registered Flinders agent. Check its current list; Australian Year 12 applicants have a separate application route.";
 const MELBOURNE_UNDERGRAD_URL = "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/applications";
 const MELBOURNE_GRAD_URL = "https://study.unimelb.edu.au/how-to-apply/graduate-coursework-study/international-applications/applications";
 const MELBOURNE_FEE_ANSWER =
@@ -251,7 +257,9 @@ export async function generateMetadata({
     ? "University of Melbourne 2027 international application deadlines: 31 May for eligible direct undergraduate July entry, course-specific graduate dates, and how to apply from Nepal."
     : isSydney
       ? "University of Sydney 2027 international application deadlines: 29 May for August coursework entry, scholarship offer deadlines, application fee and applying from Nepal."
-      : `When to apply to ${university.name} as an international student for the ${year} intakes: closing dates by degree level, how the intakes work, and how early to lodge for a student visa.`;
+      : slug === FLINDERS_SLUG
+        ? "Flinders University 2027 application planning dates, course-specific closures, registered agent requirements for offshore applicants and scholarship guidance."
+        : `When to apply to ${university.name} as an international student for the ${year} intakes: closing dates by degree level, how the intakes work, and how early to lodge for a student visa.`;
   return pageMetadata({
     title,
     description,
@@ -277,6 +285,7 @@ export default async function UniversityDeadlinesPage({
   const isSydney = slug === SYDNEY_DEADLINE_SLUG;
   const isVuPolytechnic = slug === VU_POLYTECHNIC_SLUG;
   const isUwa = isUwa2027DeadlinePage(slug, INTAKE_YEAR);
+  const isFlinders = slug === FLINDERS_SLUG;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const levels = summariseLevels(programs, university.currency ?? "AUD");
@@ -317,9 +326,13 @@ export default async function UniversityDeadlinesPage({
   // RMIT's fee is country-conditional, not a flat figure (see faq.ts), so it
   // gets its own note instead of reading university.application_fee.
   const feeAnswer =
-    slug === RMIT_SLUG
-      ? RMIT_APPLICATION_FEE_NOTE
-      : university.application_fee != null
+    isUwa
+      ? "UWA publishes a non-refundable A$150 international application fee for both direct applications and applications lodged by an agent. The application is processed after successful payment."
+      : isFlinders
+        ? "Confirm any current application charge with Flinders or its registered agent before submitting. A universal fee-free policy is not verified."
+        : slug === RMIT_SLUG
+          ? RMIT_APPLICATION_FEE_NOTE
+          : university.application_fee != null
         ? university.application_fee === 0
           ? `No. ${name} does not charge international students an application fee when you apply directly or through an authorised agent. Third-party application platforms may add their own service fee.`
           : `${name} charges a non-refundable application fee of about ${formatCurrency(university.application_fee, "AUD")} per application, payable when you submit online. Some universities waive this for applications lodged through an authorised agent, so check before you pay.`
@@ -329,7 +342,11 @@ export default async function UniversityDeadlinesPage({
   // row (only the intake month differs). On a page that is nothing but the
   // deadline table that repeats badly, so normalise the intake reference,
   // dedupe, and show the guidance once below the table instead of per-row.
-  const guidance = [
+  const guidance = isFlinders ? [
+    "The international coursework application page does not list a universal closing date and warns that courses with limited places can close without notice. Check your chosen course and intake before submitting.",
+    "The university's 12-week recommendation is published for its higher degree by research application route. It is not a confirmed coursework closing date.",
+    FLINDERS_AGENT_ANSWER,
+  ] : [
     ...new Set(
       deadlines
         .map((d) => d.notes)
@@ -358,7 +375,9 @@ export default async function UniversityDeadlinesPage({
     ? ` (${next.deadline_type.name})`
     : "";
 
-  const answer = !next
+  const answer = isFlinders
+    ? `We have not verified a university-wide closing date for every Flinders international coursework application. ${next ? `For ${next.deadline_type?.name ?? "the next intake"}, aim to apply ${formatDeadlineDateLong(next.deadline_date, next.date_kind)}; this is our planning recommendation, not a published deadline. ` : ""}Limited-place courses may close without notice, so check your chosen course directly.`
+    : !next
     ? `${name} runs fixed intakes rather than one hard deadline. Apply about three to four months before your intended intake; later applications are often still accepted while places and visa-processing time remain.`
     : nextIsPublished
       ? `The closing date for international applications to ${name} for its next intake${nextIntake} is ${formatDeadlineDateLong(next.deadline_date, next.date_kind)}. Individual courses can close earlier.`
@@ -380,7 +399,9 @@ export default async function UniversityDeadlinesPage({
     },
     {
       q: `Can I apply to ${name} after the deadline?`,
-      a: allRolling
+      a: isFlinders
+        ? "Do not assume a later application will be considered. Flinders warns that available places are limited for some courses and applications can close without notice. Ask the university about your specific course and intake."
+        : allRolling
         ? `Often, yes. ${name} assesses applications on a rolling basis, so there is no single cut-off to miss. If places remain in your course and there is enough time to arrange a student visa before the intake starts, a late application is usually still considered. Competitive and quota courses (medicine, some design and health programs) are the exception and do close firmly.`
         : nextIsPublished
           ? `Possibly, but do not plan on it. ${name} publishes a closing date, and individual courses can close earlier. If places remain and there is time to arrange a student visa, a late application may still be considered. Competitive and quota courses (medicine, some design and health programs) close firmly.`
@@ -408,6 +429,10 @@ export default async function UniversityDeadlinesPage({
           : ""
       }`,
     },
+    ...(isFlinders ? [{
+      q: "Can I apply directly to Flinders University from Nepal?",
+      a: FLINDERS_AGENT_ANSWER,
+    }] : []),
     ...(feeAnswer
       ? [{ q: `How much does it cost to apply to ${name}?`, a: feeAnswer }]
       : []),
@@ -554,6 +579,14 @@ export default async function UniversityDeadlinesPage({
               {g}
             </p>
           ))}
+          {isFlinders && (
+            <p className="font-body text-sm text-slate">
+              Official sources checked 30 December 2026:{" "}
+              <a href={FLINDERS_APPLY_SOURCE} className="underline underline-offset-2">International coursework applications</a>
+              {" · "}<a href={FLINDERS_AGENT_SOURCE} className="underline underline-offset-2">Registered agent requirements</a>
+              {" · "}<a href={FLINDERS_RESEARCH_SOURCE} className="underline underline-offset-2">Research applications</a>.
+            </p>
+          )}
         </div>
       )}
 
@@ -617,7 +650,7 @@ export default async function UniversityDeadlinesPage({
         </section>
       )}
 
-      {nextScholarships.length > 0 && (
+      {(nextScholarships.length > 0 || isFlinders) && (
         <section className="mt-8">
           <h2 className="font-display text-xl font-semibold text-ink">
             {name} scholarship deadlines
@@ -642,11 +675,18 @@ export default async function UniversityDeadlinesPage({
                   {sch.amount ? ` · ${sch.amount}` : ""}
                   {sch.deadline_date
                     ? ` · closes ${formatDeadlineDateLong(sch.deadline_date, "closing_date")}`
-                    : " · no fixed closing date"}
+                    : " · closing date not listed; check provider"}
                 </span>
               </li>
             ))}
           </ul>
+          {isFlinders && (
+            <p className="mt-3 font-body text-sm text-slate">
+              The competitive Vice-Chancellor Excellence Scholarship lists its Semester 1 2027 deadline as to be confirmed. Check the{" "}
+              <a href={FLINDERS_SCHOLARSHIP_SOURCE} className="underline underline-offset-2">official scholarship page</a>{" "}
+              for the latest dates, selection steps and eligibility.
+            </p>
+          )}
         </section>
       )}
 
@@ -664,7 +704,9 @@ export default async function UniversityDeadlinesPage({
           >
             subclass 500 student visa
           </Link>
-          . {(isSydney || isVuPolytechnic || isUwa) ? "Check current official visa processing times and allow time for all required steps." : "Build that time into your plan: from some countries the visa alone takes one to three months."}
+          . Check{" "}
+          <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times?visatype=500" className="font-medium text-status-open underline underline-offset-2">current official visa processing times</a>{" "}
+          and allow time for all required steps. Estimates are not guarantees.
         </p>
       </div>
 

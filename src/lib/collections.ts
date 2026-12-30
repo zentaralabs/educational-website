@@ -54,6 +54,8 @@ export type Collection = {
   sectionsAfterList?: CollectionSection[];
   /** How the list was built. */
   methodology: string;
+  /** Primary references for editorial claims, when supplied. */
+  sources?: { label: string; href: string }[];
   /** Optional FAQ, rendered after methodology. Adds FAQPage JSON-LD. */
   faq?: { q: string; a: string }[];
   /**
@@ -1402,33 +1404,56 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "private-universities-in-australia-for-international-students",
     title: "Private universities in Australia",
-    metaTitle: "Private Universities in Australia for Intl Students",
+    metaTitle: "Private Universities in Australia for International Students",
     shortTitle: "Private universities",
     category: "admissions",
     metaDescription:
-      "Every private university and private higher-education provider in Australia, what each is known for, and how they differ from the public system for international students.",
+      "Compare private universities and higher education providers in our Australian directory, including fee differences, accreditation and international student eligibility.",
     intro: [
-      "Australia's university system is overwhelmingly public, so private universities and private higher-education providers are a small group with distinct characters. They tend to be smaller, more teaching-focused, and more expensive per year, since they receive no government funding and charge international and domestic students the same fee.",
-      "The trade-off is often smaller classes, a tighter industry focus, more frequent intakes, and in Bond's case a compressed calendar that finishes a bachelor degree in two years. None offer Commonwealth Supported Places, so scholarship support matters more here.",
+      "Private universities and other independent higher education providers are alternatives to Australia's public universities. Their ownership does not determine their tuition fees, academic entry requirements or whether a particular course is subsidised.",
+      "Examples include Bond University, Torrens University Australia, The University of Notre Dame Australia and the University of Divinity, all registered in the Australian University category by TEQSA. Other private providers may be registered in a different category. Bond's three-semester calendar lets students complete many standard bachelor degrees in two years, but course durations differ.",
+    ],
+    sectionsBeforeList: [
+      {
+        heading: "What international students should check",
+        body: [
+          "Check the institution and registration category on TEQSA's National Register, then look for the exact course and campus on CRICOS if you require an Australian Student visa. A registered provider does not guarantee that every course is available to overseas students.",
+          "Compare the published international fee for your course, the fee year and whether the amount is per semester, per year or for the whole qualification. Domestic and overseas fees need not match. Do not assume that private universities are always more expensive than public universities.",
+          "Some private providers offer Commonwealth supported places (CSPs) to eligible domestic students; Notre Dame is one example. Temporary visa holders and other international students are not eligible for CSPs or HELP loans. Check international scholarships and their renewal conditions separately.",
+        ],
+      },
     ],
     methodology:
-      "We listed every published provider marked as a private institution, sorted alphabetically. This includes both full private universities (Bond, Torrens, Notre Dame, Divinity) and private higher-education providers that grant degrees.",
-    build: (unis) =>
-      unis
+      "This directory list contains published providers classified as private in WhereToApply, sorted alphabetically; it is not a complete national register or a ranking. The four named universities have been checked against TEQSA. Confirm course availability, fee basis and campus on the provider's official website before applying. Editorial guidance checked 30 December 2026.",
+    sources: [
+      { label: "TEQSA: checking provider registration and course accreditation", href: "https://www.teqsa.gov.au/students/checking-provider-registration-or-course-accreditation" },
+      { label: "Study Assist: Commonwealth supported places", href: "https://www.studyassist.gov.au/financial-and-study-support/commonwealth-supported-places-csps" },
+      { label: "Study Assist: eligibility for non-Australian citizens", href: "https://www.studyassist.gov.au/loan-eligibility/non-australian-citizens" },
+      { label: "Notre Dame: financial assistance and CSPs", href: "https://www.notredame.edu.au/study/fees-costs-and-scholarships/financial-assistance" },
+      { label: "Bond University: fees and accelerated study", href: "https://bond.edu.au/information-for-parents-and-guardians" },
+      { label: "Torrens University: tuition fees", href: "https://www.torrens.edu.au/how-to-apply/fees-scholarships/tuition-fees" },
+      { label: "University of Divinity: overseas student information", href: "https://divinity.edu.au/study/overseas-students" },
+    ],
+    build: (unis) => {
+      const universities = new Set([
+        "bond-university",
+        "torrens-university-australia",
+        "university-of-notre-dame-australia",
+        "university-of-divinity",
+      ]);
+      return unis
         .filter((u) => u.institution_type === "private")
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((u) => ({
           slug: u.slug,
           name: u.name,
           city: u.city,
-          headline:
-            u.minTuition != null
-              ? `Tuition from ${formatCurrency(u.minTuition, "AUD")}/yr`
-              : "Private provider",
+          headline: universities.has(u.slug) ? "Australian University" : "Private provider",
           note:
             u.who_is_it_for?.split(". ").slice(0, 1).join(". ").slice(0, 180) ??
-            "Private provider; domestic and international students pay the same fee.",
-        })),
+            "Check the provider's current international tuition, course registration and campus.",
+        }));
+    },
   },
   {
     slug: "group-of-eight-universities-in-australia",

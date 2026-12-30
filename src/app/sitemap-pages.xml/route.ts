@@ -160,7 +160,7 @@ async function buildDynamicEntries(): Promise<Entry[]> {
     .filter((u) => DEADLINE_PAGE_INDEXED.has(u.slug))
     .map((u) => ({
       loc: `${SITE_URL}/universities/${u.slug}/deadlines`,
-      lastmod: deadlineDatesByUniversity.get(u.slug),
+      lastmod: latestSitemapLastmod(deadlineDatesByUniversity.get(u.slug), editorialSitemapLastmod(`/universities/${u.slug}/deadlines`)),
       changefreq: "weekly",
       priority: 0.7,
     }));

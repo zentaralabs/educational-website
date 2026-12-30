@@ -305,6 +305,20 @@ export default async function CollectionPage({
           How this list was built
         </h2>
         <p className="mt-2 font-body text-sm text-slate">{collection.methodology}</p>
+        {collection.sources && collection.sources.length > 0 && (
+          <div className="mt-4">
+            <h3 className="font-body text-sm font-semibold text-ink">Official sources</h3>
+            <ul className="mt-2 space-y-2 font-body text-sm text-slate">
+              {collection.sources.map((source) => (
+                <li key={source.href}>
+                  <a href={source.href} className="underline underline-offset-4 hover:text-ink">
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {collection.faq && collection.faq.length > 0 && (
