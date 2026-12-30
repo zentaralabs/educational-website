@@ -77,6 +77,11 @@ const nextConfig: NextConfig = {
       source: "/universities/university-of-the-sunshine-coast/programs/bachelor-of-primary-education",
       destination: "/universities/university-of-the-sunshine-coast/programs/bachelor-of-education-primary",
       permanent: true,
+    }, {
+      // UC confirms HLB104 replaces 319JA from Semester 1 2027; separate CRICOS registrations.
+      source: "/universities/university-of-canberra/programs/bachelor-of-medical-radiation-science-medical-imaging",
+      destination: "/universities/university-of-canberra/programs/bachelor-of-medical-imaging",
+      permanent: true,
     }];
   },
 

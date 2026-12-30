@@ -110,7 +110,15 @@ for (const [country, c] of Object.entries(ORIGIN_COUNTRIES)) {
   } else {
     assert.equal($("#academic-entry-evidence-heading").length,0);
   }
-  if (country !== "myanmar") assert.equal(c.lastVerified, "2026-09-13", country);
+  if (country !== "myanmar" && country !== "nigeria") assert.equal(c.lastVerified, "2026-09-13", country);
+  if (country === "nigeria") {
+    assert.equal(c.lastVerified, "2026-12-30");
+    assert.doesNotMatch(text, /almost always financial evidence|refusal rate above the global average|any Australian university|A\$40,000 to A\$80,000|AUD 40,000 to 75,000|NGN 38\.4 million/i);
+    for (const item of ["Calculate for your course", "Check university quote", "GCE A-Level equivalent", "2028 opens in February 2027", "at least two years", "Document Checklist Tool", "C6 or better"] ) assert.ok(text.includes(item), item);
+    assert.equal(c.sources.includes("https://www.cdu.edu.au/international/how-apply/entry-requirements"), true);
+    const meta = await generateMetadata({ params: Promise.resolve({ country }) });
+    assert.equal(new URL(meta.alternates.canonical,"https://www.wheretoapply.xyz").href,"https://www.wheretoapply.xyz/international/nigeria");
+  }
   if (country === "myanmar") {
     assert.equal(c.lastVerified, "2026-12-25");
     assert.doesNotMatch(text, /MMK 60 million|MMK 1,500|A\$40,000 to A\$80,000|AUD 40,000 to 75,000|visa scrutiny is high|any Australian university/);
@@ -130,4 +138,7 @@ const myanmarTime = iso => new Intl.DateTimeFormat("en-GB", {
 assert.equal(myanmarTime("2027-02-01T10:00:00+11:00"), "05:30");
 assert.equal(myanmarTime("2027-04-28T14:00:00+10:00"), "10:30");
 
+const redirectRules = await compile("next.config.ts").default.redirects();
+assert.ok(redirectRules.some(r => r.source === "/universities/university-of-canberra/programs/bachelor-of-medical-radiation-science-medical-imaging" && r.destination === "/universities/university-of-canberra/programs/bachelor-of-medical-imaging" && r.permanent));
+assert.ok(redirectRules.some(r => r.source.includes("university-of-the-sunshine-coast") && r.permanent));
 console.log("All 23 origin routes render the correct verified base charge, seven concession FAQs match schema, publication dates preserved, Myanmar conversion/qualification/scholarship/funds safeguards passed.");
