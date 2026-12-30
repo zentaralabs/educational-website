@@ -47,7 +47,9 @@ async function redirectIfLegacyId(slug: string, programParam: string) {
   notFound();
 }
 
-export const revalidate = 3600;
+// Time-based fallback for course detail only. The public query TTLs match;
+// published edits keep their existing tag/path invalidation.
+export const revalidate = 86400;
 
 // No paths returned: this template has ~4,100 programs, too many to
 // prerender at build time without materially slowing every deploy. Defining
@@ -57,8 +59,8 @@ export const revalidate = 3600;
 // (verified via `next build`'s route summary: this template printed as
 // `ƒ Dynamic` with no cache TTL columns, unlike every sibling `[slug]`
 // template, which prints `● SSG`). The first request per program now
-// renders once and is served from the `revalidate = 3600` cache after that,
-// same as every other content template on the site.
+// renders once and is served from the daily ISR cache after that.
+// Other pages retain their existing freshness policy.
 export async function generateStaticParams() {
   return [];
 }

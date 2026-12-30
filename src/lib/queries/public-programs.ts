@@ -8,6 +8,10 @@ import { isComparableCourseTitle, relatedTitlePrefix } from "@/features/universi
  * Keep this in sync with the `content_indexable` generated column's threshold.
  */
 export const PROGRAM_INDEX_MIN_WORDS = 85;
+// Course detail data is comparatively stable. Admin publishes still invalidate
+// the existing tags; a daily fallback bounds freshness if a webhook is absent.
+// Keep this aligned with the course route's statically analyzable revalidate.
+export const PROGRAM_DETAIL_REVALIDATE_SECONDS = 86400;
 
 /**
  * Whether a program page carries enough of its own content to be worth
@@ -212,7 +216,7 @@ export async function getPublishedProgramBySlug(
   universitySlug: string,
   programSlug: string,
 ): Promise<PublicProgramDetail | null> {
-  const supabase = createPublicClient(["programs:list", `program:${programSlug}`]);
+  const supabase = createPublicClient(["programs:list", `program:${programSlug}`, `university:${universitySlug}`, "universities:list"], PROGRAM_DETAIL_REVALIDATE_SECONDS);
   const { data, error } = await supabase
     .from("programs")
     .select(PROGRAM_DETAIL_SELECT)
@@ -252,7 +256,7 @@ export async function getArchivedProgramBySlug(
   universitySlug: string,
   programSlug: string,
 ): Promise<DiscontinuedProgram | null> {
-  const supabase = createPublicClient(["programs:list", `program:${programSlug}`]);
+  const supabase = createPublicClient(["programs:list", `program:${programSlug}`, `university:${universitySlug}`, "universities:list"], PROGRAM_DETAIL_REVALIDATE_SECONDS);
   const { data, error } = await supabase
     .from("programs")
     .select(
@@ -278,7 +282,7 @@ export async function getArchivedProgramBySlug(
  * enforced by filtering on the joined occupation's status here.
  */
 export async function getProgramOccupations(programId: string): Promise<ProgramOccupation[]> {
-  const supabase = createPublicClient([`program-occupations:${programId}`]);
+  const supabase = createPublicClient([`program-occupations:${programId}`], PROGRAM_DETAIL_REVALIDATE_SECONDS);
   const { data, error } = await supabase
     .from("program_occupations")
     .select(
@@ -315,8 +319,8 @@ export async function getRelatedProgramsBySubject(
   if (!prefix || degreeLevelId == null) return [];
   // The same subject/degree/title pool can be used by every matching
   // course instead of putting its unique database ID into the cache URL.
-  // Keep the normal public one-hour TTL and expire with publishes.
-  const supabase = createPublicClient([`related-programs:${subjectSlug}`, "programs:list", "universities:list"]);
+  // Match the detail page fallback TTL and expire with publishes.
+  const supabase = createPublicClient([`related-programs:${subjectSlug}`, "programs:list", "universities:list"], PROGRAM_DETAIL_REVALIDATE_SECONDS);
   const query = supabase
     .from("programs")
     .select(
@@ -356,7 +360,7 @@ export async function getRelatedProgramsBySubject(
 export async function resolveProgramSlugById(
   programId: string,
 ): Promise<{ universitySlug: string; programSlug: string } | null> {
-  const supabase = createPublicClient(["programs:list"]);
+  const supabase = createPublicClient(["programs:list"], PROGRAM_DETAIL_REVALIDATE_SECONDS);
   const { data, error } = await supabase
     .from("programs")
     .select("slug, university:universities!inner(slug, status, country:countries!inner(is_launched))")
