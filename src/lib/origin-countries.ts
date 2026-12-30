@@ -1509,28 +1509,29 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     demonym: "Nigerian",
     currency: "NGN",
     intro: [
-      "Nigerian students can study at any Australian university. A first year costs roughly AUD 40,000 to 75,000 all in, and the visa is the subclass 500. Nigeria is one of Australia's fastest-growing African source markets, and the student visa has a higher refusal rate for Nigerian applicants than the global average, almost always over financial evidence.",
-      "The parts specific to Nigeria are the close look at source of funds and sponsors, how universities read WASSCE and a Nigerian bachelor's degree, and a Genuine Student statement that stands up to scrutiny.",
+      "If you are applying from Nigeria, start with the exact Australian course, its international fee and entry requirements, then check the subclass 500 Student visa documents for your passport and chosen education provider.",
+      "WASSCE and NECO results, overseas degree equivalency, English language evidence and access to genuine funds are the main items to organise. Direct entry, foundation and diploma pathways have different academic thresholds; check which applies to your qualification before paying a deposit.",
     ],
     applying: [
-      "Apply through the university's international portal or an authorised agent. Direct application is available at most universities for Nigerian citizens; agents are widely used for the offer, deposit, and visa steps.",
-      "Have certified copies of your WASSCE or NECO result and degree transcripts ready. English is the medium of instruction in Nigeria, so documents are usually already in English. Universities often verify WAEC results online and may want your degree verified through the awarding university.",
-      "Most universities run February and July intakes and assess on a rolling basis. Apply three to four months ahead. Use the universities directory and the deadline calendar.",
+      "Check the provider's application instructions for Nigerian applicants. Some accept direct international applications and others require an approved education agent for particular applicants or courses. Use the institution's own authorised-agent directory if an agent is required.",
+      "Prepare your WASSCE or NECO results, transcripts and qualification certificates as applicable, plus certified translations for documents that are not in English. Follow the provider's instructions for verifying the examination results and awarding institution.",
+      "Confirm the actual international intake and application deadline for your course. A February or July teaching start is not an application closing date; limited-place programs can close earlier. Use our university directory and deadline guides to compare options.",
     ],
     visaNote: [
-      "Home Affairs does not publish an evidence level for Nigeria, and in practice applications face close financial scrutiny, with a refusal rate above the global average. Use the Document Checklist Tool for your chosen provider. Be ready to show funds for tuition, travel, and 12 months of living costs, and to meet the Genuine Student requirement.",
-      "Applications most often fail on funds that appear shortly before applying, a sponsor whose income or business cannot be documented, or a study plan that does not fit the applicant's background. Several months of genuine bank history, tax records or audited business accounts for a sponsor, and a clear account of the source of funds are what carry the file.",
+      "Home Affairs assesses documentary requirements using the passport country and education provider under the Simplified Student Visa Framework. Run its Document Checklist Tool shortly before lodging, and supply the financial or English evidence requested in ImmiAccount. Do not infer your personal requirements from a country-level refusal statistic.",
+      "If documentary financial evidence is required, follow the accepted evidence rules and establish genuine access to the money you intend to use. Budget for tuition, travel, living expenses and health cover. Address the Genuine Student questions honestly, explaining the course choice, provider, your circumstances and educational or career objectives; attach relevant supporting evidence.",
     ],
     credentials: [
-      "For undergraduate entry, universities take WASSCE or NECO, usually with a foundation year, or A-Levels or a completed first year of a Nigerian degree for direct entry.",
-      "A Nigerian bachelor's degree, usually four to five years, is accepted for direct entry to Australian master's programs. Universities publish Nigeria-specific entry tables mapping your CGPA on the 5-point scale and class of degree to their requirement. The one-year NYSC is not required for admission.",
-      "English is the medium of instruction in Nigeria, and many universities waive an English test on that basis. The student visa has its own English rule, so confirm both.",
+      "Undergraduate example: Charles Darwin University lists Nigerian WASSCE with at least three passes at a GCE A-Level equivalent as a minimum entry credential. The University of Newcastle College of International Education also lists WASSCE results from WAEC or NECO for its pathway courses, with different grades for different pathways. These are provider-specific examples, not a universal direct-entry rule.",
+      "For a master's degree, have your Nigerian bachelor's transcript and award assessed against the exact program's Australian degree-equivalent, academic average and prerequisite requirements. A particular degree duration alone is not a guarantee of admission; ask the university about your specific qualification and any further documentation.",
+      "English exemptions are provider-specific. Bond University, for example, lists Nigerian WAEC English at C6 or better among accepted evidence for its applicable courses. Professional degrees can require higher scores or a particular test. Admission and Student visa English requirements are separate, so check both.",
     ],
     scholarships: {
       intro:
-        "Nigeria is one of the eligible countries under Australia Awards Africa, which funds fully-costed Master's study in Australia for suitably qualified Africans, prioritising fields including agriculture and food security, mining and energy, and governance. This is separate from the general international scholarships Australian universities offer directly (see the scholarships hub).",
+        "Nigeria was listed as an eligible country for the Australia Awards Africa 2027 master's intake. That round is closed; the program says the next round for 2028 opens in February 2027. Review the new round's country, work-experience and priority-sector conditions when published. Awards can cover tuition, travel, living support and health cover; recipients must leave Australia for at least two years after completing the scholarship.",
       items: [
-        { name: "Australia Awards Africa Scholarships", href: "https://australiaawardsafrica.org/" },
+        { name: "Australia Awards Africa: next application round", href: "https://australiaawardsafrica.org/awards/apply/" },
+        { name: "Official scholarship benefits and conditions", href: "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships" },
       ],
     },
     popularFields: [
@@ -1542,32 +1543,40 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     ],
     faq: [
       {
-        q: "What is Nigeria's assessment level for the Australian student visa?",
-        a: "Home Affairs does not publish evidence levels by country. Use the Document Checklist Tool when you apply. Applications from Nigeria face close scrutiny of financial evidence and a refusal rate above the global average, so a genuine, fully documented source of funds is the priority.",
+        q: "What is Nigeria's assessment level for the Australian Student visa?",
+        a: "The documents requested depend on your passport and chosen provider. Use the Home Affairs Document Checklist Tool before applying and follow the checklist generated in ImmiAccount. There is no single published Nigeria-only checklist that substitutes for those steps.",
       },
       {
-        q: "Why are Australian student visas from Nigeria refused?",
-        a: "Almost always financial evidence: funds that appear just before applying, a sponsor whose income cannot be documented, or an unclear source of funds. A study plan that does not fit the applicant's background is the other common reason. Several months of genuine bank history and documented sponsor income address most of it.",
+        q: "What documents should Nigerian Student visa applicants prepare?",
+        a: "Prepare evidence of identity, enrolment, appropriate health cover and Genuine Student responses, plus financial and English evidence if required. Individual circumstances also matter. Follow the official checklist rather than assuming that one specific refusal reason applies to all applicants.",
       },
       {
         q: "How much does it cost to study in Australia from Nigeria?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: "Start with your course's current international tuition quote in AUD. Add your realistic accommodation and living costs, the applicable visa charge, OSHC, travel and setup. The visa living-cost amount is a minimum evidence benchmark, not a guaranteed budget. Ask your bank for a current AUD/NGN payment rate and fees.",
       },
       {
         q: "Is a Nigerian bachelor's degree accepted in Australia?",
-        a: "Yes, a four or five year Nigerian bachelor's is accepted for direct entry to most Australian master's programs. Universities publish Nigeria-specific entry tables mapping your CGPA on the 5-point scale and class of degree to their requirement. NYSC is not needed for admission.",
+        a: "It may be accepted when the university assesses it as comparable to the required Australian qualification and you meet the course's grades, English and prerequisites. Check the specific master's program rather than relying on a country-wide guarantee.",
       },
       {
-        q: "Can I get PR in Australia after studying from Nigeria?",
-        a: "It is a common goal, not automatic. After graduating, most students move to a Temporary Graduate visa (subclass 485), gain skilled work experience, and then apply for a points-tested visa. Your occupation and points decide the outcome.",
+        q: "Can I get permanent residence in Australia after studying from Nigeria?",
+        a: "Studying does not guarantee a post-study visa or permanent residence. A Temporary Graduate visa has separate age, study, English and other eligibility rules. Australia Awards recipients also have a minimum two-year departure obligation after completing the award. Check the rules that apply to you at the time of application.",
       },
     ],
     sources: [
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
-      "https://www.studyaustralia.gov.au/",
-      "https://australiaawardsafrica.org/",
+      "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+      "https://immi.homeaffairs.gov.au/what-we-do/education-program/what-we-do/evidence-framework",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement",
+      "https://www.cdu.edu.au/international/how-apply/entry-requirements",
+      "https://internationalcollege.newcastle.edu.au/entry-requirements",
+      "https://bond.edu.au/entry-to-bond/entry-requirements/international-entry-requirements/english-language-requirements",
+      "https://australiaawardsafrica.org/awards/apply/",
+      "https://australiaawardsafrica.org/resources/Africa-Profile-2027-Intake.pdf",
+      "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
     ],
-    lastVerified: "2026-09-13",
+    lastVerified: "2026-12-30",
   },
 
   "south-korea": {
