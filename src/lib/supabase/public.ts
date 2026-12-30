@@ -11,7 +11,7 @@ import type { Database } from "./types";
  * `universities:list` — so an admin publish action invalidates exactly the
  * pages that read that row.
  */
-export function createPublicClient(tags: string[] = []) {
+export function createPublicClient(tags: string[] = [], revalidateSeconds = 3600) {
   return createSupabaseClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -19,7 +19,7 @@ export function createPublicClient(tags: string[] = []) {
       auth: { persistSession: false },
       global: {
         fetch: (input, init) =>
-          fetch(input, { ...init, next: { tags, revalidate: 3600 } }),
+          fetch(input, { ...init, next: { tags, revalidate: revalidateSeconds } }),
       },
     },
   );
