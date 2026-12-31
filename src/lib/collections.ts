@@ -1411,7 +1411,7 @@ export const COLLECTIONS: Collection[] = [
       "Compare private universities and higher education providers in our Australian directory, including fee differences, accreditation and international student eligibility.",
     intro: [
       "Private universities and other independent higher education providers are alternatives to Australia's public universities. Their ownership does not determine their tuition fees, academic entry requirements or whether a particular course is subsidised.",
-      "Examples include Bond University, Torrens University Australia, The University of Notre Dame Australia and the University of Divinity, all registered in the Australian University category by TEQSA. Other private providers may be registered in a different category. Bond's three-semester calendar lets students complete many standard bachelor degrees in two years, but course durations differ.",
+      "Examples include Avondale University, Bond University, Torrens University Australia, The University of Notre Dame Australia and the University of Divinity, all registered in the Australian University category by TEQSA. Other private providers may be registered in a different category. Bond's three-semester calendar lets students complete many standard bachelor degrees in two years, but course durations differ.",
     ],
     sectionsBeforeList: [
       {
@@ -1424,9 +1424,10 @@ export const COLLECTIONS: Collection[] = [
       },
     ],
     methodology:
-      "This directory list contains published providers classified as private in WhereToApply, sorted alphabetically; it is not a complete national register or a ranking. The four named universities have been checked against TEQSA. Confirm course availability, fee basis and campus on the provider's official website before applying. Editorial guidance checked 30 December 2026.",
+      "This directory list contains published providers classified as private in WhereToApply, sorted alphabetically; it is not a complete national register or a ranking. The five named universities have been checked against TEQSA. Confirm course availability, fee basis and campus on the provider's official website before applying. Editorial guidance checked 30 December 2026; Avondale's registration checked 31 December 2026.",
     sources: [
       { label: "TEQSA: checking provider registration and course accreditation", href: "https://www.teqsa.gov.au/students/checking-provider-registration-or-course-accreditation" },
+      { label: "TEQSA: Avondale University registration", href: "https://www.teqsa.gov.au/provider/avondale-university-limited-formerly-avondale-university-college-limited" },
       { label: "Study Assist: Commonwealth supported places", href: "https://www.studyassist.gov.au/financial-and-study-support/commonwealth-supported-places-csps" },
       { label: "Study Assist: eligibility for non-Australian citizens", href: "https://www.studyassist.gov.au/loan-eligibility/non-australian-citizens" },
       { label: "Notre Dame: financial assistance and CSPs", href: "https://www.notredame.edu.au/study/fees-costs-and-scholarships/financial-assistance" },
@@ -1436,6 +1437,7 @@ export const COLLECTIONS: Collection[] = [
     ],
     build: (unis) => {
       const universities = new Set([
+        "avondale-university",
         "bond-university",
         "torrens-university-australia",
         "university-of-notre-dame-australia",

@@ -10,6 +10,7 @@ function load(file) {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText, { exports, require: specifier => {
     if (specifier === "@/lib/student-visa-charges") return load("src/lib/student-visa-charges.ts");
+    if (specifier === "@/lib/country-study-costs") return load("src/lib/country-study-costs.ts");
     throw new Error(`Unexpected dependency ${specifier}`);
   } });
   return exports;
@@ -24,7 +25,7 @@ try {
   // Prevent external network traffic or analytics during the isolated preview.
   await context.route("**/*", route => route.request().url().startsWith(baseURL + "/") ? route.continue() : route.abort());
   const page = await context.newPage();
-  for (const country of ["bangladesh", "india", "nepal", "china", "myanmar"]) {
+  for (const country of ["bangladesh", "india", "nepal", "china", "myanmar", "malaysia", "bhutan", "nigeria"]) {
     const c = getOriginCountry(country);
     assert.ok(c, country);
     const response = await page.goto(baseURL + "/international/" + country, { waitUntil: "domcontentloaded" });
