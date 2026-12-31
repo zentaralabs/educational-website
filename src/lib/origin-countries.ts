@@ -976,48 +976,43 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     demonym: "Malaysian",
     currency: "MYR",
     intro: [
-      "Malaysian students can study at any Australian university, and Malaysia is one of Australia's longest-standing student markets. A first year costs roughly AUD 40,000 to 75,000 all in, and the visa is the subclass 500. Malaysia sits at student-visa Evidence Level 1, the lowest tier, so many applicants are not asked for financial evidence or an English test upfront.",
-      "The parts specific to Malaysia are the twinning and foundation routes that let you start in Malaysia and finish in Australia, how universities read SPM, STPM, and matriculation results, and the fact that Australian campuses in Malaysia offer the same degrees closer to home.",
+      "Planning a degree in Australia from Malaysia? Compare direct entry using your STPM, UEC or matriculation results with a local pathway or campus transfer. Check the actual course requirements before paying a deposit.",
+      "Malaysian passport holders have a concessional subclass 500 visa base charge. Your financial and English evidence requirements depend on your passport and chosen education provider, not a blanket nationality exemption.",
     ],
     applying: [
-      "Apply through the university's international portal or an authorised agent. Direct application is the norm for Malaysian citizens, and English-language documents rarely need translation.",
-      "Several Australian universities run campuses or partner programs in Malaysia, for example Monash, Curtin, and Swinburne, and many local colleges offer 2+1 or 3+0 arrangements. You can also transfer credit from a Malaysian diploma or foundation program.",
-      "Most universities run February and July intakes and assess on a rolling basis. Use the universities directory to shortlist and the deadline calendar for the recommended dates.",
+      "Apply through the university's international portal or an authorised agent listed by the institution. Check whether your chosen course has a separate application process.",
+      "Compare direct entry and local pathways. Monash University Malaysia offers applications to transfer to Australia, subject to academic results, course availability and faculty requirements. Obtain written confirmation of credits and remaining study duration before planning the move.",
+      "Check the actual intake and closing date for your course. Prepare your transcripts, completion certificates and English evidence, with translations if needed, before the deadline.",
     ],
     visaNote: [
-      "Malaysia is at student-visa Evidence Level 1, the lowest tier. Many Malaysian applicants are not required to submit financial evidence or an English test result with the application, though Home Affairs can still ask for them. You must meet the Genuine Student requirement and hold a Confirmation of Enrolment.",
-      "A low evidence level is not a guaranteed grant. Applications still fail on a weak Genuine Student statement or a course that does not fit the applicant's background, so keep the study plan clear.",
+      "Use the Home Affairs Document Checklist Tool with your passport country and intended provider. If financial capacity or English evidence is required by the checklist, include it when lodging. Home Affairs can request additional evidence regardless of the initial checklist.",
+      "An offer alone is not a student visa. Prepare your Confirmation of Enrolment, Genuine Student responses and Overseas Student Health Cover, unless exempt. Check the current visa rules and pricing before lodging.",
     ],
     credentials: [
-      "For undergraduate entry, universities take STPM, A-Levels, the Australian Matriculation (AUSMAT), SAM, a recognised foundation program, or a Malaysian diploma with credit. SPM alone is usually not enough for direct degree entry.",
-      "A three-year or four-year Malaysian bachelor's degree is accepted for direct entry to Australian master's programs. Universities publish Malaysia-specific entry tables mapping your CGPA to their requirement.",
-      "Many Malaysian applicants are exempt from an English test based on their prior study in English. Confirm the exemption with the university and check whether the student visa also accepts it.",
+      "The examples below are published indicative Australian National University (ANU) admission-rank equivalents. They illustrate how different Malaysian qualifications are assessed, rather than a single national CGPA cutoff.",
+      "SPM school-leavers should check recognised pre-university or foundation routes. For master's entry, ask the institution to assess your specific bachelor's degree, institution, results and prerequisites. Degree duration alone does not determine entry.",
+      "Check the course's English requirement and the separate visa English requirement. Prior study in English does not automatically exempt every applicant from either.",
     ],
     qualificationTable: {
-      columns: ["Malaysian qualification", "Typical Australian bachelor's entry"],
+      columns: ["Qualification", "ANU indicative rank 80", "ANU indicative rank 90"],
       rows: [
-        ["STPM", "CGPA around 2.7 to 3.0+ for most universities; the Group of Eight generally wants the higher end."],
-        ["A-Levels", "Roughly BBB to ABB, depending on the university and course."],
-        ["UEC (Unified Examination Certificate)", "Average of your best 5 subjects, graded 1 (A1) to 6 (C): around grade 3 to 4 for the Group of Eight, 4 to 5 elsewhere. Widely accepted in Australia even though Malaysian public universities don't recognise it."],
-        ["AUSMAT or SAM", "Direct entry on the university's usual ATAR-equivalent cutoff. These are Australian curricula taught in Malaysia, so they convert the most directly."],
-        ["Foundation program (local or university-run)", "Direct entry on completing the program at the required grade, usually set by the partner university."],
-        ["SPM only", "Not sufficient on its own. You'll need STPM, A-Levels, a foundation year, or a recognised matriculation first."],
+        ["STPM (best 3 subjects)", "11 points", "16 points"],
+        ["UEC (best 5 subjects)", "20 points", "12 points"],
+        ["Malaysia Matriculation Certificate", "CGPA 2.60", "CGPA 3.25"],
       ],
-      note: "Indicative bands, not a guarantee. Every university sets its own cutoff by course, and the specific numbers move year to year, so check the university's own Malaysia-specific entry table before you apply.",
+      note: "ANU's STPM scale awards A = 7, A- = 6 and B+ = 5 points; the UEC uses A1 = 1, A2 = 2 and B3 = 3, so lower totals are better. These are indicative rank equivalents, not guaranteed offers. Subject prerequisites, English requirements and selection still apply. See the three official ANU entry tables below.",
     },
     pathways: [
-      "A genuine number of Malaysian students start their Australian degree without leaving Malaysia. Monash University, Curtin University, and Swinburne University of Technology all run full branch campuses in Malaysia (Monash Malaysia in Bandar Sunway, Curtin Malaysia in Miri, Sarawak, and Swinburne Sarawak in Kuching), teaching the same degrees, marked to the same standard, as their Australian campuses. You can complete the whole degree in Malaysia, transfer to the Australian campus partway through, or move between the two more than once, and the qualification carries the same university name either way.",
-      "Separately, twinning arrangements at Malaysian colleges let you start a degree locally and transfer the credit into an Australian university partway through, commonly structured as 1+2 (one year in Malaysia, two in Australia), 2+1, or a full 3+0 where the whole degree is delivered in Malaysia under an Australian university's curriculum and awarded by that university. These are a separate, older model from the branch campuses above and are run by local private colleges in partnership with a specific Australian university, so the credit transfer terms and the exact university are set in advance by that partnership, not something you arrange yourself after enrolling.",
-      "Either route is usually cheaper for the years spent in Malaysia, since local tuition and living costs are lower than moving to Australia immediately. It's worth checking against a straight Australian entry, though: the timeline can run longer once you add a foundation or transfer year, and not every Australian university has a Malaysia partner in your specific field.",
+      "Monash Malaysia offers both exchange opportunities and internal course transfers. A transfer is subject to the receiving course, minimum weighted average mark, prerequisites and faculty conditions. An exchange and a permanent transfer are different arrangements.",
+      "For a twinning program or a Malaysian diploma, confirm the awarding institution, which units will transfer, where the degree is completed, and the remaining tuition in writing. A foundation qualification used for entry is not necessarily degree credit.",
+      "Compare the full cost and time to graduation against direct Australian entry. If post-study work is part of your plan, check Australia's subclass 485 study requirement before choosing how much of your qualification to complete overseas.",
     ],
     scholarships: {
       intro:
-        "Several government and industry-linked scholarships from Malaysia specifically fund study in Australia, alongside general international scholarships from Australian universities themselves (see the scholarships hub). Confirm each program's current intake, eligible fields, and service-bond terms directly with the funding body before applying.",
+        "Explore these official Malaysian funding programs and university scholarships. PETRONAS supports selected SPM leavers, while Khazanah Global has specific academic and approved-institution criteria. Check the next application cycle, eligible courses, countries and any service obligations; funding is not automatic.",
       items: [
-        { name: "JPA (Public Service Department) Overseas Scholarship", href: "https://esilav2.jpa.gov.my/" },
-        { name: "PETRONAS Education Sponsorship Programme (PESP)", href: "https://educationsponsorship.petronas.com.my/" },
-        { name: "Yayasan Khazanah Global Scholarship", href: "https://www.khazanah.com.my/yayasan-khazanah/global-scholarship/" },
-        { name: "MACC Scholarship (Malaysian Australian Alumni Council)", href: "https://www.emaac.org/" },
+        { name: "PETRONAS Powering Knowledge education sponsorship", href: "https://www.petronas.com/careers/students-graduates" },
+        { name: "Yayasan Khazanah Global Scholarship Programme", href: "https://www.yayasankhazanah.com.my/scholarship-programmes/khazanah-global-scholarship-programme" },
       ],
     },
     popularFields: [
@@ -1029,41 +1024,48 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     ],
     faq: [
       {
-        q: "What is Malaysia's assessment level for the Australian student visa?",
-        a: "Malaysia is at Evidence Level 1, the lowest. Many applicants are not asked for financial evidence or an English test upfront, though Home Affairs can still request them. You must still meet the Genuine Student requirement. Levels are reviewed, so check when you apply.",
+        q: "Do Malaysian applicants need financial and English evidence for a student visa?",
+        a: "Check the Home Affairs Document Checklist Tool using Malaysia as your passport country and your chosen education provider. Submit financial or English evidence when required at lodgement. Home Affairs can ask for additional documents; there is no universal exemption.",
       },
       {
         q: "Can I start a degree in Malaysia and finish in Australia?",
-        a: "Yes. Monash, Curtin, and Swinburne run full branch campuses in Malaysia where you can complete part or all of the degree before transferring, and separate twinning arrangements at local colleges (1+2, 2+1, or 3+0) let you transfer credit from a partnership program into the Australian university that runs it.",
+        a: "Yes, where a specific pathway or transfer arrangement permits it. Monash Malaysia offers eligible students internal transfers to Australia, subject to course availability and academic and faculty conditions. Confirm your remaining duration, fees and Australian visa requirements before transferring.",
       },
       {
         q: "Can I transfer credit from a Malaysian diploma to an Australian university?",
-        a: "Often, yes, if the diploma is from a recognised institution and relevant to the degree you're applying for. Twinning-partnership diplomas transfer on pre-agreed terms; a standalone diploma is assessed case by case, and the credit given varies by university and course, so confirm it with the specific university before enrolling.",
+        a: "Possibly. Request an assessment of your institution, transcript and unit outlines from the receiving university. Do not assume a specific number of credits until the university confirms them.",
       },
       {
         q: "Is a Malaysian bachelor's degree accepted in Australia?",
-        a: "Yes, for direct entry to Australian master's programs. Universities publish Malaysia-specific entry tables mapping your CGPA to their requirement. Both three-year and four-year degrees are generally accepted.",
+        a: "Australian universities assess recognised qualifications for postgraduate admission. The specific degree, grades, subject prerequisites and course requirements determine eligibility rather than degree duration alone.",
       },
       {
         q: "What STPM or UEC result do I need for an Australian bachelor's degree?",
-        a: "As a rough guide, a STPM CGPA around 2.7 to 3.0 or higher, or a UEC average (best 5 subjects) around grade 3 to 4, gets you into most universities, with the Group of Eight wanting the higher end of that range. UEC is widely accepted by Australian universities even though it isn't recognised by Malaysian public universities. Exact cutoffs are set per course, so check the university's own entry table.",
+        a: "ANU's published indicative rank 80 equivalents include 11 points across the best three STPM subjects or a UEC best-five total of 20. Rank 90 equivalents are 16 and 12 respectively. Check the actual course rank, prerequisites and English requirements; other universities use their own rules.",
       },
       {
         q: "How much does it cost to study in Australia from Malaysia?",
-        a: studentVisaBudgetAnswer("MY"),
+        a: studentVisaBudgetAnswer("MY") + " For example, AUD 35,000 tuition plus AUD 30,000 planned living costs and the base visa fee totals AUD 67,050 before health cover, travel and setup.",
       },
       {
         q: "Can I get PR in Australia after studying from Malaysia?",
-        a: "It is a common pathway, not automatic. After graduating, most students move to a Temporary Graduate visa (subclass 485), gain skilled work experience, and then apply for a points-tested visa. Your occupation and points decide the outcome.",
+        a: "Not automatically. Eligible graduates may apply for a subclass 485 visa if they meet its applicable stream, age, visa and Australian study requirements. Skilled migration has separate occupation, skills assessment and visa criteria. Studying partly in Malaysia can affect the Australian study requirement.",
       },
     ],
     sources: [
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
-      "https://www.studyaustralia.gov.au/",
+      "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+      STUDENT_VISA_CHARGES_SOURCE,
+      "https://study.anu.edu.au/apply/international-applications/indicative-entry-requirement/malaysian-sijil-tinggi-pelajaran",
       "https://study.anu.edu.au/apply/international-applications/indicative-entry-requirement/malaysian-independent-chinese",
-      "https://www.emaac.org/",
+      "https://study.anu.edu.au/apply/international-applications/indicative-entry-requirement/malaysia-matriculation-certificate",
+      "https://www.monash.edu.my/study/transfer/intake/course-availability-and-eligibility",
+      "https://www.petronas.com/careers/students-graduates",
+      "https://www.yayasankhazanah.com.my/scholarship-programmes/khazanah-global-scholarship-programme",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/meeting-the-temporary-graduate-visa-subclass-485-study-requirement",
     ],
-    lastVerified: "2026-09-13",
+    lastVerified: "2026-12-31",
   },
 
   bhutan: {
@@ -1073,26 +1075,34 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     demonym: "Bhutanese",
     currency: "BTN",
     intro: [
-      "Bhutanese students can study at any Australian university, and Australia has become the leading overseas destination for students from Bhutan. A first year costs roughly AUD 40,000 to 75,000 all in, and the visa is the subclass 500. In January 2026 the Australian Government raised Bhutan to student-visa Evidence Level 3, the highest tier, alongside India, Nepal, and Bangladesh.",
-      "The parts specific to Bhutan are the higher visa scrutiny, the Royal Monetary Authority approval needed to move money out of the country, and how universities read the Bhutan Higher Secondary Education Certificate and a Bhutanese bachelor's degree.",
+      "Planning Australian study from Bhutan? Compare university entry requirements for your Bhutan Higher Secondary Education Certificate (BHSEC), obtain a course fee quote and arrange lawful education payments through an authorised bank.",
+      "The student visa is subclass 500. Prepare your academic documents, genuine financial evidence and study plan according to the current checklist for your passport and provider.",
     ],
     applying: [
-      "Apply through the university's international portal or an authorised agent. Direct application is available at most universities for Bhutanese citizens, and agents are widely used for the offer, deposit, and visa steps.",
-      "Have certified copies of your class 12 marksheet and any degree transcripts ready. English is the medium of instruction in Bhutan, so documents are usually already in English.",
-      "Plan the foreign-exchange side early. Moving tuition and living funds out of Bhutan needs Royal Monetary Authority approval, and the paperwork takes time. Apply three to four months ahead, since Evidence Level 3 processing runs longer.",
+      "Apply through the university's international portal or an authorised agent listed by the institution. Confirm the specific course, intake, prerequisites and application deadline.",
+      "Have your class 12 marksheet, certificate and any previous tertiary transcripts ready. Check the university's requirements for certified copies, translations and English language evidence.",
+      "Plan the foreign-exchange side early. Under Royal Monetary Authority (RMA) education remittance rules, an authorised dealer bank can pay eligible institutional education expenses against the required documentation. Ask the bank about the admission or enrolment evidence, invoice, beneficiary details and forms. Living allowances have separate limits and procedures.",
     ],
     visaNote: [
-      "In January 2026 Bhutan moved to student-visa Evidence Level 3, the highest tier. You now need to provide, upfront, several months of genuine bank statements, a documented source of funds, and authenticated academic records, and processing runs longer. Check the current level when you apply.",
-      "Applications commonly fail on funds that appear shortly before applying, a source of funds that is not clearly documented, and a study plan that does not follow on from previous study. A genuine savings history and Royal Monetary Authority paperwork that matches your stated funds are the strongest signals.",
+      "Use the Home Affairs Document Checklist Tool with your Bhutanese passport and intended education provider. If financial or English evidence appears on the required checklist, include it when lodging. Home Affairs can also request additional evidence.",
+      "Prepare your Confirmation of Enrolment, Genuine Student responses and Overseas Student Health Cover unless exempt. Explain the available funds and their genuine source, and keep remittance records. A lawful bank transfer and proof of financial capacity for the visa are separate matters.",
     ],
     credentials: [
-      "For undergraduate entry, universities take the Bhutan Higher Secondary Education Certificate (class 12). A three-year or four-year Bhutanese bachelor's degree, often from a Royal University of Bhutan college, is assessed for master's entry, with a four-year degree mapping more cleanly.",
-      "Ask each university how it reads your qualification and what grade average your course requires.",
-      "English is the medium of instruction in Bhutan. Universities may waive an English test on that basis, but the student visa has its own English rule, so confirm both.",
+      "For undergraduate entry, compare the BHSEC calculation published by each university. Both examples below use four academic subjects, but the treatment of languages differs. Admission also depends on the chosen course and prerequisites.",
+      "For postgraduate entry, request an assessment of your specific recognised degree, institution, transcripts and relevant prerequisites. A three-year or four-year duration does not by itself guarantee admission.",
+      "Confirm whether prior English-medium study meets the course's English requirements. The student visa English rules are separate, so check both before applying.",
     ],
+    qualificationTable: {
+      columns: ["University", "Published BHSEC example"],
+      rows: [
+        ["University of Canberra", "Best 4 academic subjects, excluding local language: 78% for rank 75, 83% for rank 80, 88% for rank 85."],
+        ["Charles Darwin University", "General undergraduate entry: 65% across the best 4 academic subjects, excluding languages."],
+      ],
+      note: "These are institution-specific examples, not universal Bhutanese entry cutoffs or guaranteed offers. Verify course-specific requirements on the university's official table.",
+    },
     scholarships: {
       intro:
-        "Australia Awards Scholarships run a dedicated Bhutan intake, part of the wider Australia Awards South Asia and Mongolia program, funding full-time postgraduate study in Australia in priority fields for Bhutan such as mining and production, special education, statistics, and tourism and hospitality management. This is separate from the general international scholarships Australian universities offer directly (see the scholarships hub).",
+        "Australia Awards Bhutan supports eligible postgraduate applicants in fields aligned with Bhutan's development priorities. The official site says applications reopen in early 2027. Check the next intake's published eligibility, priority fields, documentation and deadline rather than relying on a previous intake.",
       items: [
         { name: "Australia Awards Scholarships (Bhutan)", href: "https://australiaawardsbhutan.org/" },
       ],
@@ -1106,32 +1116,39 @@ export const ORIGIN_COUNTRIES: Record<string, OriginCountry> = {
     ],
     faq: [
       {
-        q: "What is Bhutan's assessment level for the Australian student visa?",
-        a: "As of January 2026 Bhutan is at Evidence Level 3, the highest, alongside India, Nepal, and Bangladesh. You must supply several months of bank statements, a documented source of funds, and authenticated academic records upfront, and processing is slower. Levels are reviewed, so check when you apply.",
+        q: "What financial and English evidence do Bhutanese applicants need?",
+        a: "Use the current Home Affairs Document Checklist Tool with your passport and provider. Include the listed financial and English evidence when lodging and be ready to supply further documents if requested. Requirements are not determined by nationality alone.",
       },
       {
         q: "How do I move money from Bhutan to pay for study in Australia?",
-        a: "Transfers out of Bhutan for tuition and living costs need Royal Monetary Authority approval. Start the paperwork early, keep it consistent with the funds you show Home Affairs, and budget several weeks for it.",
+        a: "Contact an authorised dealer bank. RMA's 2025 foreign-exchange rules and operational guidelines provide for eligible education remittances through authorised dealers against documentation. Confirm which payments the dealer may process, the invoice and admission evidence, current living allowance limits and whether any particular transaction requires further approval.",
       },
       {
         q: "How much does it cost to study in Australia from Bhutan?",
-        a: "Budget AUD 40,000 to 75,000 for the first year: roughly AUD 30,000 to 50,000 tuition, about AUD 30,000 living costs, the AUD 2,500 visa, health cover, and flights. Regional universities and smaller cities are cheaper.",
+        a: studentVisaBudgetAnswer("BT") + " For example, AUD 35,000 tuition plus AUD 30,000 planned living costs and the ordinary base visa fee totals AUD 67,500 before health cover, travel and setup. Obtain your bank's actual exchange and transfer quote.",
       },
       {
         q: "Is a Bhutanese bachelor's degree accepted in Australia?",
-        a: "It is assessed for master's entry. A four-year degree maps more cleanly than a three-year one, which some universities treat as needing a bridging qualification. Ask the admissions team how it reads your qualification.",
+        a: "Universities assess the specific qualification, awarding institution, grades and course prerequisites for postgraduate entry. Ask the receiving university for a decision rather than relying on degree length alone.",
       },
       {
         q: "Can I get PR in Australia after studying from Bhutan?",
-        a: "It is a common pathway, not automatic. After graduating, most students move to a Temporary Graduate visa (subclass 485), gain skilled work experience, and then apply for a points-tested visa. Your occupation and points decide the outcome.",
+        a: "Not automatically. Eligible graduates may apply for a subclass 485 visa subject to its stream, age, visa and Australian study requirements. Permanent skilled migration has separate occupation, skills assessment and visa criteria.",
       },
     ],
     sources: [
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
-      "https://www.studyaustralia.gov.au/",
+      "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+      STUDENT_VISA_CHARGES_SOURCE,
+      "https://www.canberra.edu.au/future-students/entry-requirements-options/academic-entry-requirements/international-qualifications",
+      "https://www.cdu.edu.au/international/how-apply/entry-requirements",
+      "https://www.rma.org.bt/media/Laws_By_Laws/Foreign%20Exchange%20Rules%20and%20Regulations%202025.pdf",
+      "https://www.rma.org.bt/media/Laws_By_Laws/Foreign%20Exchange%20Operational%20Guidelines%202025..pdf",
       "https://australiaawardsbhutan.org/",
+      "https://australiaawardsbhutan.org/opportunities/",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
     ],
-    lastVerified: "2026-09-13",
+    lastVerified: "2026-12-31",
   },
 
   myanmar: {

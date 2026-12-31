@@ -65,6 +65,7 @@ export default async function OriginCountryPage({
   const hasApplyGuide = Boolean(getApplyGuide(country));
   const isMyanmar = c.code === "MM";
   const isNigeria = c.code === "NG";
+  const hasCourseSpecificBudget = isNigeria || c.code === "MY" || c.code === "BT";
   const nepalExample = c.code === "NP" ? NEPAL_COST_EXAMPLE : null;
   const visaBaseCharge = studentVisaBaseChargeForPassport(c.code);
   const formattedVisaCharge = "A$" + visaBaseCharge.toLocaleString("en-AU");
@@ -72,7 +73,7 @@ export default async function OriginCountryPage({
   // The same A$40,000 to A$80,000 first-year band shown in the fact box, in
   // the reader's own currency and counting unit. Null for a country with no
   // rate on file, in which case the block simply does not render.
-  const localBudget = c.currency && !nepalExample && !isNigeria
+  const localBudget = c.currency && !nepalExample && !hasCourseSpecificBudget
     ? formatLocalRange(40_000, 80_000, c.currency)
     : null;
 
@@ -170,8 +171,8 @@ export default async function OriginCountryPage({
 
       <ProfileSection id="at-a-glance" title="At a glance">
         <FactBox>
-          <Fact label={nepalExample ? "Illustrative first-year subtotal" : "First-year budget"} value={nepalExample ? `${formatAud(nepalExample.subtotalAud)} + extras` : (isMyanmar || isNigeria) ? "Calculate for your course" : "A$40,000 to A$80,000"} />
-          <Fact label={nepalExample ? "Illustrative tuition (year one)" : "Tuition (per year)"} value={nepalExample ? formatAud(nepalExample.tuitionAud) : (isMyanmar || isNigeria) ? "Check university quote" : "A$28,000 to A$55,000"} />
+          <Fact label={nepalExample ? "Illustrative first-year subtotal" : "First-year budget"} value={nepalExample ? `${formatAud(nepalExample.subtotalAud)} + extras` : (isMyanmar || hasCourseSpecificBudget) ? "Calculate for your course" : "A$40,000 to A$80,000"} />
+          <Fact label={nepalExample ? "Illustrative tuition (year one)" : "Tuition (per year)"} value={nepalExample ? formatAud(nepalExample.tuitionAud) : (isMyanmar || hasCourseSpecificBudget) ? "Check university quote" : "A$28,000 to A$55,000"} />
           <Fact label="Living costs (visa minimum)" value="A$29,710 / 12 months" />
           <Fact label="Student visa (500) base charge" value={formattedVisaCharge} />
           <Fact label="Work rights" value="48 hrs / fortnight in session" />
@@ -286,7 +287,7 @@ export default async function OriginCountryPage({
               current lawful payment quote from an authorised bank; do not use a
               generic kyat currency conversion as the amount you can transfer.
             </p>
-          ) : isNigeria ? (
+          ) : hasCourseSpecificBudget ? (
             <p>Start with the international tuition quote for your chosen course and the city where you will be living. The student visa living-cost benchmark is separate from your actual budget. Request a current AUD payment quote from your bank, including foreign-exchange and transfer charges.</p>
           ) : (
             <p>
@@ -466,7 +467,7 @@ export default async function OriginCountryPage({
         </div>
       </ProfileSection>
 
-      <ProfileSection narrow title={(isMyanmar || isNigeria) ? "Fields to explore" : `Popular fields for ${c.demonym} students`}>
+      <ProfileSection narrow title={(isMyanmar || hasCourseSpecificBudget) ? "Fields to explore" : `Popular fields for ${c.demonym} students`}>
         <ul className="flex flex-col gap-1.5">
           {c.popularFields.map((f) => (
             <li key={f} className="flex gap-2 font-body text-base text-ink">

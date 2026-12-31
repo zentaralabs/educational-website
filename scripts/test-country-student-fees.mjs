@@ -110,7 +110,21 @@ for (const [country, c] of Object.entries(ORIGIN_COUNTRIES)) {
   } else {
     assert.equal($("#academic-entry-evidence-heading").length,0);
   }
-  if (country !== "myanmar" && country !== "nigeria") assert.equal(c.lastVerified, "2026-09-13", country);
+  if (!["myanmar", "nigeria", "malaysia", "bhutan"].includes(country)) assert.equal(c.lastVerified, "2026-09-13", country);
+  if (["malaysia", "bhutan"].includes(country)) {
+    assert.equal(c.lastVerified, "2026-12-31");
+    assert.doesNotMatch(text, /Evidence Level [13]|most students move|A\$40,000 to A\$80,000|AUD 40,000 to 75,000/);
+    for (const item of ["Calculate for your course", "Check university quote", "Document Checklist Tool", "Fields to explore"]) assert.ok(text.includes(item), item);
+    assert.ok($('a[href="https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool"]').length);
+    if (country === "malaysia") {
+      for (const item of ["11 points", "16 points", "20 points", "12 points", "CGPA 2.60", "CGPA 3.25", "AUD 67,050", "course availability"]) assert.ok(text.includes(item), item);
+      assert.ok($('a[href="https://www.monash.edu.my/study/transfer/intake/course-availability-and-eligibility"]').length);
+    } else {
+      for (const item of ["65% across", "83% for rank 80", "AUD 67,500", "authorised dealer bank", "early 2027"]) assert.ok(text.includes(item), item);
+      assert.doesNotMatch(text, /transfers out of Bhutan.*need Royal Monetary Authority approval/i);
+      assert.ok($('a[href*="Foreign%20Exchange%20Rules"]').length);
+    }
+  }
   if (country === "nigeria") {
     assert.equal(c.lastVerified, "2026-12-30");
     assert.doesNotMatch(text, /almost always financial evidence|refusal rate above the global average|any Australian university|A\$40,000 to A\$80,000|AUD 40,000 to 75,000|NGN 38\.4 million/i);

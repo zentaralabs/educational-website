@@ -155,20 +155,15 @@ const layouts: Record<string, Partial<Record<ReadingSection, (ReadingRow | null)
   "malaysia": {
     applying: [
       {"prefix": "Apply through the university's international portal or an authorised a", "label": "Application route", "markers": []},
-      {"prefix": "Several Australian universities run campuses or partner programs in Ma", "label": "Local campuses and partner programs", "markers": []},
-      {"prefix": "Most universities run February and July intakes and assess on a rollin", "label": "Intake deadlines", "markers": []},
-    ],
-    pathways: [
-      {"prefix": "A genuine number of Malaysian students start their Australian degree w", "label": null, "markers": ["Monash University, Curtin University", "You can complete"]},
-      {"prefix": "Separately, twinning arrangements at Malaysian colleges let you start ", "label": null, "markers": ["These are a separate"]},
-      null,
+      {"prefix": "Compare direct entry and local pathways.", "label": "Local pathways", "markers": []},
+      {"prefix": "Check the actual intake and closing date for your course.", "label": "Intake and documents", "markers": []},
     ],
   },
   "bhutan": {
     applying: [
       {"prefix": "Apply through the university's international portal or an authorised a", "label": "Application route", "markers": []},
-      {"prefix": "Have certified copies of your class 12 marksheet and any degree transc", "label": "Prepare academic documents", "markers": []},
-      {"prefix": "Plan the foreign-exchange side early. Moving tuition and living funds ", "label": "Foreign exchange and payments", "markers": []},
+      {"prefix": "Have your class 12 marksheet, certificate and any previous tertiary", "label": "Prepare academic documents", "markers": []},
+      {"prefix": "Plan the foreign-exchange side early.", "label": "Foreign exchange and payments", "markers": []},
     ],
   },
   "myanmar": {
@@ -214,9 +209,9 @@ const layouts: Record<string, Partial<Record<ReadingSection, (ReadingRow | null)
   },
   "nigeria": {
     applying: [
-      {"prefix": "Apply through the university's international portal or an authorised a", "label": "Application route", "markers": []},
-      {"prefix": "Have certified copies of your WASSCE or NECO result and degree transcr", "label": "Prepare academic documents", "markers": []},
-      {"prefix": "Most universities run February and July intakes and assess on a rollin", "label": "Intake deadlines", "markers": []},
+      {"prefix": "Check the provider's application instructions for Nigerian applicants.", "label": "Application route", "markers": []},
+      {"prefix": "Prepare your WASSCE or NECO results, transcripts and qualification", "label": "Prepare academic documents", "markers": []},
+      {"prefix": "Confirm the actual international intake and application deadline for", "label": "Course-specific deadlines", "markers": []},
     ],
   },
   "south-korea": {

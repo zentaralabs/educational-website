@@ -12,6 +12,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
 const cache = new Map();
 const fixtures = [
+  { slug: "avondale-university", name: "Avondale University", city: "Cooranbong, NSW", institution_type: "private", minTuition: null },
   { slug: "bond-university", name: "Bond University", city: "Gold Coast, QLD", institution_type: "private", minTuition: 999 },
   { slug: "university-of-notre-dame-australia", name: "University of Notre Dame Australia", city: "Fremantle, WA", institution_type: "private", minTuition: 999 },
   { slug: "other-provider", name: "Other Provider", city: "Sydney, NSW", institution_type: "private", minTuition: null },
@@ -54,8 +55,8 @@ const slug = "private-universities-in-australia-for-international-students";
 const { getCollection } = load("src/lib/collections");
 const { default: Page, generateMetadata } = load("src/app/(site)/best/[slug]/page.tsx");
 const entries = getCollection(slug).build(fixtures);
-assert.deepEqual(entries.map(e => e.slug), ["bond-university", "other-provider", "university-of-notre-dame-australia"]);
-assert.deepEqual(entries.map(e => e.headline), ["Australian University", "Private provider", "Australian University"]);
+assert.deepEqual(entries.map(e => e.slug), ["avondale-university", "bond-university", "other-provider", "university-of-notre-dame-australia"]);
+assert.deepEqual(entries.map(e => e.headline), ["Australian University", "Australian University", "Private provider", "Australian University"]);
 const params = Promise.resolve({ slug });
 const metadata = await generateMetadata({ params });
 assert.equal(metadata.alternates.canonical, "/best/" + slug);
@@ -63,10 +64,13 @@ assert.match(metadata.description, /fee differences, accreditation/);
 const $ = parseHtml(renderToStaticMarkup(await Page({ params })));
 assert.equal($("h1").text().trim(), "Private universities in Australia");
 assert.equal($('a[href="/universities/public-fixture"]').length, 0);
+assert.equal($('a[href="/universities/avondale-university"]').length, 1);
 assert.equal($('a[href="/universities/bond-university"]').length, 1);
 assert.equal($('a[href="/universities/other-provider"]').length, 1);
 assert.equal($('a[href="/universities/university-of-notre-dame-australia"]').length, 1);
 const text = $("main").text();
+assert.match(text, /Examples include Avondale University/);
+assert.match(text, /The five named universities have been checked against TEQSA/);
 assert.match(text, /Some private providers offer Commonwealth supported places/);
 assert.match(text, /Notre Dame is one example/);
 assert.match(text, /international students are not eligible for CSPs or HELP loans/);
@@ -77,7 +81,7 @@ assert.doesNotMatch(text, /None offer Commonwealth Supported Places|receive no g
 for (const source of getCollection(slug).sources) {
   assert.equal($("a").filter((_, el) => $(el).attr("href") === source.href).length, 1, source.href);
 }
-assert.equal(getCollection(slug).sources.length, 7);
+assert.equal(getCollection(slug).sources.length, 8);
 const itemList = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get().find(x => x["@type"] === "ItemList");
 assert.deepEqual(itemList.itemListElement.map(x => x.url), entries.map(e => "/universities/" + e.slug));
 console.log("PASS private universities: actual page render, unchanged canonical, accurate guidance, scoped membership, source links and ItemList.");
