@@ -24,6 +24,7 @@ const editorialRevisions: Record<string, string> = {
   "/compare": "2026-12-27", // #208: saved comparisons and directory
   "/guides": "2026-12-27", // #208: guide discovery links
   "/deadlines": "2026-12-24", // #195: deadline guidance
+  "/best/cheapest-universities-in-sydney-for-international-students": "2027-01-01", // verified 2027 course fees and provider categories
   "/best/cheapest-universities-in-perth-for-international-students": "2026-12-23", // #185
   "/best/private-universities-in-australia-for-international-students": "2026-12-30", // verified fee and provider guidance
   "/universities/university-of-western-australia/deadlines": "2026-12-30", // verified application fee

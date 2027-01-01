@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { ArrowUpRightIcon } from "@/components/site/icons";
+import { SydneyFeeComparison } from "@/components/site/SydneyFeeComparison";
+import { SYDNEY_AFFORDABILITY_SLUG } from "@/lib/sydney-affordability";
 import { UniversityScholarships } from "@/components/site/UniversityScholarships";
 import { listPublishedScholarships } from "@/lib/queries/public-scholarships";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
@@ -116,7 +118,8 @@ export async function generateMetadata({
   if (!c) return {};
   // `metaTitle` exists for the shortlists whose on-page H1 is longer than a
   // SERP title can carry; the rest reuse the H1.
-  const title = composeTitle(c.metaTitle ?? c.title, [`(${SITE_YEAR})`, `${SITE_YEAR}`]);
+  const year = slug === SYDNEY_AFFORDABILITY_SLUG ? 2027 : SITE_YEAR;
+  const title = composeTitle(c.metaTitle ?? c.title, [`(${year})`, `${year}`]);
   return pageMetadata({
     title,
     description: c.metaDescription,
@@ -134,7 +137,8 @@ export default async function CollectionPage({
   const collection = getCollection(slug);
   if (!collection) notFound();
 
-  const universities = await listCollectionUniversities();
+  const isSydney = slug === SYDNEY_AFFORDABILITY_SLUG;
+  const universities = isSydney ? [] : await listCollectionUniversities();
   const entries = collection.build(universities);
   // Scholarship section is enabled per page, only where every listed row has been
   // checked against the university's own page.
@@ -241,7 +245,7 @@ export default async function CollectionPage({
         </>
       )}
 
-      {entries.length === 0 ? (
+      {isSydney ? <SydneyFeeComparison /> : entries.length === 0 ? (
         <p className="mt-8 font-body text-base text-slate">
           Nothing in the dataset currently matches these criteria.
         </p>

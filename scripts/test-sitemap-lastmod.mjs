@@ -86,6 +86,7 @@ expectDate("/universities/university-of-sydney/deadlines", "2026-12-27");
 expectDate("/deadlines/february-2027-intake", "2026-12-26");
 expectDate("/deadlines/july-2027-intake", "2026-12-27");
 expectDate("/compare/monash-university-vs-unsw-sydney", "2026-12-26");
+expectDate("/best/cheapest-universities-in-sydney-for-international-students", "2027-01-01");
 expectDate("/best/cheapest-universities-in-perth-for-international-students", "2026-12-23");
 expectDate("/best/private-universities-in-australia-for-international-students", "2026-12-30");
 expectDate("/universities/university-of-western-australia/deadlines", "2026-12-30");
