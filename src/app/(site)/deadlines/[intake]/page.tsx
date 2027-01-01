@@ -1,3 +1,4 @@
+import { AIB_SLUG, AIB_PROFILE, AIB_ABOUT } from "@/lib/aib-online";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -95,7 +96,7 @@ export default async function IntakeDeadlinePage({
   const hub = getIntakeHub(intake);
   if (!hub) notFound();
 
-  const rows = await listIntakeDeadlines(hub.deadlineTypes);
+  const rows = (await listIntakeDeadlines(hub.deadlineTypes)).filter((row) => row.university?.slug !== AIB_SLUG);
   const groups = groupByUniversity(rows);
 
   const pageUrl = `${SITE_URL}/deadlines/${hub.slug}`;
@@ -168,6 +169,7 @@ export default async function IntakeDeadlinePage({
             Find university deadlines ↓
           </a>
         )}
+        <p className="mt-4 font-body text-sm text-slate">This calendar is for campus-based international applications. <Link href={AIB_PROFILE} className="underline underline-offset-2">Australian Institute of Business</Link> teaches postgraduate courses online and <a href={AIB_ABOUT} className="underline underline-offset-2">cannot enrol Student visa holders</a>; its online starts are not shown here.</p>
         <p className="mt-4 font-utility text-xs text-slate">
           Published and recommended dates are distinguished below; each row shows its verification date and source when available. Guidance around the table last
           reviewed{" "}

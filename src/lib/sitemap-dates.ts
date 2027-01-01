@@ -25,8 +25,11 @@ const editorialRevisions: Record<string, string> = {
   "/guides": "2026-12-27", // #208: guide discovery links
   "/deadlines": "2026-12-24", // #195: deadline guidance
   "/best/cheapest-universities-in-sydney-for-international-students": "2027-01-01", // verified 2027 course fees and provider categories
+  "/best/best-australian-universities-for-business": "2027-01-01", // distinguish AIB online
+  "/best/best-mba-programs-in-australia": "2027-01-01", // exclude AIB from campus fees
+  "/universities/australian-institute-of-business": "2027-01-01", // verified online eligibility
   "/best/cheapest-universities-in-perth-for-international-students": "2026-12-23", // #185
-  "/best/private-universities-in-australia-for-international-students": "2026-12-30", // verified fee and provider guidance
+  "/best/private-universities-in-australia-for-international-students": "2027-01-01", // verified fee and provider guidance
   "/universities/university-of-western-australia/deadlines": "2026-12-30", // verified application fee
   "/universities/flinders-university/deadlines": "2026-12-30", // verified applicant routes and scholarship guidance
   "/visas/victorian-points-calculator": "2026-12-24", // #190

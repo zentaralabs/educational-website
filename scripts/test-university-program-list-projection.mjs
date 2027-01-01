@@ -38,10 +38,12 @@ function moduleUrl(text) {
 try {
   const related = moduleUrl(readFileSync(new URL("../src/features/universities/related-programs.ts", import.meta.url), "utf8"));
   const registration = moduleUrl(readFileSync(new URL("../src/lib/course-registration.ts", import.meta.url), "utf8"));
+  const aib = moduleUrl(readFileSync(new URL("../src/lib/aib-online.ts", import.meta.url), "utf8"));
   const source = readFileSync(new URL("../src/lib/queries/public-programs.ts", import.meta.url), "utf8")
     .replace('import { createPublicClient } from "@/lib/supabase/public";', "const createPublicClient = globalThis.__testListClient;")
     .replace('"@/features/universities/related-programs"', JSON.stringify(related))
-    .replace('"@/lib/course-registration"', JSON.stringify(registration));
+    .replace('"@/lib/course-registration"', JSON.stringify(registration))
+    .replace('"@/lib/aib-online"', JSON.stringify(aib));
   const { getPublishedProgramsForUniversity, toPublicProgramListRow } = await import(moduleUrl(source));
   const rows = await getPublishedProgramsForUniversity("fixture");
   assert.equal(requests.length, 1);

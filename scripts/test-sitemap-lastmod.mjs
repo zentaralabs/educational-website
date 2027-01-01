@@ -16,6 +16,7 @@ const mocks = {
     { slug: "unsw-sydney", updatedAt: null },
     { slug: "university-of-western-australia", updatedAt: "2026-12-26" },
     { slug: "flinders-university", updatedAt: "2026-08-29" },
+    { slug: "australian-institute-of-business", updatedAt: "2026-08-29" },
   ] },
   "@/lib/queries/public-deadlines": { listPublishedDeadlineSitemapDates: async () => {
     if (deadlineFailure) throw Error("fixture upstream failure");
@@ -83,14 +84,16 @@ const expectDate = (path, date) => assert.equal(get(path)?.slice(0,10), date, pa
 expectDate("", "2026-12-26");
 expectDate("/universities/university-of-sydney", "2026-12-27");
 expectDate("/universities/university-of-sydney/deadlines", "2026-12-27");
-expectDate("/deadlines/february-2027-intake", "2026-12-26");
-expectDate("/deadlines/july-2027-intake", "2026-12-27");
+expectDate("/deadlines/february-2027-intake", "2027-01-01");
+expectDate("/deadlines/july-2027-intake", "2027-01-01");
 expectDate("/compare/monash-university-vs-unsw-sydney", "2026-12-26");
 expectDate("/best/cheapest-universities-in-sydney-for-international-students", "2027-01-01");
 expectDate("/best/cheapest-universities-in-perth-for-international-students", "2026-12-23");
-expectDate("/best/private-universities-in-australia-for-international-students", "2026-12-30");
+expectDate("/best/private-universities-in-australia-for-international-students", "2027-01-01");
 expectDate("/universities/university-of-western-australia/deadlines", "2026-12-30");
 expectDate("/universities/flinders-university/deadlines", "2026-12-30");
+expectDate("/universities/australian-institute-of-business", "2027-01-01");
+assert.equal(get("/universities/australian-institute-of-business/deadlines"), undefined);
 expectDate("/guides/dated-record", "2026-12-22");
 assert.equal(get("/guides/undated-record"), "");
 assert.equal(get("/guides/bad-record"), "");
@@ -112,7 +115,7 @@ deadlineFailure = true;
 const failure = await paths(route);
 assert.deepEqual([...failure.rows.keys()], [...rows.keys()], "date query failure must not drop URLs");
 assert.equal(failure.rows.get(host + "/universities/university-of-sydney/deadlines"), "");
-assert.equal(failure.rows.get(host + "/deadlines/february-2027-intake").slice(0,10), "2026-12-25");
+assert.equal(failure.rows.get(host + "/deadlines/february-2027-intake").slice(0,10), "2027-01-01");
 const program = await paths("src/app/sitemap-programs.xml/route.ts");
 assert.equal(program.rows.size, 2);
 assert.equal(program.rows.get(host + "/universities/university-of-sydney/programs/verified-course").slice(0,10), "2026-12-24");

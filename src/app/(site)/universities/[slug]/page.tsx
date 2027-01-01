@@ -1,3 +1,5 @@
+import { AibOnlineGuide } from "@/features/universities/AibOnlineGuide";
+import { AIB_SLUG, AIB_NAME, AIB_ONLINE_NOTICE } from "@/lib/aib-online";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -81,6 +83,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === AIB_SLUG) return pageMetadata({ title: `${AIB_NAME}: Online MBA and postgraduate study`, description: AIB_ONLINE_NOTICE, path: `/universities/${slug}`, type: "website" });
   const university = await getPublishedUniversity(slug);
   if (!university) return {};
 
@@ -122,6 +125,7 @@ export default async function UniversityProfilePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === AIB_SLUG) return <AibOnlineGuide />;
   const university = await getPublishedUniversity(slug);
   if (!university) {
     const newSlug = await getUniversityRedirect(slug);

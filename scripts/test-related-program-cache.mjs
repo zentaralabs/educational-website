@@ -10,6 +10,7 @@ const dataUrl = (text) => "data:text/javascript;base64," + Buffer.from(text).toS
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 const relatedUrl = dataUrl(compile(read("../src/features/universities/related-programs.ts")));
 const registrationUrl = dataUrl(compile(read("../src/lib/course-registration.ts")));
+const aibUrl = dataUrl(compile(read("../src/lib/aib-online.ts")));
 const requests = [];
 const tags = [];
 let rows = [
@@ -39,7 +40,8 @@ try {
   const querySource = read("../src/lib/queries/public-programs.ts")
     .replace('import { createPublicClient } from "@/lib/supabase/public";', "const createPublicClient = globalThis.__relatedTestClient;")
     .replace('"@/features/universities/related-programs"', JSON.stringify(relatedUrl))
-    .replace('"@/lib/course-registration"', JSON.stringify(registrationUrl));
+    .replace('"@/lib/course-registration"', JSON.stringify(registrationUrl))
+    .replace('"@/lib/aib-online"', JSON.stringify(aibUrl));
   const { getRelatedProgramsBySubject: related, getPublishedProgramsForUniversity: universityPrograms } = await import(dataUrl(compile(querySource)));
   const a = await related("nursing", "a", 1, "Bachelor of Nursing", 2);
   const b = await related("nursing", "b", 1, "Bachelor of Nursing", 2);

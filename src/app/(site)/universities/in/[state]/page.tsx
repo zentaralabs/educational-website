@@ -1,3 +1,4 @@
+import { AIB_SLUG } from "@/lib/aib-online";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -66,7 +67,7 @@ export default async function UniversitiesByStatePage({
   const name = withArticle(s.code, s.name);
   const all = await listCollectionUniversities();
   const unis = all
-    .filter((u) => statesFromCity(u.city).includes(s.code))
+    .filter((u) => u.slug !== AIB_SLUG && statesFromCity(u.city).includes(s.code))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const breadcrumbs = [

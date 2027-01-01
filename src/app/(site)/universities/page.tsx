@@ -1,3 +1,4 @@
+import { AIB_SLUG, AIB_PROFILE } from "@/lib/aib-online";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import {
@@ -37,7 +38,7 @@ const RELATED = [
 export default async function UniversitiesIndexPage() {
   const raw = await listCollectionUniversities();
 
-  const universities: DirectoryUniversity[] = raw.map((u) => ({
+  const universities: DirectoryUniversity[] = raw.filter((u) => u.slug !== AIB_SLUG).map((u) => ({
     slug: u.slug,
     name: u.name,
     city: u.city,
@@ -112,6 +113,7 @@ export default async function UniversitiesIndexPage() {
         <p className="mt-2 max-w-3xl font-body text-sm text-slate">Tuition is the lowest listed course fee; English and intake requirements vary by course.</p>
       </header>
 
+      <p className="mt-4 text-sm text-slate">Looking for offshore online postgraduate study? <Link href={AIB_PROFILE} className="underline underline-offset-2">Australian Institute of Business</Link> is online only and is not a Student visa option, so is listed separately.</p>
       <UniversityDirectory universities={universities} />
       <details className="mt-6 rounded-lg border border-line p-4">
         <summary className="cursor-pointer font-semibold text-ink">How to compare university options</summary>

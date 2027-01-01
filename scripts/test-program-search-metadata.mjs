@@ -50,6 +50,7 @@ const route = load("src/app/(site)/universities/[slug]/programs/[programSlug]/pa
   "@/lib/site-config": config,
   "@/lib/page-metadata": metadata,
   "@/lib/course-registration": load("src/lib/course-registration.ts"),
+  "@/lib/aib-online": load("src/lib/aib-online.ts"),
   "@/features/universities/priority-course-search": load("src/features/universities/priority-course-search.ts"),
   "@/lib/queries/public-programs": {
     getPublishedProgramBySlug: async () => current,
@@ -85,6 +86,30 @@ assert.ok(result.title.absolute.includes(providers[7]));
 archived = null;
 assert.deepEqual(await route.generateMetadata({ params }), {});
 assert.deepEqual(await route.generateMetadata({ params: Promise.resolve({slug:"example",programSlug:"00112233-4455-6677-8899-aabbccddeeff"}) }), {});
+
+const aibSlug = "australian-institute-of-business";
+const aibUndergrad = { name: "Bachelor of Business Administration", slug: "bachelor-of-business-administration", university: { name: "Australian Institute of Business", status: "published" }, degree_level: { name: "Undergraduate" }, seo_noindex: false };
+const aibParams = Promise.resolve({ slug: aibSlug, programSlug: aibUndergrad.slug });
+current = aibUndergrad;
+result = await route.generateMetadata({ params: aibParams });
+assert.deepEqual(result.robots, { index: false, follow: true });
+assert.match(result.description, /does not currently list undergraduate courses/);
+assert.doesNotMatch(result.description, /online postgraduate catalogue/);
+assert.ok(result.title.absolute.includes("No longer offered"));
+assert.equal(result.alternates.canonical, `/universities/${aibSlug}/programs/${aibUndergrad.slug}`);
+archived = aibUndergrad; current = null;
+result = await route.generateMetadata({ params: aibParams });
+assert.deepEqual(result.robots, { index: false, follow: true });
+assert.match(result.description, /no longer listed/);
+archived = null;
+current = { ...aibUndergrad, id: "fixture-mba", slug: "master-of-business-administration", name: "Master of Business Administration", degree_level: { name: "Graduate" } };
+result = await route.generateMetadata({ params: Promise.resolve({slug: aibSlug, programSlug: current.slug}) });
+assert.deepEqual(result.robots, { index: true, follow: true });
+assert.match(result.description, /online postgraduate catalogue/);
+current = { ...current, id: "22d4c0ec-3d11-4783-bfd1-26dc30b79279" };
+result = await route.generateMetadata({ params: Promise.resolve({slug: aibSlug, programSlug: current.slug}) });
+assert.deepEqual(result.robots, { index: false, follow: true });
+assert.match(result.description, /Standalone international admission and fees not confirmed/);
 
 const home = load("src/app/(site)/page.tsx", {
   "@/lib/site-config": config,
