@@ -37,6 +37,13 @@ if (process.argv.includes("--serve-fixture")) {
       deadline_type: { name: url.searchParams.get("deadline_type.name")?.includes("Semester 2") ? "Semester 2" : "Semester 1" },
     })) : url.pathname === "/rest/v1/programs" && url.searchParams.get("university.slug") === "eq.australian-institute-of-business" ? [{
       id: "fixture-aib-mba", slug: "master-of-business-administration", name: "Master of Business Administration", has_own_page: true, seo_noindex: false, description: "Fixture: an online postgraduate management course.", curriculum: "Fixture: Leadership and Strategic Management", degree_level: { name: "Graduate" }, source_url: "https://www.aib.edu.au/courses/online-mba/", tuition_international: 99999, cricos_code: "123456A",
+      ...(url.searchParams.get("slug") === "eq.stale-undergraduate-fixture" ? {
+        id: "fixture-aib-undergraduate",
+        slug: "stale-undergraduate-fixture",
+        name: "Stale undergraduate fixture",
+        degree_level: { name: "Undergraduate" },
+        description: "Fixture: historical undergraduate information must not render",
+      } : {}),
       university: { id: "fixture-aib", slug: "australian-institute-of-business", name: "Australian Institute of Business", status: "published", country: { code: "AU", name: "Australia", is_launched: true } },
     }] : [];
     response.writeHead(200, { "content-type": "application/json" });
@@ -76,6 +83,7 @@ for (const path of aibRoutes) {
   const $ = load(await response.text());
   assert.equal($('link[rel="canonical"]').attr("href"), "https://www.wheretoapply.xyz" + path);
   assert.match($("main").text(), /cannot enrol Australian Student visa holders/);
+  if (path.endsWith("/deadlines")) assert.match($('meta[name="robots"]').attr("content"), /noindex/);
   assert.doesNotMatch($("main").text(), /99,999|123456A|Semester 1 and Semester 2|first-year budget|recommended date is/);
   assert.ok($('a[href="https://www.aib.edu.au/about-us/"]').length);
   assert.ok($('a[href="https://www.teqsa.gov.au/provider/australian-institute-business-pty-ltd"]').length);
@@ -83,6 +91,16 @@ for (const path of aibRoutes) {
   if (path.includes("/programs/")) assert.match($("main").text(), /Fixture: Leadership and Strategic Management/);
   console.log(path + ": online-only eligibility and canonical server-rendered");
 }
+const stalePath = "/universities/australian-institute-of-business/programs/stale-undergraduate-fixture";
+const staleResponse = await fetch(base + stalePath, { redirect: "manual" });
+assert.equal(staleResponse.status, 200);
+const stale = load(await staleResponse.text());
+assert.equal(stale('link[rel="canonical"]').attr("href"), "https://www.wheretoapply.xyz" + stalePath);
+assert.match(stale('meta[name="robots"]').attr("content"), /noindex/);
+assert.match(stale("main").text(), /Historical course listing/);
+assert.match(stale("main").text(), /does not currently list undergraduate courses/);
+assert.doesNotMatch(stale("main").text(), /historical undergraduate information must not render|99,999|123456A|Online postgraduate catalogue/);
+console.log(stalePath + ": stale undergraduate identity preserved without indexing, fees or admissions claims");
 const browser = await chromium.launch({
   headless: true,
   ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {}),

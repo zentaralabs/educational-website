@@ -1,3 +1,4 @@
+import { isAibUndergraduate } from "@/lib/aib-online";
 import { standaloneUnconfirmed } from "@/lib/course-registration";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isComparableCourseTitle, relatedTitlePrefix } from "@/features/universities/related-programs";
@@ -386,6 +387,7 @@ export type SitemapProgramRow = {
   // Sitemap <lastmod> should describe the same fact those two already do.
   last_verified_at: string | null;
   university: { slug: string; status: string } | null;
+  degree_level?: { name: string } | null;
 };
 
 /**
@@ -405,7 +407,7 @@ export async function listPublishedProgramsForSitemap(): Promise<SitemapProgramR
     const { data, error } = await supabase
       .from("programs")
       .select(
-        "slug, last_verified_at, university:universities!inner(slug, status, country:countries!inner(is_launched))",
+        "slug, last_verified_at, degree_level:degree_levels(name), university:universities!inner(slug, status, country:countries!inner(is_launched))",
       )
       .eq("status", "published")
       .eq("content_indexable", true)
@@ -430,7 +432,7 @@ export async function listPublishedProgramsForSitemap(): Promise<SitemapProgramR
       console.error("[sitemap] program page fetch failed at offset", from, error);
       break;
     }
-    rows.push(...((data ?? []) as unknown as SitemapProgramRow[]));
+    rows.push(...((data ?? []) as unknown as SitemapProgramRow[]).filter(p => !isAibUndergraduate(p.university?.slug, p.degree_level?.name)));
     if (!data || data.length < pageSize) break;
   }
 

@@ -16,6 +16,7 @@ const mocks = {
     { slug: "unsw-sydney", updatedAt: null },
     { slug: "university-of-western-australia", updatedAt: "2026-12-26" },
     { slug: "flinders-university", updatedAt: "2026-08-29" },
+    { slug: "australian-institute-of-business", updatedAt: "2026-08-29" },
   ] },
   "@/lib/queries/public-deadlines": { listPublishedDeadlineSitemapDates: async () => {
     if (deadlineFailure) throw Error("fixture upstream failure");
@@ -91,6 +92,8 @@ expectDate("/best/cheapest-universities-in-perth-for-international-students", "2
 expectDate("/best/private-universities-in-australia-for-international-students", "2027-01-01");
 expectDate("/universities/university-of-western-australia/deadlines", "2026-12-30");
 expectDate("/universities/flinders-university/deadlines", "2026-12-30");
+expectDate("/universities/australian-institute-of-business", "2027-01-01");
+assert.equal(get("/universities/australian-institute-of-business/deadlines"), undefined);
 expectDate("/guides/dated-record", "2026-12-22");
 assert.equal(get("/guides/undated-record"), "");
 assert.equal(get("/guides/bad-record"), "");

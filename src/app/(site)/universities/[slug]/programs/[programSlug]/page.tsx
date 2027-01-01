@@ -1,5 +1,5 @@
 import { AibOnlineNotice } from "@/features/universities/AibOnlineGuide";
-import { AIB_ABOUT, AIB_SLUG, AIB_PROFILE, AIB_ONLINE_NOTICE, AIB_NAME, AIB_ENTRY, AIB_FEES, AIB_APPLY, AIB_REGISTER } from "@/lib/aib-online";
+import { AIB_ABOUT, AIB_SLUG, AIB_PROFILE, AIB_ONLINE_NOTICE, AIB_NAME, AIB_ENTRY, AIB_FEES, AIB_APPLY, AIB_REGISTER, isAibUndergraduate } from "@/lib/aib-online";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -100,14 +100,17 @@ export async function generateMetadata({
     return {};
   }
 
-  if (slug === AIB_SLUG) return pageMetadata({
-    title: composeProgramTitle(program.name, AIB_NAME, { year: SITE_YEAR }),
-    description: `${program.name}: online postgraduate catalogue. ${AIB_ONLINE_NOTICE}`,
-    path: `${AIB_PROFILE}/programs/${program.slug}`, type: "website",
-    robots: { index: isProgramIndexable(program), follow: true },
-  });
-  const internationalUnverified = needsInternationalConfirmation(program.university!.country?.code, program.tuition_international, program.cricos_code);
   const standalone = standaloneUnconfirmed(program.id);
+  if (slug === AIB_SLUG && !standalone) {
+    const undergraduate = isAibUndergraduate(slug, program.degree_level?.name);
+    return pageMetadata({
+      title: composeProgramTitle(program.name, AIB_NAME, { year: SITE_YEAR, archived: undergraduate }),
+      description: undergraduate ? `${program.name}: AIB does not currently list undergraduate courses. ${AIB_ONLINE_NOTICE}` : `${program.name}: online postgraduate catalogue. ${AIB_ONLINE_NOTICE}`,
+      path: `${AIB_PROFILE}/programs/${program.slug}`, type: "website",
+      robots: { index: !undergraduate && isProgramIndexable(program), follow: true },
+    });
+  }
+  const internationalUnverified = needsInternationalConfirmation(program.university!.country?.code, program.tuition_international, program.cricos_code);
   const priorityCourseSearch = !standalone && !internationalUnverified
     ? getPriorityCourseSearchDetails(slug, program, SITE_YEAR)
     : null;
@@ -128,7 +131,7 @@ export async function generateMetadata({
     // `isProgramIndexable`). The short templated long-tail cards stay
     // noindex, still live for users and internal links, pending a later
     // verification wave. See PROJECT_STATUS "Description pass".
-    robots: { index: isProgramIndexable(program), follow: true },
+    robots: { index: !standalone && isProgramIndexable(program), follow: true },
   });
 }
 
@@ -202,6 +205,17 @@ export default async function ProgramDetailPage({
   if (slug === AIB_SLUG) {
     const breadcrumbs = [{ label: "Home", href: "/" }, { label: AIB_NAME, href: AIB_PROFILE }, { label: program.name }];
     const officialCourse = program.source_url?.startsWith("https://www.aib.edu.au/") ? program.source_url : AIB_ABOUT;
+    if (isAibUndergraduate(slug, program.degree_level?.name)) return (
+      <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16">
+        <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+        <Breadcrumbs items={breadcrumbs} />
+        <p className="page-eyebrow">Historical course listing</p>
+        <h1 className="page-title">{program.name}</h1>
+        <p className="mt-4 font-body text-base text-ink">AIB does not currently list undergraduate courses. Do not use this historical catalogue record for admission, course fee or visa planning. Check <a className="underline" href={AIB_REGISTER}>TEQSA course records</a> and <a className="underline" href={AIB_ABOUT}>AIB’s current courses</a>.</p>
+        <AibOnlineNotice />
+        <Link className="mt-8 inline-block text-status-open underline" href={AIB_PROFILE}>Explore AIB postgraduate catalogue</Link>
+      </main>
+    );
     return (
       <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16">
         <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
@@ -213,14 +227,14 @@ export default async function ProgramDetailPage({
           <h2 className="font-display text-xl font-semibold">Course and entry information</h2>
           <p>Confirm that this exact award is accepting applications, its current tuition, study load, prerequisites and start dates with AIB. It is not an Australian campus-based course or a basis for a Student visa. No campus budget or unverified fee is shown.</p>
           <p>For MBA pathways, check relevant work experience alongside academic and English-language requirements. Do not assume that a prior degree alone qualifies you.</p>
-          {program.degree_level?.name !== "Undergraduate" && program.description?.trim() && (
+          {program.description?.trim() && (
             <section className="space-y-2">
               <h3 className="font-display text-lg font-semibold">About this online course</h3>
               <p className="whitespace-pre-line">{program.description}</p>
               <p className="text-sm text-slate">Catalogue description: verify current details on the linked provider website.</p>
             </section>
           )}
-          {program.degree_level?.name !== "Undergraduate" && program.curriculum?.trim() && (
+          {program.curriculum?.trim() && (
             <section className="space-y-2">
               <h3 className="font-display text-lg font-semibold">Course structure</h3>
               <p className="whitespace-pre-line">{program.curriculum}</p>

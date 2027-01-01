@@ -21,6 +21,15 @@ const fakeFetch = async (input, init) => {
   const url = new URL(input);
   requests.push({ url, next: init.next });
   const row = { id: "course-1", slug: "fixture-course", name: "Bachelor of Science", has_own_page: true, university: { slug: "fixture-uni", name: "Fixture Uni", status: "published" }, degree_level: { name: "Undergraduate" }, tuition_international: 42000 };
+  if (url.searchParams.get("content_indexable") === "eq.true") {
+    const aib = { slug: "australian-institute-of-business", status: "published" };
+    const sitemapRows = [
+      row,
+      { ...row, slug: "aib-stale-undergraduate", university: aib },
+      { ...row, slug: "aib-online-mba", university: aib, degree_level: { name: "Graduate" } },
+    ];
+    return new Response(JSON.stringify(sitemapRows), { headers: { "Content-Type": "application/json" } });
+  }
   return new Response(JSON.stringify(url.pathname.endsWith("/program_occupations") ? [] : [row]), { headers: { "Content-Type": "application/json" } });
 };
 const client = compile("src/lib/supabase/public.ts", {
@@ -32,6 +41,7 @@ const client = compile("src/lib/supabase/public.ts", {
 const queries = compile("src/lib/queries/public-programs.ts", {
   "@/lib/supabase/public": client,
   "@/lib/course-registration": compile("src/lib/course-registration.ts"),
+  "@/lib/aib-online": compile("src/lib/aib-online.ts"),
   "@/features/universities/related-programs": compile("src/features/universities/related-programs.ts"),
 });
 const ttl = queries.PROGRAM_DETAIL_REVALIDATE_SECONDS;
@@ -60,6 +70,9 @@ await client.createPublicClient(["unrelated:fixture"]).from("universities").sele
 assert.equal(requests[6].next.revalidate, 3600);
 assert.deepEqual(requests[6].next.tags, ["unrelated:fixture"]);
 
+const sitemapRows = await queries.listPublishedProgramsForSitemap();
+assert.deepEqual(sitemapRows.map(row => row.slug), ["fixture-course", "aib-online-mba"]);
+assert.match(requests[7].url.searchParams.get("select"), /degree_level:degree_levels\(name\)/);
 const invalidations = [];
 const admin = compile("src/app/admin/universities/[id]/actions.ts", {
   "next/cache": { revalidateTag: (tag) => invalidations.push(tag), revalidatePath: (path) => invalidations.push(path) },
