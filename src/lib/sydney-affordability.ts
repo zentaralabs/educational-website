@@ -1,0 +1,67 @@
+// Official 2027 international fees checked 1 January 2027.
+// Only like-for-like three-year undergraduate business/commerce degrees
+// with a published annual or first-year rate are compared.
+export const SYDNEY_AFFORDABILITY_SLUG = "cheapest-universities-in-sydney-for-international-students";
+
+export const SYDNEY_BUSINESS_FEES = [
+  {
+    slug: "southern-cross-university",
+    name: "Southern Cross University",
+    course: "Bachelor of Business Administration",
+    campus: "Sydney",
+    amount: 27000,
+    basis: "Annual, 8 units",
+    cricos: "121417B",
+    feeSource: "https://www.scu.edu.au/study/courses/bachelor-of-business-administration-3001145/2027/",
+    courseSource: "https://www.scu.edu.au/study/courses/bachelor-of-business-administration-3001145/2027/",
+    register: "https://www.teqsa.gov.au/provider/southern-cross-university",
+  },
+  {
+    slug: "australian-catholic-university",
+    name: "Australian Catholic University",
+    course: "Bachelor of Business",
+    campus: "North Sydney",
+    amount: 36016,
+    basis: "Indicative first year",
+    cricos: "084344C",
+    feeSource: "https://www.acu.edu.au/course/bachelor-of-business?type=International",
+    courseSource: "https://www.acu.edu.au/course/bachelor-of-business?type=International",
+    register: "https://www.teqsa.gov.au/provider/australian-catholic-university-limited",
+  },
+  {
+    slug: "western-sydney-university",
+    name: "Western Sydney University",
+    course: "Bachelor of Business",
+    campus: "Bankstown City, Campbelltown, Parramatta City",
+    amount: 37661,
+    basis: "Annual, 80 credit points",
+    cricos: "089205G",
+    feeSource: "https://www.westernsydney.edu.au/content/dam/digital/pdf/international/ug-intl-fees-2027.pdf",
+    courseSource: "https://www.westernsydney.edu.au/content/dam/digital/pdf/international/ug-intl-fees-2027.pdf",
+    register: "https://www.teqsa.gov.au/provider/western-sydney-university-formerly-university-western-sydney",
+  },
+  {
+    slug: "macquarie-university",
+    name: "Macquarie University",
+    course: "Bachelor of Commerce",
+    campus: "Wallumattagal, Macquarie Park",
+    amount: 46900,
+    basis: "Indicative annual fee",
+    cricos: "048246D",
+    feeSource: "https://www.mq.edu.au/__data/assets/pdf_file/0003/1366203/2027-Onshore-International-Student-Guide.pdf#page=19",
+    courseSource: "https://www.mq.edu.au/study/find-a-course/courses/bachelor-of-commerce/",
+    register: "https://www.teqsa.gov.au/provider/macquarie-university",
+  },
+  {
+    slug: "university-of-sydney",
+    name: "University of Sydney",
+    course: "Bachelor of Commerce",
+    campus: "Camperdown/Darlington",
+    amount: 59100,
+    basis: "Indicative year-one fee",
+    cricos: "012849G",
+    feeSource: "https://www.sydney.edu.au/dam/corporate/documents/study/how-to-apply/international-admission-guide.pdf",
+    courseSource: "https://www.sydney.edu.au/courses/courses/uc/bachelor-of-commerce0.html",
+    register: "https://www.teqsa.gov.au/provider/university-sydney",
+  },
+] as const;

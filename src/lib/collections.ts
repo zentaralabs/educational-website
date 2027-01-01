@@ -3,6 +3,7 @@ import type { CollectionUniversity } from "@/lib/queries/public-collections";
 import { formatCurrency } from "@/lib/format";
 import { RMIT_SLUG } from "@/lib/faq";
 import { SUBJECT_BEST_PAGES, SUBJECT_CONTENT } from "@/lib/subjects";
+import { SYDNEY_AFFORDABILITY_SLUG, SYDNEY_BUSINESS_FEES } from "@/lib/sydney-affordability";
 
 export type CollectionEntry = {
   slug: string;
@@ -131,7 +132,7 @@ const LEAD: Record<string, string> = {
   "best-australian-universities-for-engineering":
     "For engineering, the signal that matters most is Engineers Australia accreditation, which every program here holds and which underpins both registration and the skilled-migration skills assessment. Beyond that, strength is specialised: a university can lead in mining or civil and be ordinary in software. Fees are among the higher ones, commonly in the AUD 40,000s.",
   "cheapest-universities-in-sydney-for-international-students":
-    "Sydney is the most expensive place to study in Australia, and rent is almost the entire reason. Tuition at a western-Sydney university can be less than half what a Group of Eight charges, so the institution you pick moves your budget far more than the suburb does. Metropolitan Sydney does not count as a regional area for migration points.",
+    "Start with the same degree level and subject, not the lowest number advertised anywhere at a university. For 2027, five verified three-year undergraduate business and commerce examples in greater Sydney range from A$27,000 to A$59,100 in first-year or annual international tuition before scholarships. This is a comparison of selected courses, not a ranking of every Sydney university or course.",
   "cheapest-universities-in-melbourne-for-international-students":
     "Melbourne runs a close second to Sydney on cost, with the same pattern: rent is the swing factor and tuition varies widely by university. The city has more universities within commuting distance than anywhere else in the country, which widens the cheaper end of this list. Like Sydney, metropolitan Melbourne is not a regional area for skilled migration.",
   "cheapest-universities-in-perth-for-international-students":
@@ -945,40 +946,18 @@ const CITY_EXTRA: Record<
   }
 > = {
   "cheapest-universities-in-sydney-for-international-students": {
-    sectionsBeforeList: [
-      {
-        heading: "Rent, not tuition, is what actually blows the budget here",
-        body: [
-          "Sydney's rental vacancy rate is consistently among the tightest of any Australian capital, and most universities only guarantee first-year on-campus or partner accommodation to a limited number of students who apply early, not to everyone who wants it. If you're not offered a place, budget for weeks of share-house hunting on arrival, competing against other students and the general rental market, and treat a temporary short-stay booking for your first few weeks as a real line item, not an afterthought.",
-          "Because rent varies so much by suburb, the cheapest-on-paper university isn't automatically the cheapest to actually live near. A pricier university with a campus in a suburb where students can realistically find affordable share housing can beat a cheaper university whose only nearby suburbs are already expensive.",
-        ],
-      },
-    ],
-    sectionsAfterList: [
-      {
-        heading: "Getting around without inflating your budget",
-        body: [
-          "A weekly Opal transport cap keeps unlimited bus, train, ferry, and light rail travel to a set fee once you've tapped on and off enough times in a week, which matters more in Sydney than most cities because campuses and share-house-friendly suburbs are rarely in the same postcode. Budget for the cap as a recurring cost, not an occasional top-up, especially if your course is at a CBD or harbourside campus and you're renting further out to save on rent.",
-          "Student visa holders can work up to 48 hours a fortnight during term and unlimited hours during scheduled breaks, which is worth planning around before you pick the cheapest-on-paper university: a campus poorly served by public transport can cost you more in commute time (and therefore lost work hours) than a slightly pricier one near where you'll actually live.",
-        ],
-      },
-    ],
     faq: [
       {
-        q: "Is it possible to find affordable student housing in Sydney?",
-        a: "Yes, but it takes real search effort and usually means share housing further from the CBD rather than a purpose-built student residence near campus. Applying for university-partnered accommodation as early as your offer allows, and having a short-stay booking as a fallback for your first weeks, both matter more in Sydney than in a less competitive rental market.",
+        q: "Which Sydney university has the lowest 2027 business tuition in this comparison?",
+        a: "Southern Cross University has the lowest verified annual fee among these five examples: A$27,000 for the Bachelor of Business Administration at its Sydney location. Other Sydney universities or degrees may have different prices.",
       },
       {
-        q: "Which Sydney university is genuinely the cheapest for international students?",
-        a: "It changes as fees are reviewed, so check the ranked list above for the current figures rather than a fixed answer. As a pattern, western-Sydney universities are consistently cheaper on tuition than the Group of Eight campuses closer to the CBD and harbour.",
+        q: "Does the cheapest tuition mean the lowest total cost?",
+        a: "No. Compare the same degree length, what your scholarship actually covers, annual fee increases, accommodation, transport, health cover and other costs. The cheapest course in one subject may not be cheapest in another.",
       },
       {
-        q: "Does metropolitan Sydney count as regional for skilled migration?",
-        a: "No. Unlike Perth, Adelaide, and Canberra, metropolitan Sydney is not classified as a regional area under the Department of Home Affairs' boundaries, so studying here doesn't add the regional points or open the 491 nomination pathway those cities carry.",
-      },
-      {
-        q: "What should I budget for setup costs when I first arrive in Sydney?",
-        a: "Beyond the first weeks of temporary accommodation, budget for a rental bond (commonly four weeks' rent), basic furniture and kitchenware if your share house is unfurnished, a local phone plan, and initial transport top-ups before your first pay cheque or scholarship instalment lands. This is on top of, not instead of, the general setup allowance already built into the budget figures above.",
+        q: "Is a private higher education provider the same as a university?",
+        a: "No. TEQSA lists Australian universities separately from university colleges and institutes of higher education. Some private universities are registered as Australian universities, while some private institutes award degrees without being universities. Check TEQSA and CRICOS before paying.",
       },
     ],
   },
@@ -1197,18 +1176,23 @@ function cityCollection(opts: {
   const { city, match, slug } = opts;
   const extra = CITY_EXTRA[slug];
   const isPerth = slug === "cheapest-universities-in-perth-for-international-students";
+  const isSydney = slug === SYDNEY_AFFORDABILITY_SLUG;
   return {
     slug,
     title: `The cheapest universities in ${city} for international students`,
     metaTitle: `Cheapest Universities in ${city}`,
     shortTitle: `Cheapest in ${city}`,
     category: "city",
-    metaDescription: isPerth
+    metaDescription: isSydney
+      ? "Compare five verified 2027 Sydney business and commerce degrees for international students, annual tuition, campus, scholarships, living costs and official fee sources."
+      : isPerth
       ? "Compare published 2027 Perth university tuition, scholarships and first-year costs for international students. See real business degree examples and separate TAFE pathways."
       : `Universities in ${city} ranked by estimated first-year budget for international students: tuition plus ${city} living costs. Not ranked by prestige.`,
     intro: [
       ...(LEAD[slug] ? [LEAD[slug]] : []),
-      ...(isPerth
+      ...(isSydney
+        ? ["Check the exact course and campus below. All five are registered Australian universities, with fees checked against their official 2027 international schedules on 1 January 2027."]
+        : isPerth
         ? ["Below, we separate published 2027 business and commerce fee examples from the broader university-wide shortlist. The latter uses the lowest tuition in our dataset and is a starting point, not a current course quote."]
         : [
             `${city} has universities across the full price range, and where you study inside the city matters less for cost than which institution and course you pick. This list ranks the ${city} universities by estimated first-year budget, cheapest first.`,
@@ -1218,11 +1202,24 @@ function cityCollection(opts: {
     sectionsBeforeList: extra?.sectionsBeforeList,
     sectionsAfterList: extra?.sectionsAfterList,
     faq: extra?.faq,
-    methodology: isPerth
+    methodology: isSydney
+      ? "Five examples of three-year business or commerce bachelor degrees at Australian universities with a Sydney-area location, ordered by published 2027 annual or first-year international tuition. Fees are undiscounted and indicative; no historical dataset minima, unverified estimates, domestic fees or non-university providers are ranked. Compare the written offer and its fee conditions before accepting."
+      : isPerth
       ? "The 2027 examples use official international fee schedules for business or commerce. The broader shortlist includes the five represented Perth universities, ordered by the lowest recorded university or program tuition plus our living-cost estimate and roughly A$4,000 for setup. Those older dataset figures are indicative and may refer to different courses or years; they are not a visa financial-capacity calculation. TAFE is discussed separately."
       : `We took every published university with a campus in ${city}, used its lowest international tuition (university-wide or its cheapest program), added the ${city} living-cost estimate and about AUD 4,000 in setup costs, and sorted low to high.`,
-    build: (unis) =>
-      unis
+    relatedGuide: isSydney ? {
+      href: "/guides/cheapest-australian-university-tuition-vs-total-cost",
+      label: "Compare tuition against total degree cost",
+    } : undefined,
+    build: (unis) => isSydney
+      ? SYDNEY_BUSINESS_FEES.map((row) => ({
+          slug: row.slug,
+          name: row.name,
+          city: row.campus,
+          headline: `${formatCurrency(row.amount, "AUD")} per year`,
+          note: `${row.course}. ${row.basis}.`,
+        }))
+      : unis
         .filter((u) => u.city != null && match.test(u.city) && u.firstYearBudget != null &&
           (!isPerth || ["edith-cowan-university", "murdoch-university", "university-of-notre-dame-australia", "curtin-university", "university-of-western-australia"].includes(u.slug)))
         .sort((a, b) => (a.firstYearBudget ?? 0) - (b.firstYearBudget ?? 0))
