@@ -105,6 +105,7 @@ const FEBRUARY_2027: IntakeHub = {
     },
   ],
   whatChanged: [
+    { date: "1 January 2027", note: "Excluded online-only Australian Institute of Business from campus intakes after checking its Student visa eligibility with the provider." },
     {
       date: "25 December 2026",
       note: "Updated the application timeline: arrange OSHC and required evidence before lodging, distinguish processing priority from approval, and check course-specific dates before relying on the table.",
@@ -157,7 +158,7 @@ const FEBRUARY_2027: IntakeHub = {
     "https://study.anu.edu.au/apply/international-applications",
   ],
   publishedAt: "2026-09-03",
-  lastVerified: "2026-12-25",
+  lastVerified: "2027-01-01",
 };
 
 const JULY_2027: IntakeHub = {
@@ -216,6 +217,7 @@ const JULY_2027: IntakeHub = {
     },
   ],
   whatChanged: [
+    { date: "1 January 2027", note: "Excluded online-only Australian Institute of Business from campus intakes after checking its Student visa eligibility with the provider." },
     {
       date: "25 December 2026",
       note: "Updated the application timeline: arrange OSHC and required evidence before lodging, distinguish processing priority from approval, and check course-specific dates before relying on the table.",
@@ -260,7 +262,7 @@ const JULY_2027: IntakeHub = {
     "https://study.anu.edu.au/apply/international-applications",
   ],
   publishedAt: "2026-09-03",
-  lastVerified: "2026-12-25",
+  lastVerified: "2027-01-01",
 };
 
 export const INTAKE_HUBS: IntakeHub[] = [FEBRUARY_2027, JULY_2027];

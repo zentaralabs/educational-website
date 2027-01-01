@@ -23,6 +23,10 @@ if (process.argv.includes("--serve-fixture")) {
       deadline_type: { name: "Semester 1" },
     }));
   }).flat();
+  // Stale online-only data must never become a Student visa intake row.
+  rows.push(...["Undergraduate", "Graduate"].map((name, i) => ({
+    ...rows[0], id: "stale-aib-" + i, university: { name: "Australian Institute of Business", slug: "australian-institute-of-business", country: { is_launched: true } }, degree_level: { name },
+  })));
   createServer((request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -31,7 +35,10 @@ if (process.argv.includes("--serve-fixture")) {
     const result = url.pathname === "/rest/v1/deadlines" ? rows.map(row => ({
       ...row,
       deadline_type: { name: url.searchParams.get("deadline_type.name")?.includes("Semester 2") ? "Semester 2" : "Semester 1" },
-    })) : [];
+    })) : url.pathname === "/rest/v1/programs" && url.searchParams.get("university.slug") === "eq.australian-institute-of-business" ? [{
+      id: "fixture-aib-mba", slug: "master-of-business-administration", name: "Master of Business Administration", has_own_page: true, seo_noindex: false, description: "Fixture: an online postgraduate management course.", curriculum: "Fixture: Leadership and Strategic Management", degree_level: { name: "Graduate" }, source_url: "https://www.aib.edu.au/courses/online-mba/", tuition_international: 99999, cricos_code: "123456A",
+      university: { id: "fixture-aib", slug: "australian-institute-of-business", name: "Australian Institute of Business", status: "published", country: { code: "AU", name: "Australia", is_launched: true } },
+    }] : [];
     response.writeHead(200, { "content-type": "application/json" });
     response.end(request.method === "HEAD" ? undefined : JSON.stringify(result));
   }).listen(34329, "127.0.0.1");
@@ -48,6 +55,8 @@ for (const path of paths) {
   assert.equal($('link[rel="canonical"]').attr("href"), "https://www.wheretoapply.xyz" + path);
   assert.equal($("#intake-deadlines tbody[data-university]").length, 36);
   assert.equal($("#intake-deadlines tbody tr").length, 108);
+  assert.doesNotMatch($("#intake-deadlines tbody").text(), /Australian Institute of Business/);
+  assert.match($("main").text(), /cannot enrol Student visa holders/);
   assert.equal($("#intake-deadlines tbody a[href*='fixture']").length, 144);
   assert.equal($('a[href="#intake-deadlines"]').length, 1);
   assert.equal($("#intake-deadlines table caption").length, 1);
@@ -56,6 +65,24 @@ for (const path of paths) {
   console.log(path + ": 36 groups, 108 rows, 144 links (36 detail + 108 source), metadata and jump retained in SSR");
 }
 
+const aibRoutes = [
+  "/universities/australian-institute-of-business",
+  "/universities/australian-institute-of-business/deadlines",
+  "/universities/australian-institute-of-business/programs/master-of-business-administration",
+];
+for (const path of aibRoutes) {
+  const response = await fetch(base + path, { redirect: "manual" });
+  assert.equal(response.status, 200, path);
+  const $ = load(await response.text());
+  assert.equal($('link[rel="canonical"]').attr("href"), "https://www.wheretoapply.xyz" + path);
+  assert.match($("main").text(), /cannot enrol Australian Student visa holders/);
+  assert.doesNotMatch($("main").text(), /99,999|123456A|Semester 1 and Semester 2|first-year budget|recommended date is/);
+  assert.ok($('a[href="https://www.aib.edu.au/about-us/"]').length);
+  assert.ok($('a[href="https://www.teqsa.gov.au/provider/australian-institute-business-pty-ltd"]').length);
+  assert.ok($('a[href="https://www.aib.edu.au/study-with-us/how-to-apply/"]').length);
+  if (path.includes("/programs/")) assert.match($("main").text(), /Fixture: Leadership and Strategic Management/);
+  console.log(path + ": online-only eligibility and canonical server-rendered");
+}
 const browser = await chromium.launch({
   headless: true,
   ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {}),
@@ -94,6 +121,15 @@ try {
       await p.setViewportSize({ width: 390, height: 844 });
       console.log(path + ": " + (javaScriptEnabled ? "live filtering, group integrity, empty/reset" : "no-JavaScript fallback") + ", mobile and desktop passed");
     }
+    for (const path of aibRoutes) {
+      await p.goto(base + path, { waitUntil: "networkidle" });
+      assert.ok(await p.locator("main").getByText("Online only, not a Student visa option.").isVisible());
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+      await p.setViewportSize({ width: 1280, height: 900 });
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+      await p.setViewportSize({ width: 390, height: 844 });
+    }
+    console.log("AIB profile/deadline/course: desktop/mobile, with JS " + javaScriptEnabled);
     await context.close();
   }
 } finally {

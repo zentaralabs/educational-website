@@ -1,3 +1,5 @@
+import { AibOnlineGuide } from "@/features/universities/AibOnlineGuide";
+import { AIB_SLUG, AIB_NAME, AIB_ONLINE_NOTICE } from "@/lib/aib-online";
 import Link from "next/link";
 import { SydneyDeadlinesGuide } from "@/features/universities/SydneyDeadlinesGuide";
 import { isUwa2027DeadlinePage, UWA_2027_FAQ, UWA_2027_ITEM_LIST, UWA_DEADLINE_COHORTS, UWA_DEADLINE_CAUTION, UWA_DEADLINE_DESCRIPTION, UWA_DEADLINE_SOURCE, UWA_DEADLINE_VERIFIED, formatUwaCohortDate } from "@/features/universities/targeted-application-guidance";
@@ -244,6 +246,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === AIB_SLUG) return pageMetadata({ title: `${AIB_NAME}: Online applications`, description: AIB_ONLINE_NOTICE, path: `/universities/${slug}/deadlines`, type: "article", robots: { index: false, follow: true } });
   const data = await load(slug);
   if (!data) return {};
   const { university } = data;
@@ -277,6 +280,7 @@ export default async function UniversityDeadlinesPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === AIB_SLUG) return <AibOnlineGuide deadlines />;
   const data = await load(slug);
   if (!data) notFound();
   const { university, deadlines, programs, scholarships } = data;

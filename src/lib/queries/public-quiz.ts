@@ -1,3 +1,4 @@
+import { AIB_SLUG } from "@/lib/aib-online";
 import { createPublicClient } from "@/lib/supabase/public";
 import { listCollectionUniversities } from "@/lib/queries/public-collections";
 import { listPublishedSubjects } from "@/lib/queries/public-subjects";
@@ -116,6 +117,7 @@ export async function getQuizMatches(filters: QuizFilters): Promise<QuizMatch[]>
 
   const matches: QuizMatch[] = universities
     .filter((u) => {
+      if (u.slug === AIB_SLUG) return false;
       if (subjectSlugs && !subjectSlugs.has(u.slug)) return false;
       if (degreeSlugs && !degreeSlugs.has(u.slug)) return false;
       if (filters.institutionType && u.institution_type !== filters.institutionType)

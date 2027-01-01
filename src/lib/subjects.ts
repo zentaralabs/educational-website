@@ -185,7 +185,7 @@ export const SUBJECT_CONTENT: Record<string, SubjectContent> = {
       { slug: "bond-university", why: "Small classes and an accelerated calendar; MBA in about a year." },
       { slug: "queensland-university-of-technology", why: "Practical business degrees with real-world projects, in lower-cost Brisbane." },
       { slug: "university-of-technology-sydney", why: "AACSB and EQUIS accredited business school with a flexible, industry-facing MBA." },
-      { slug: "australian-institute-of-business", why: "The lowest-cost MBA on this list, TEQSA-registered rather than university-accredited; a genuine budget option, not a prestige pick." },
+      { slug: "australian-institute-of-business", why: "TEQSA-registered online postgraduate provider; cannot enrol Australian Student visa holders." },
     ],
     faq: [
       {

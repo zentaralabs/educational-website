@@ -1,3 +1,4 @@
+import { AIB_SLUG, AIB_ABOUT, AIB_ENTRY, AIB_REGISTER, AIB_PROFILE } from "@/lib/aib-online";
 import { GO8_SLUGS, isRegionalCity } from "@/lib/australia";
 import type { CollectionUniversity } from "@/lib/queries/public-collections";
 import { formatCurrency } from "@/lib/format";
@@ -367,7 +368,7 @@ function subjectBestCollection(subjectSlug: string): Collection {
     methodology: `Curated from the research strengths, specialist facilities, and industry links each university is known for in ${name}. It is not a league table, and a strong department at a lower-ranked university can beat a weak one at a famous name. Check the specific program.`,
     build: (unis) =>
       unis
-        .filter((u) => order.has(u.slug))
+        .filter((u) => order.has(u.slug) && u.slug !== AIB_SLUG)
         .sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99))
         .map((u) => ({
           slug: u.slug,
@@ -499,19 +500,8 @@ function businessSchoolsCollection(): Collection {
             "Feb, Jul",
           ],
         },
-        {
-          cells: [
-            "Australian Institute of Business",
-            "MBA (specialisations from AUD 34,000)",
-            formatCurrency(34000, "AUD"),
-            "2 years",
-            "TEQSA-registered (not AACSB/EQUIS/AMBA)",
-            "Bachelor's in any discipline, or significant management experience",
-            "Feb, Jul, Oct",
-          ],
-        },
       ],
-      note: "Annual tuition for the MBA (multiply by duration for the full program cost), checked against each school's own program page in September 2026. Fees change; confirm the current figure before applying. AIB is a TEQSA-registered private higher education provider, not a university, and does not hold AACSB, EQUIS, or AMBA accreditation.",
+      note: "Annual tuition for the MBA (multiply by duration for the full program cost), checked against each school's own program page in September 2026. Fees change; confirm the current figure before applying. AIB is separate: it offers online postgraduate study and cannot enrol Australian Student visa holders. Do not compare its online fees with campus-based options.",
     },
     sectionsAfterList: [
       {
@@ -525,12 +515,18 @@ function businessSchoolsCollection(): Collection {
         heading: "Entry requirements at a glance",
         body: [
           "English requirements cluster around IELTS Academic 6.5 overall for most business master's, rising to 7.0 for the University of Sydney's MBA. GMAT is rarely mandatory: only the University of Sydney and Australian National University lean on it as a fallback when the academic record or work experience falls short, and most schools will admit on your degree and CV alone.",
-          "Work experience is the real filter for an MBA specifically. UNSW, Monash, and QUT all expect two to three years in a professional role, Bond and UTS are more flexible about it, and the Australian Institute of Business will admit on a bachelor's degree in any discipline with no work experience at all, which is part of why it's the cheapest option here.",
+          "Work experience is the real filter for an MBA specifically. UNSW, Monash, and QUT all expect two to three years in a professional role, Bond and UTS are more flexible about it, and online-only AIB has separate work-experience requirements and cannot enrol Student visa holders.",
         ],
       },
     ],
     methodology:
       "Schools are the ones with a genuine reputation in business and management: research output, industry links, and accreditation, not league-table position. MBA tuition, duration, admission criteria, and intakes are the published figures for each school's flagship MBA, checked against the university's own program page and this site's program dataset in September 2026. It is not a ranking, and a strong specialist master's at a lower-ranked university can suit you better than a famous name.",
+    sources: [
+      { label: "AIB online study and Student visa eligibility", href: AIB_ABOUT },
+      { label: "AIB official MBA entry requirements", href: AIB_ENTRY },
+      { label: "AIB provider registration", href: AIB_REGISTER },
+      { label: "WhereToApply: online AIB catalogue", href: AIB_PROFILE },
+    ],
     relatedGuide: {
       href: "/guides/which-australian-courses-lead-to-permanent-residence",
       label: "Which Australian courses actually lead to permanent residence",
@@ -542,11 +538,11 @@ function businessSchoolsCollection(): Collection {
     faq: [
       {
         q: "Do I need work experience for an MBA in Australia?",
-        a: "Most MBA programs want at least two to three years of professional work experience, and some (like UNSW and Sydney) will admit on six or more years without a completed degree. The Australian Institute of Business is the exception on this list: it accepts a bachelor's degree in any discipline with no work experience required.",
+        a: "Most MBA programs want at least two to three years of professional work experience, and some (like UNSW and Sydney) will admit on six or more years without a completed degree. Online-only AIB has experience-based admission requirements; confirm its online pathway with the provider.",
       },
       {
         q: "How much does an MBA cost in Australia for international students?",
-        a: "Annual tuition on this list runs from about AUD 34,000 at the Australian Institute of Business to AUD 68,000 at UNSW Sydney, for programs lasting roughly 16 months to two years, so the full program costs more than the annual figure. Fees are reviewed annually, so confirm the current figure with the school before applying.",
+        a: "The table shows indicative campus MBA annual fees; compare the full qualification cost and confirm current fees before applying. AIB’s online MBA is separate and does not support Student visa enrolment.",
       },
       {
         q: "Can I get PR in Australia after an MBA?",
@@ -559,7 +555,7 @@ function businessSchoolsCollection(): Collection {
     ],
     build: (unis) =>
       unis
-        .filter((u) => order.has(u.slug))
+        .filter((u) => order.has(u.slug) && u.slug !== AIB_SLUG)
         .sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99))
         .map((u) => ({
           slug: u.slug,
@@ -577,7 +573,7 @@ function businessSchoolsCollection(): Collection {
 }
 
 /**
- * The eight MBA programs, same schools and same source-checked figures as
+ * The seven campus MBA programs, same schools and same source-checked figures as
  * the table in `businessSchoolsCollection()`. Split into its own typed
  * array so the dedicated MBA page (`mbaCollection()`, below) and the
  * broader business-schools page can both build from one fact-checked
@@ -664,16 +660,7 @@ const MBA_SCHOOLS: {
     entry: "Bachelor's with GPA 5.25/7, or a graduate-certificate pathway",
     intakes: "Feb, Jul",
   },
-  {
-    slug: "australian-institute-of-business",
-    name: "Australian Institute of Business",
-    program: "MBA (specialisations from AUD 34,000)",
-    tuition: 34000,
-    duration: "2 years",
-    accreditation: "TEQSA-registered (not AACSB/EQUIS/AMBA)",
-    entry: "Bachelor's in any discipline, or significant management experience",
-    intakes: "Feb, Jul, Oct",
-  },
+
 ];
 
 /**
@@ -707,8 +694,8 @@ function mbaCollection(): Collection {
     metaDescription:
       "Compare Australia's top MBA programs by tuition, duration, accreditation, and entry requirements, with what an MBA actually does for your permanent residence chances.",
     intro: [
-      "An MBA in Australia costs from around AUD 34,000 a year at the low end to AUD 68,000 at UNSW Sydney, and most programs want at least two years of professional work experience before they'll admit you. That work-experience bar is what separates the MBA from a general business master's, which usually accepts a bachelor's in any discipline straight out of undergrad.",
-      "There is no official ranking of Australian MBA programs, and league-table position is a weaker signal than accreditation from AACSB, EQUIS, or AMBA, the three bodies that actually audit a business school's teaching and research quality. This list ranks the eight MBA programs with a genuine reputation among Australian business schools, with what each is known for. For the broader field, including business master's that don't require work experience, see the best business schools page.",
+      "Campus MBA tuition in Australia varies by university, and most programs want at least two years of professional work experience before they'll admit you. That work-experience bar is what separates the MBA from a general business master's, which usually accepts a bachelor's in any discipline straight out of undergrad.",
+      "There is no official ranking of Australian MBA programs, and league-table position is a weaker signal than accreditation from AACSB, EQUIS, or AMBA, the three bodies that actually audit a business school's teaching and research quality. This list ranks the seven campus MBA programs with a genuine reputation among Australian business schools, with what each is known for. For the broader field, including business master's that don't require work experience, see the best business schools page.",
     ],
     sectionsBeforeList: [
       {
@@ -732,7 +719,7 @@ function mbaCollection(): Collection {
           m.intakes,
         ],
       })),
-      note: "Annual tuition for the MBA (multiply by duration for the full program cost), checked against each school's own program page in September 2026. Fees change; confirm the current figure before applying. AIB is a TEQSA-registered private higher education provider, not a university, and does not hold AACSB, EQUIS, or AMBA accreditation.",
+      note: "Annual tuition for the MBA (multiply by duration for the full program cost), checked against each school's own program page in September 2026. Fees change; confirm the current figure before applying. AIB is separate: it offers online postgraduate study and cannot enrol Australian Student visa holders. Do not compare its online fees with campus-based options.",
     },
     sectionsAfterList: [
       {
@@ -746,12 +733,18 @@ function mbaCollection(): Collection {
         heading: "MBA entry requirements at a glance",
         body: [
           "English requirements cluster around IELTS Academic 6.5 overall, rising to 7.0 for the University of Sydney's MBA. The GMAT is rarely mandatory: only Sydney and, at some intakes, other Go8 schools lean on it as a fallback when the academic record or work experience falls short, and most schools will admit on your degree and CV alone.",
-          "Work experience is the real filter. UNSW, Monash, and QUT all expect two to three years in a professional role, Bond and UTS are more flexible about it, and the Australian Institute of Business will admit on a bachelor's degree in any discipline with no work experience at all, which is why it's the lowest-cost option here.",
+          "Work experience is the real filter. UNSW, Monash, and QUT all expect two to three years in a professional role, Bond and UTS are more flexible about it, and online-only AIB has separate work-experience requirements and cannot enrol Student visa holders.",
         ],
       },
     ],
     methodology:
-      "The eight MBA programs with a genuine reputation among Australian business schools, based on research output, industry links, and accreditation, not league-table position. Tuition, duration, admission criteria, and intakes are the published figures for each school's flagship MBA, checked against the university's own program page and this site's program dataset in September 2026. It is not a ranking, and a shorter, cheaper program can suit your goals better than the most expensive name on this list.",
+      "The seven campus MBA programs with a genuine reputation among Australian business schools, based on research output, industry links, and accreditation, not league-table position. Tuition, duration, admission criteria, and intakes are the published figures for each school's flagship MBA, checked against the university's own program page and this site's program dataset in September 2026. It is not a ranking, and a shorter, cheaper program can suit your goals better than the most expensive name on this list.",
+    sources: [
+      { label: "AIB online study and Student visa eligibility", href: AIB_ABOUT },
+      { label: "AIB official MBA entry requirements", href: AIB_ENTRY },
+      { label: "AIB provider registration", href: AIB_REGISTER },
+      { label: "WhereToApply: online AIB catalogue", href: AIB_PROFILE },
+    ],
     relatedGuide: {
       href: "/guides/which-australian-courses-lead-to-permanent-residence",
       label: "Which Australian courses actually lead to permanent residence",
@@ -767,11 +760,11 @@ function mbaCollection(): Collection {
       },
       {
         q: "How much does an MBA cost in Australia for international students?",
-        a: "Annual tuition runs from about AUD 34,000 at the Australian Institute of Business to AUD 68,000 at UNSW Sydney, for programs lasting roughly 16 months to two years, so the full program costs considerably more than the annual figure. Fees are reviewed annually; confirm the current figure with the school before applying.",
+        a: "The table shows indicative campus MBA annual fees; compare the full qualification cost and confirm current fees before applying. AIB’s online MBA is separate and does not support Student visa enrolment.",
       },
       {
         q: "Do I need work experience for an MBA in Australia?",
-        a: "Most programs want at least two to three years of professional work experience, and some, like UNSW and Sydney, will admit on six or more years without a completed degree. The Australian Institute of Business is the exception: it accepts a bachelor's degree in any discipline with no work experience required.",
+        a: "Most programs want at least two to three years of professional work experience, and some, like UNSW and Sydney, will admit on six or more years without a completed degree. Online-only AIB has experience-based admission requirements; confirm its online pathway with the provider.",
       },
       {
         q: "Can I get PR in Australia after an MBA?",
@@ -784,7 +777,7 @@ function mbaCollection(): Collection {
     ],
     build: (unis) =>
       unis
-        .filter((u) => order.has(u.slug))
+        .filter((u) => order.has(u.slug) && u.slug !== AIB_SLUG)
         .sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99))
         .map((u) => {
           const m = byUniSlug.get(u.slug)!;
@@ -1220,7 +1213,7 @@ function cityCollection(opts: {
           note: `${row.course}. ${row.basis}.`,
         }))
       : unis
-        .filter((u) => u.city != null && match.test(u.city) && u.firstYearBudget != null &&
+        .filter((u) => u.slug !== AIB_SLUG && u.city != null && match.test(u.city) && u.firstYearBudget != null &&
           (!isPerth || ["edith-cowan-university", "murdoch-university", "university-of-notre-dame-australia", "curtin-university", "university-of-western-australia"].includes(u.slug)))
         .sort((a, b) => (a.firstYearBudget ?? 0) - (b.firstYearBudget ?? 0))
         .map((u) => ({
@@ -1257,7 +1250,7 @@ export const COLLECTIONS: Collection[] = [
     },
     build: (unis) =>
       unis
-        .filter((u) => u.firstYearBudget != null)
+        .filter((u) => u.slug !== AIB_SLUG && u.firstYearBudget != null)
         .sort((a, b) => (a.firstYearBudget ?? 0) - (b.firstYearBudget ?? 0))
         .slice(0, 15)
         .map((u) => ({
@@ -1296,7 +1289,7 @@ export const COLLECTIONS: Collection[] = [
     },
     build: (unis) =>
       unis
-        .filter((u) => isRegional(u.city))
+        .filter((u) => u.slug !== AIB_SLUG && isRegional(u.city))
         .sort((a, b) => (a.firstYearBudget ?? 9e9) - (b.firstYearBudget ?? 9e9))
         .map((u) => ({
           slug: u.slug,
@@ -1326,7 +1319,7 @@ export const COLLECTIONS: Collection[] = [
       "We counted the distinct intake months across each university and its published programs, and listed those with three or more. Private universities and pathway-oriented providers dominate this list because their calendars are built for flexibility.",
     build: (unis) =>
       unis
-        .filter((u) => u.intakes.length >= 3)
+        .filter((u) => u.slug !== AIB_SLUG && u.intakes.length >= 3)
         .sort((a, b) => b.intakes.length - a.intakes.length || a.name.localeCompare(b.name))
         .map((u) => ({
           slug: u.slug,
@@ -1355,7 +1348,7 @@ export const COLLECTIONS: Collection[] = [
       "We listed universities that have at least one published scholarship in our database marked as requiring no separate application. Rates and eligibility bands change yearly, so follow the link to each scholarship for the current terms.",
     build: (unis) =>
       unis
-        .filter((u) => u.automaticScholarships.length > 0)
+        .filter((u) => u.slug !== AIB_SLUG && u.automaticScholarships.length > 0)
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((u) => {
           const s = u.automaticScholarships[0];
@@ -1384,7 +1377,7 @@ export const COLLECTIONS: Collection[] = [
       "Australian universities do not publish official acceptance rates, so we assign each institution a selectivity band by editorial judgement (see the methodology page). This list is the published universities we place in the broadly accessible band, sorted alphabetically. That is an institution-wide read and does not tell you about a specific competitive course, since medicine, law and some design programs stay selective everywhere. Always check the requirements for your course.",
     build: (unis) =>
       unis
-        .filter((u) => u.selectivityBand === "broadly-accessible")
+        .filter((u) => u.slug !== AIB_SLUG && u.selectivityBand === "broadly-accessible")
         .sort((a, b) => a.name.localeCompare(b.name))
         .slice(0, 18)
         .map((u) => ({
@@ -1424,6 +1417,7 @@ export const COLLECTIONS: Collection[] = [
       "This directory list contains published providers classified as private in WhereToApply, sorted alphabetically; it is not a complete national register or a ranking. The five named universities have been checked against TEQSA. Confirm course availability, fee basis and campus on the provider's official website before applying. Editorial guidance checked 30 December 2026; Avondale's registration checked 31 December 2026.",
     sources: [
       { label: "TEQSA: checking provider registration and course accreditation", href: "https://www.teqsa.gov.au/students/checking-provider-registration-or-course-accreditation" },
+      { label: "AIB online study and eligibility", href: AIB_ABOUT },
       { label: "TEQSA: Avondale University registration", href: "https://www.teqsa.gov.au/provider/avondale-university-limited-formerly-avondale-university-college-limited" },
       { label: "Study Assist: Commonwealth supported places", href: "https://www.studyassist.gov.au/financial-and-study-support/commonwealth-supported-places-csps" },
       { label: "Study Assist: eligibility for non-Australian citizens", href: "https://www.studyassist.gov.au/loan-eligibility/non-australian-citizens" },
@@ -1446,9 +1440,9 @@ export const COLLECTIONS: Collection[] = [
         .map((u) => ({
           slug: u.slug,
           name: u.name,
-          city: u.city,
-          headline: universities.has(u.slug) ? "Australian University" : "Private provider",
-          note:
+          city: u.slug === AIB_SLUG ? null : u.city,
+          headline: u.slug === AIB_SLUG ? "Institute of Higher Education · online only" : universities.has(u.slug) ? "Australian University" : "Private provider",
+          note: u.slug === AIB_SLUG ? "Postgraduate study online; not eligible for Australian Student visa enrolment." :
             u.who_is_it_for?.split(". ").slice(0, 1).join(". ").slice(0, 180) ??
             "Check the provider's current international tuition, course registration and campus.",
         }));
@@ -1500,7 +1494,7 @@ export const COLLECTIONS: Collection[] = [
       "We list universities recorded as charging no application fee for international students. The figure reflects the standard direct-application fee; some universities that charge one waive it for applications through an authorised agent, so confirm before you apply. Third-party application platforms may add their own service fee regardless. RMIT is excluded here even though it charges most applicants nothing, because its fee is country-conditional (AU$100 for a specific list of countries, including parts of India and Pakistan) rather than genuinely fee-free for everyone.",
     build: (unis) =>
       unis
-        .filter((u) => u.applicationFee === 0 && u.slug !== RMIT_SLUG)
+        .filter((u) => u.slug !== AIB_SLUG && u.applicationFee === 0 && u.slug !== RMIT_SLUG)
         .sort((a, b) => (a.firstYearBudget ?? 9e9) - (b.firstYearBudget ?? 9e9))
         .map((u) => ({
           slug: u.slug,
@@ -1528,7 +1522,7 @@ export const COLLECTIONS: Collection[] = [
       "We list universities whose institutional minimum for undergraduate entry is IELTS 6.0 overall, which maps to PTE Academic 50. Always check the requirement for your specific course, since many programs sit well above the institutional floor.",
     build: (unis) =>
       unis
-        .filter((u) => u.ieltsOverall != null && u.ieltsOverall <= 6.0)
+        .filter((u) => u.slug !== AIB_SLUG && u.ieltsOverall != null && u.ieltsOverall <= 6.0)
         .sort((a, b) => (a.firstYearBudget ?? 9e9) - (b.firstYearBudget ?? 9e9))
         .map((u) => ({
           slug: u.slug,

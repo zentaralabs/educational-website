@@ -1,3 +1,5 @@
+import { AibOnlineNotice } from "@/features/universities/AibOnlineGuide";
+import { AIB_ABOUT, AIB_SLUG, AIB_PROFILE, AIB_ONLINE_NOTICE, AIB_NAME, AIB_ENTRY, AIB_FEES, AIB_APPLY, AIB_REGISTER } from "@/lib/aib-online";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -98,6 +100,12 @@ export async function generateMetadata({
     return {};
   }
 
+  if (slug === AIB_SLUG) return pageMetadata({
+    title: composeProgramTitle(program.name, AIB_NAME, { year: SITE_YEAR }),
+    description: `${program.name}: online postgraduate catalogue. ${AIB_ONLINE_NOTICE}`,
+    path: `${AIB_PROFILE}/programs/${program.slug}`, type: "website",
+    robots: { index: isProgramIndexable(program), follow: true },
+  });
   const internationalUnverified = needsInternationalConfirmation(program.university!.country?.code, program.tuition_international, program.cricos_code);
   const standalone = standaloneUnconfirmed(program.id);
   const priorityCourseSearch = !standalone && !internationalUnverified
@@ -191,6 +199,46 @@ export default async function ProgramDetailPage({
 
   const standalone = standaloneUnconfirmed(program.id);
   if (standalone) return <UnconfirmedCatalogueAward program={program} evidence={standalone} />;
+  if (slug === AIB_SLUG) {
+    const breadcrumbs = [{ label: "Home", href: "/" }, { label: AIB_NAME, href: AIB_PROFILE }, { label: program.name }];
+    const officialCourse = program.source_url?.startsWith("https://www.aib.edu.au/") ? program.source_url : AIB_ABOUT;
+    return (
+      <main className="mx-auto w-full max-w-3xl px-6 pt-8 pb-16">
+        <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+        <Breadcrumbs items={breadcrumbs} />
+        <p className="page-eyebrow">Online postgraduate catalogue</p>
+        <h1 className="page-title">{program.name}</h1>
+        <AibOnlineNotice />
+        <section className="mt-6 space-y-3 font-body text-base leading-relaxed text-ink">
+          <h2 className="font-display text-xl font-semibold">Course and entry information</h2>
+          <p>Confirm that this exact award is accepting applications, its current tuition, study load, prerequisites and start dates with AIB. It is not an Australian campus-based course or a basis for a Student visa. No campus budget or unverified fee is shown.</p>
+          <p>For MBA pathways, check relevant work experience alongside academic and English-language requirements. Do not assume that a prior degree alone qualifies you.</p>
+          {program.degree_level?.name !== "Undergraduate" && program.description?.trim() && (
+            <section className="space-y-2">
+              <h3 className="font-display text-lg font-semibold">About this online course</h3>
+              <p className="whitespace-pre-line">{program.description}</p>
+              <p className="text-sm text-slate">Catalogue description: verify current details on the linked provider website.</p>
+            </section>
+          )}
+          {program.degree_level?.name !== "Undergraduate" && program.curriculum?.trim() && (
+            <section className="space-y-2">
+              <h3 className="font-display text-lg font-semibold">Course structure</h3>
+              <p className="whitespace-pre-line">{program.curriculum}</p>
+            </section>
+          )}
+          <ul className="list-disc space-y-2 pl-5 text-status-open">
+            <li><a className="underline" href={officialCourse}>Official course information</a></li>
+            <li><a className="underline" href={AIB_REGISTER}>TEQSA course registration</a></li>
+            <li><a className="underline" href={AIB_ENTRY}>MBA entry requirements</a></li>
+            <li><a className="underline" href={AIB_FEES}>MBA fees</a></li>
+            <li><a className="underline" href={AIB_APPLY}>Ask AIB about online enrolment</a></li>
+          </ul>
+        </section>
+        <Link className="mt-8 inline-block text-status-open underline" href={AIB_PROFILE}>Explore AIB postgraduate catalogue</Link>
+      </main>
+    );
+  }
+
 
   // Occupations are linked by subject, so the raw list is the same on every
   // program in that subject. Keep only those the program's name evidences.

@@ -1,3 +1,4 @@
+import { AIB_SLUG } from "@/lib/aib-online";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { CostCalculator } from "@/components/site/CostCalculator";
@@ -53,6 +54,7 @@ const breadcrumbs = [
 export default async function CostCalculatorPage() {
   const raw = await listCollectionUniversities();
   const universities = raw
+    .filter((u) => u.slug !== AIB_SLUG)
     .map((u) => ({ slug: u.slug, name: u.name, minTuition: u.minTuition }))
     .sort((a, b) => a.name.localeCompare(b.name));
 

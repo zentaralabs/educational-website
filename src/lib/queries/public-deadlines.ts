@@ -1,3 +1,4 @@
+import { AIB_SLUG } from "@/lib/aib-online";
 import { VU_POLYTECHNIC_SLUG } from "@/features/universities/vu-polytechnic-dates";
 import type { DeadlineDateKind } from "@/lib/deadline-status";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -36,7 +37,8 @@ export async function listPublishedDeadlines(
     )
     .eq("status", "published")
     .eq("university.country.is_launched", true)
-    .neq("university.slug", VU_POLYTECHNIC_SLUG);
+    .neq("university.slug", VU_POLYTECHNIC_SLUG)
+    .neq("university.slug", AIB_SLUG);
 
   const today = new Date().toISOString().slice(0, 10);
   const past = filters.period === "past";
@@ -89,6 +91,7 @@ export async function listUpcomingDeadlines(limit = 5): Promise<PublicDeadlineRo
     )
     .eq("status", "published")
     .eq("university.country.is_launched", true)
+    .neq("university.slug", AIB_SLUG)
     .eq("date_kind", "closing_date")
     .gte("deadline_date", today)
     .order("deadline_date")
@@ -138,6 +141,7 @@ export async function listIntakeDeadlines(
     .eq("status", "published")
     .eq("university.country.is_launched", true)
     .neq("university.slug", VU_POLYTECHNIC_SLUG)
+    .neq("university.slug", AIB_SLUG)
     .in("deadline_type.name", intakeTypes)
     .order("deadline_date");
 
@@ -169,10 +173,11 @@ export async function listDeadlineFilterOptions() {
     supabase
       .from("deadlines")
       .select(
-        "degree_level:degree_levels!inner(name), deadline_type:deadline_types!inner(name), university:universities!inner(country:countries!inner(is_launched))",
+        "degree_level:degree_levels!inner(name), deadline_type:deadline_types!inner(name), university:universities!inner(slug, country:countries!inner(is_launched))",
       )
       .eq("status", "published")
-      .eq("university.country.is_launched", true),
+      .eq("university.country.is_launched", true)
+      .neq("university.slug", AIB_SLUG),
   ]);
 
   if (countries.error) throw countries.error;
@@ -209,6 +214,7 @@ export async function listPublishedDeadlineSitemapDates(): Promise<{
       .eq("university.status", "published")
       .eq("university.country.is_launched", true)
       .neq("university.slug", VU_POLYTECHNIC_SLUG)
+      .neq("university.slug", AIB_SLUG)
       .order("id")
       .range(from, from + pageSize - 1);
     if (error) throw error;

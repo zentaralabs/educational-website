@@ -151,7 +151,7 @@ async function buildDynamicEntries(): Promise<Entry[]> {
 
   const universityEntries: Entry[] = universities.map((u) => ({
     loc: `${SITE_URL}/universities/${u.slug}`,
-    lastmod: latestSitemapLastmod(u.updatedAt, deadlineDatesByUniversity.get(u.slug)),
+    lastmod: latestSitemapLastmod(u.updatedAt, deadlineDatesByUniversity.get(u.slug), editorialSitemapLastmod(`/universities/${u.slug}`)),
     changefreq: "weekly",
     priority: 0.8,
   }));

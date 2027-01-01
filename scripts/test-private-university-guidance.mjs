@@ -12,6 +12,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
 const cache = new Map();
 const fixtures = [
+  { slug: "australian-institute-of-business", name: "Australian Institute of Business", city: "Adelaide, SA", institution_type: "private", minTuition: 999, firstYearBudget: 999, ieltsOverall: 6, applicationFee: 0, selectivityBand: "broadly-accessible", intakes: ["Jan","Feb","Mar"], automaticScholarships: [{slug:"fixture"}] },
   { slug: "avondale-university", name: "Avondale University", city: "Cooranbong, NSW", institution_type: "private", minTuition: null },
   { slug: "bond-university", name: "Bond University", city: "Gold Coast, QLD", institution_type: "private", minTuition: 999 },
   { slug: "university-of-notre-dame-australia", name: "University of Notre Dame Australia", city: "Fremantle, WA", institution_type: "private", minTuition: 999 },
@@ -55,8 +56,8 @@ const slug = "private-universities-in-australia-for-international-students";
 const { getCollection } = load("src/lib/collections");
 const { default: Page, generateMetadata } = load("src/app/(site)/best/[slug]/page.tsx");
 const entries = getCollection(slug).build(fixtures);
-assert.deepEqual(entries.map(e => e.slug), ["avondale-university", "bond-university", "other-provider", "university-of-notre-dame-australia"]);
-assert.deepEqual(entries.map(e => e.headline), ["Australian University", "Australian University", "Private provider", "Australian University"]);
+assert.deepEqual(entries.map(e => e.slug), ["australian-institute-of-business", "avondale-university", "bond-university", "other-provider", "university-of-notre-dame-australia"]);
+assert.deepEqual(entries.map(e => e.headline), ["Institute of Higher Education · online only", "Australian University", "Australian University", "Private provider", "Australian University"]);
 const params = Promise.resolve({ slug });
 const metadata = await generateMetadata({ params });
 assert.equal(metadata.alternates.canonical, "/best/" + slug);
@@ -81,7 +82,19 @@ assert.doesNotMatch(text, /None offer Commonwealth Supported Places|receive no g
 for (const source of getCollection(slug).sources) {
   assert.equal($("a").filter((_, el) => $(el).attr("href") === source.href).length, 1, source.href);
 }
-assert.equal(getCollection(slug).sources.length, 8);
+assert.equal(getCollection(slug).sources.length, 9);
+for (const c of load("src/lib/collections").COLLECTIONS) {
+  if (c.slug !== slug) {
+    assert.ok(!c.build(fixtures.map(x => ({ intakes: [], automaticScholarships: [], ...x }))).some(x => x.slug === "australian-institute-of-business"), c.slug);
+  }
+}
+assert.match(text, /not eligible for Australian Student visa enrolment/);
+for (const key of ["best-mba-programs-in-australia", "best-australian-universities-for-business"]) {
+  const rendered = parseHtml(renderToStaticMarkup(await Page({ params: Promise.resolve({ slug: key }) })));
+  assert.doesNotMatch(rendered("table tbody").text(), /Australian Institute of Business/);
+  assert.doesNotMatch(rendered("main").text(), /Australian Institute of Business is the exception|AUD 34,000 at the Australian Institute of Business/);
+  assert.match(rendered("main").text(), /cannot enrol Australian Student visa holders/);
+}
 const itemList = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get().find(x => x["@type"] === "ItemList");
 assert.deepEqual(itemList.itemListElement.map(x => x.url), entries.map(e => "/universities/" + e.slug));
 console.log("PASS private universities: actual page render, unchanged canonical, accurate guidance, scoped membership, source links and ItemList.");

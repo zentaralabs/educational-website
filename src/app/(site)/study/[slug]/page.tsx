@@ -1,3 +1,4 @@
+import { AIB_SLUG, AIB_PROFILE } from "@/lib/aib-online";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -29,8 +30,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const subject = await getSubjectBySlug(slug);
-  if (!subject) return {};
+  const rawSubject = await getSubjectBySlug(slug);
+  if (!rawSubject) return {};
+  const subject = { ...rawSubject, programs: rawSubject.programs.filter(p => p.universitySlug !== AIB_SLUG), universities: rawSubject.universities.filter(u => u.slug !== AIB_SLUG) };
   const title = composeTitle(`Study ${subject.name} in Australia`, [
     `Costs, Universities & Requirements ${SITE_YEAR}`,
     `Cost & Entry Requirements ${SITE_YEAR}`,
@@ -59,8 +61,10 @@ export default async function SubjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const subject = await getSubjectBySlug(slug);
-  if (!subject) notFound();
+  const rawSubject = await getSubjectBySlug(slug);
+  if (!rawSubject) notFound();
+  const hasOnlineAib = rawSubject.universities.some(u => u.slug === AIB_SLUG);
+  const subject = { ...rawSubject, programs: rawSubject.programs.filter(p => p.universitySlug !== AIB_SLUG), universities: rawSubject.universities.filter(u => u.slug !== AIB_SLUG) };
 
   const content = SUBJECT_CONTENT[slug];
   const intro = content?.intro ?? [
@@ -160,6 +164,7 @@ export default async function SubjectPage({
         <p className="mt-3 font-body text-xs text-slate">{content.costNote}</p>
       )}
 
+      {hasOnlineAib && <p className="mt-4 font-body text-sm text-slate">Online alternative: <Link href={AIB_PROFILE} className="underline underline-offset-2">Australian Institute of Business</Link> offers postgraduate courses online and cannot enrol Australian Student visa holders. Its courses are not included in this campus comparison.</p>}
       <SubjectComparisonTable
         subjectName={subject.name}
         programs={subject.programs}
